@@ -2561,7 +2561,46 @@ function renderApplications(){const el=document.getElementById('applicationRows'
 function changeApplication(id,status){const a=applications.find(x=>x.id===id);if(a){a.status=status;save('applications',applications);updateHome()}}
 function removeApplication(id){if(confirm('この手続きを削除しますか？')){applications=applications.filter(x=>x.id!==id);save('applications',applications);renderApplications();updateHome()}}
 function exportData(){const data={format:'folio.exam-backup',version:4,exportedAt:new Date().toISOString(),targetDate:examTargetDate,schools,schoolDetails,mocks,grades,events,tasks,applications,compareIds,preps,papers,documents,sources};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='folio-exam-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
-async function importData(){const file=document.getElementById('importFile').files[0];if(!file)return alert('JSONファイルを選択してください。');try{const d=JSON.parse(await file.text());if(d.format!=='folio.exam-backup'||!Array.isArray(d.schools)||!Array.isArray(d.mocks))throw new Error('形式が違います');if(!confirm('現在の記録をバックアップ内容で置き換えます。続けますか？'))return;schools=d.schools;schoolDetails=d.schoolDetails||{};examTargetDate=d.targetDate||'';localStorage.setItem('folioExam_targetDate',examTargetDate);grades=d.grades||{};events=d.events||[];tasks=d.tasks||[];applications=d.applications||[];compareIds=d.compareIds||[];preps=d.preps||[];papers=d.papers||[];documents=d.documents||[];sources=d.sources||[];[['sources',sources],['schools',schools],['schoolDetails',schoolDetails],['mocks',mocks],['grades',grades],['events',events],['tasks',tasks],['applications',applications],['compareIds',compareIds],['preps',preps],['papers',papers],['documents',documents],['sources',sources]].forEach(([k,v])=>save(k,v));render();alert('バックアップを復元しました。')}catch(e){alert('読み込めませんでした。folio.examのバックアップJSONか確認してください。')}}
+async function importData(){
+ const file=document.getElementById('importFile')?.files?.[0];
+ if(!file)return alert('JSONファイルを選択してください。');
+ try{
+  const d=JSON.parse(await file.text());
+  if(!d||d.format!=='folio.exam-backup'||!Array.isArray(d.schools)||!Array.isArray(d.mocks))throw new Error('backup format mismatch');
+  const arrayFields=['events','tasks','applications','compareIds','preps','papers','documents','sources'];
+  for(const key of arrayFields){if(d[key]!==undefined&&!Array.isArray(d[key]))throw new Error('invalid '+key)}
+  for(const key of ['grades','schoolDetails']){
+   if(d[key]!==undefined&&(!d[key]||typeof d[key]!=='object'||Array.isArray(d[key])))throw new Error('invalid '+key);
+  }
+  if(d.targetDate!==undefined&&typeof d.targetDate!=='string')throw new Error('invalid targetDate');
+  if(!confirm('現在の記録をバックアップ内容で置き換えます。続けますか？'))return;
+
+  const next={
+   schools:d.schools,schoolDetails:d.schoolDetails||{},mocks:d.mocks,grades:d.grades||{},
+   events:d.events||[],tasks:d.tasks||[],applications:d.applications||[],compareIds:d.compareIds||[],
+   preps:d.preps||[],papers:d.papers||[],documents:d.documents||[],sources:d.sources||[]
+  };
+  const targetDate=d.targetDate||'';
+  const entries=Object.entries(next).map(([key,value])=>['folioExam_'+key,JSON.stringify(value)]);
+  entries.push(['folioExam_targetDate',targetDate]);
+  const previous=entries.map(([key])=>[key,localStorage.getItem(key)]);
+  try{
+   for(const [key,value] of entries)localStorage.setItem(key,value);
+  }catch(storageError){
+   previous.forEach(([key,value])=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch(rollbackError){}});
+   throw storageError;
+  }
+
+  schools=next.schools;schoolDetails=next.schoolDetails;mocks=next.mocks;grades=next.grades;
+  events=next.events;tasks=next.tasks;applications=next.applications;compareIds=next.compareIds;
+  preps=next.preps;papers=next.papers;documents=next.documents;sources=next.sources;examTargetDate=targetDate;
+  render();
+  alert('バックアップを復元しました。');
+ }catch(error){
+  console.error('folio.exam: backup restore failed',error);
+  alert('読み込めませんでした。ファイル形式・データ内容・保存容量を確認してください。元の記録は可能な限り維持します。');
+ }
+}
 
 
 function addSource(){const title=document.getElementById('sourceTitle').value.trim(),url=document.getElementById('sourceUrl').value.trim();if(!title)return alert('情報タイトルを入力してください。');if(url&&!/^https:\/\//i.test(url))return alert('URLはhttps://から入力してください。');sources.push({id:Date.now(),title,owner:document.getElementById('sourceOwner').value.trim(),year:document.getElementById('sourceYear').value.trim(),type:document.getElementById('sourceType').value,url,checked:document.getElementById('sourceChecked').value,note:document.getElementById('sourceNote').value.trim()});save('sources',sources);['sourceTitle','sourceOwner','sourceYear','sourceUrl','sourceChecked','sourceNote'].forEach(id=>document.getElementById(id).value='');renderSources();updateHome()}
