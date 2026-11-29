@@ -1,22 +1,123 @@
-/* Exam UX layer: compact page tools, keyboard access, and print-safe output. */
+/* Exam UX layer — responsive workspace, touch controls and print support. */
 (() => {
   'use strict';
-  const pages = Array.from(document.querySelectorAll('.page'));
-  if (!pages.length) return;
+  const pages=Array.from(document.querySelectorAll('.page'));
+  if(!pages.length)return;
 
-  const style = document.createElement('style');
-  style.textContent = `
-    .exam-page-tools{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:-8px 0 14px}
-    .exam-page-tools button{appearance:none;border:1px solid #e1e2e5;background:#fff;color:#34373d;border-radius:8px;min-height:36px;padding:7px 11px;font:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer}
-    .exam-page-tools button:hover{background:#f2f2f3}
-    .exam-page-tools button:focus-visible{outline:3px solid #aeb1b8;outline-offset:2px}
+  const style=document.createElement('style');
+  style.textContent=`
+    :root{--ink:#17191f;--muted:#6d727c;--line:#e6e7ea;--paper:#f7f7f8;--white:#fff;--accent:#202228;--soft:#f0f1f2;--radius:15px}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
     button,a,input,select,textarea{touch-action:manipulation}
-    button:focus-visible,a:focus-visible{outline:3px solid #aeb1b8;outline-offset:2px}
-    .tablewrap{max-width:100%;overscroll-behavior-x:contain}
-    @media(max-width:620px){.exam-page-tools{margin:-5px 0 11px}.exam-page-tools button{min-height:40px;padding:8px 12px}.exam-page-tools .exam-tool-label{display:none}}
+    button{ -webkit-tap-highlight-color:transparent}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b9bdc5;outline-offset:3px}
+    .topbar{height:66px;padding:0 clamp(16px,3vw,38px);background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 2px 12px rgba(20,22,28,.025)}
+    .brand{font-size:20px;letter-spacing:-.8px}
+    .topnote{font-size:9px;letter-spacing:1.3px;font-weight:800;color:#858991}
+    .topbar-actions{display:flex;align-items:center;gap:9px}
+    .command-trigger{display:inline-flex;align-items:center;gap:9px;min-height:39px;padding:0 13px;border:1px solid #e1e2e5;border-radius:999px;background:#fff;color:#34373d;font-size:11px;font-weight:700;transition:background .16s,border-color .16s,transform .16s}
+    .command-trigger:hover{background:#f4f4f5;border-color:#cfd1d6}
+    .command-trigger>span:first-child{font-size:18px;line-height:1}
+    .command-trigger kbd{font:inherit;font-size:9px;color:#858991;background:#f3f3f4;border:1px solid #e6e6e8;border-radius:5px;padding:3px 5px}
+    .layout{max-width:1680px;grid-template-columns:252px minmax(0,1fr)}
+    .sidebar{top:66px;height:calc(100dvh - 66px);padding:22px 14px 30px;border-right:1px solid var(--line);background:#fff}
+    .navlabel{font-size:9px;letter-spacing:1.4px;color:#9a9da4;padding:10px 12px}
+    .nav{gap:3px}
+    .nav button{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:10px 12px;border:1px solid transparent;border-radius:10px;color:#555a64;font-size:12px;font-weight:650;transition:background .16s,border-color .16s,color .16s,transform .16s}
+    .nav button b{width:19px;display:inline-grid;place-items:center;font-size:15px;color:#777c85;font-weight:600}
+    .nav button:hover{background:#f7f7f8;border-color:#ececef;color:#17191f}
+    .nav button.active{background:#f0f0f1;border-color:#e7e7e9;color:#17191f;font-weight:800}
+    .nav button.active b{color:#17191f}
+    .main{max-width:1440px;padding:32px clamp(20px,4vw,58px) 100px}
+    .heading{margin:7px 0 22px;align-items:flex-end}
+    .heading h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px}
+    .eyebrow{font-size:10px;letter-spacing:1.4px;color:#777b84}
+    .sub{font-size:12px;color:#777b84;line-height:1.75}
+    .panel,.card,.home-panel,.home-stat,.home-quick-grid button{border:1px solid #e5e6e9;border-radius:15px;box-shadow:0 2px 9px rgba(20,22,28,.025)}
+    .panel{padding:21px;background:#fff}
+    .card{padding:18px;background:#fff}
+    .btn{min-height:43px;padding:11px 17px;border:1px solid #17191f;border-radius:10px;background:#17191f;color:#fff;font-size:12px;font-weight:750;box-shadow:0 2px 4px rgba(0,0,0,.06);transition:transform .16s,box-shadow .16s,background .16s}
+    .btn:hover{background:#303238;box-shadow:0 5px 14px rgba(0,0,0,.09)}
+    .btn:active{transform:translateY(1px) scale(.985)}
+    .btn.light{background:#fff;color:#24262c;border-color:#dfe0e3;box-shadow:none}
+    .btn.light:hover{background:#f5f5f6;border-color:#cfd1d6}
+    .field input,.field select,.field textarea{min-height:45px;border:1px solid #dfe0e3;border-radius:10px;background:#fff;color:#17191f;font-size:14px;transition:border-color .16s,box-shadow .16s}
+    .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:#858991;box-shadow:0 0 0 3px rgba(23,25,31,.07)}
+    .field label{font-size:11px;color:#626771}
+    .notice{background:#f5f5f6;border:1px solid #e6e7e9;color:#626771;border-radius:11px;font-size:11px;line-height:1.75}
+    .tag{border-radius:7px;background:#f0f0f1;color:#555a63}
+    .tablewrap{max-width:100%;overscroll-behavior-x:contain;border-radius:10px}
+    .tablewrap table{font-variant-numeric:tabular-nums}
+    th{background:#f5f5f6;color:#5e636d}
+    .exam-page-tools{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:-8px 0 15px}
+    .exam-page-tools button{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #e1e2e5;background:#fff;color:#4b5059;border-radius:9px;min-height:36px;padding:7px 11px;font:inherit;font-size:10px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+    .exam-page-tools button:hover{background:#f2f2f3;border-color:#cfd1d6}
+    .exam-page-tools button:active{transform:scale(.97)}
+    .bottomnav{display:none}
+    .mobile-more-panel{background:#fff;border:1px solid #e0e1e4;box-shadow:0 16px 48px rgba(0,0,0,.16)}
+    .mobile-more-grid button{transition:background .15s,border-color .15s,transform .15s}
+    .mobile-more-grid button:active{transform:scale(.97)}
+    #examFolioIdButton{display:inline-flex;align-items:center;gap:7px;min-height:39px;border:1px solid #dedfe3;border-radius:999px;background:#fff;color:#34373d;padding:5px 12px;font-size:11px;font-weight:750}
+    #examFolioIdButton:hover{background:#f4f4f5}
+    #examFolioIdButton .id-avatar{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#17191f;color:#fff;font-size:10px}
+    #examFolioIdMenu button:hover{background:#f5f5f6}
+    .exam-toast{z-index:100000}
+    @media(max-width:1024px){
+      .layout{grid-template-columns:220px minmax(0,1fr)}
+      .main{padding-left:25px;padding-right:25px}
+    }
+    @media(max-width:760px){
+      .topbar{height:60px;padding:0 16px}
+      .topnote{display:none}
+      .layout{display:block}
+      .sidebar{display:none}
+      .main{padding:20px 16px calc(100px + env(safe-area-inset-bottom));max-width:none}
+      .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:rgba(255,255,255,.96);border-top:1px solid #dedfe3;padding:6px 8px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(18px);box-shadow:0 -5px 22px rgba(0,0,0,.045)}
+      .bottomnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:51px;border:0;border-radius:10px;background:transparent;color:#686d76;font-size:10px;font-weight:650;padding:4px 2px}
+      .bottomnav button b{font-size:18px;line-height:1.1;margin:0;font-weight:600}
+      .bottomnav button span{white-space:nowrap}
+      .bottomnav button.active{background:#ededee;color:#17191f;font-weight:850}
+      .bottomnav button:active{transform:scale(.96)}
+      .exam-page-tools{margin:-5px 0 12px}
+      .exam-page-tools button{min-height:39px;padding:8px 11px}
+      .exam-page-tools .exam-tool-label{display:none}
+      .heading{gap:10px;margin:4px 0 17px}
+      .heading h1{font-size:24px;letter-spacing:-.65px}
+      .sub{font-size:12px}
+      .panel{padding:15px;margin-bottom:11px;border-radius:13px}
+      .card{padding:14px;border-radius:13px}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .two{grid-template-columns:1fr;gap:10px;margin-top:10px}
+      .fieldrow{display:grid;grid-template-columns:1fr;gap:10px}
+      .field{min-width:0;width:100%}
+      .field input,.field select,.field textarea{width:100%;min-height:48px;font-size:16px}
+      .btn{min-height:46px;font-size:13px}
+      .heading .btn{width:100%}
+      .tablewrap{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #ececef}
+      table{min-width:600px;font-size:12px}
+      .item{font-size:12px;gap:8px}
+      .small{font-size:11px;line-height:1.7}
+      .mobile-more-panel{left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));border-radius:16px;padding:14px}
+      .mobile-more-backdrop{z-index:79}
+    }
+    @media(max-width:390px){
+      .topbar{padding:0 12px}
+      .brand{font-size:18px}
+      .command-trigger{min-height:37px;padding:0 10px;gap:6px}
+      .command-trigger>span:nth-child(2){font-size:10px}
+      .command-trigger kbd{display:none}
+      #examFolioIdButton{padding:4px 8px;font-size:10px}
+      .main{padding-left:12px;padding-right:12px}
+      .bottomnav{padding-left:5px;padding-right:5px}
+      .bottomnav button{font-size:9px}
+      .grid{gap:7px}
+    }
+    @media(hover:none){.btn:hover,.nav button:hover,.exam-page-tools button:hover{background:inherit}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
     @media print{
       body{background:#fff!important}
-      .topbar,.sidebar,.bottomnav,.mobile-more-panel,.mobile-more-backdrop,.exam-page-tools,#commandBackdrop,#commandModal,#loginBackdrop,#loginDialog,#policyBackdrop,#policyDialog{display:none!important}
+      .topbar,.sidebar,.bottomnav,.mobile-more-panel,.mobile-more-backdrop,.exam-page-tools,#commandBackdrop,#commandModal,#loginBackdrop,#loginDialog,#policyBackdrop,#policyDialog,#examFolioIdButton,#examFolioIdMenu{display:none!important}
       .layout{display:block!important;max-width:none!important}
       .main{padding:0!important;max-width:none!important}
       .page{display:none!important}
@@ -24,52 +125,37 @@
       .panel,.card{box-shadow:none!important;break-inside:avoid;border-color:#ddd!important}
       button{display:none!important}
       a{color:#111!important;text-decoration:none!important}
-    }`;
+    }
+  `;
   document.head.appendChild(style);
 
-  pages.forEach((page) => {
-    if (page.querySelector('.exam-page-tools')) return;
-    const tools = document.createElement('div');
-    tools.className = 'exam-page-tools';
-    tools.setAttribute('role', 'toolbar');
-    tools.setAttribute('aria-label', 'ページ操作');
-    tools.innerHTML = `
-      <button type="button" data-exam-action="search" aria-label="機能を検索">⌕ <span class="exam-tool-label">機能を検索</span></button>
-      <button type="button" data-exam-action="print" aria-label="このページを印刷">▤ <span class="exam-tool-label">印刷</span></button>
-      <button type="button" data-exam-action="top" aria-label="ページの先頭へ">↑ <span class="exam-tool-label">ページ先頭</span></button>`;
-    const heading = page.querySelector('.heading');
-    if (heading) heading.insertAdjacentElement('afterend', tools);
-    else page.insertAdjacentElement('afterbegin', tools);
+  pages.forEach((page)=>{
+    if(page.querySelector('.exam-page-tools'))return;
+    const tools=document.createElement('div');
+    tools.className='exam-page-tools';tools.setAttribute('role','toolbar');tools.setAttribute('aria-label','ページ操作');
+    tools.innerHTML='<button type="button" data-exam-action="search" aria-label="機能を検索">⌕ <span class="exam-tool-label">機能を検索</span></button><button type="button" data-exam-action="print" aria-label="このページを印刷">▤ <span class="exam-tool-label">印刷</span></button><button type="button" data-exam-action="top" aria-label="ページの先頭へ">↑ <span class="exam-tool-label">ページ先頭</span></button>';
+    const heading=page.querySelector('.heading');
+    if(heading)heading.insertAdjacentElement('afterend',tools);else page.insertAdjacentElement('afterbegin',tools);
   });
 
-  document.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-exam-action]');
-    if (!button) return;
-    const action = button.dataset.examAction;
-    if (action === 'search') {
-      if (typeof window.openCommand === 'function') window.openCommand();
-      else document.querySelector('#commandInput')?.focus();
-    } else if (action === 'print') {
-      window.print();
-    } else if (action === 'top') {
-      window.scrollTo({top: 0, behavior: 'smooth'});
-    }
+  document.addEventListener('click',(event)=>{
+    const button=event.target.closest('[data-exam-action]');
+    if(!button)return;
+    const action=button.dataset.examAction;
+    if(action==='search'){if(typeof window.openCommand==='function')window.openCommand()}
+    else if(action==='print')window.print();
+    else if(action==='top')window.scrollTo({top:0,behavior:'smooth'});
   });
 
-  document.addEventListener('keydown', (event) => {
-    const target = event.target;
-    const typing = target && (target.matches('input,textarea,select,[contenteditable="true"]'));
-    if (typing || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === '/' && typeof window.openCommand === 'function') {
-      event.preventDefault();
-      window.openCommand();
-    }
+  document.addEventListener('keydown',(event)=>{
+    const target=event.target;
+    const typing=target&&(target.matches('input,textarea,select,[contenteditable="true"]'));
+    if(typing||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key==='/'&&typeof window.openCommand==='function'){event.preventDefault();window.openCommand()}
   });
 
-  // Make icon-only controls understandable to assistive technology.
-  document.querySelectorAll('button').forEach((button) => {
-    if (button.hasAttribute('aria-label') || button.textContent.trim()) return;
-    const title = button.getAttribute('title');
-    if (title) button.setAttribute('aria-label', title);
+  document.querySelectorAll('button').forEach((button)=>{
+    if(button.hasAttribute('aria-label')||button.textContent.trim())return;
+    const title=button.getAttribute('title');if(title)button.setAttribute('aria-label',title);
   });
 })();
