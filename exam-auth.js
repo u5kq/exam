@@ -71,14 +71,16 @@
       button.type = 'button';
       button.textContent = 'ログアウト';
       button.addEventListener('click', () => {
-        sessionStorage.removeItem(SESSION_KEY);
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (error) {}
         location.reload();
       });
       actions.appendChild(button);
     }
   };
 
-  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+  let hasSession = false;
+  try { hasSession = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (error) { hasSession = false; }
+  if (hasSession) {
     unlock();
   } else {
     document.getElementById('examAuthId').focus({preventScroll:true});
@@ -90,7 +92,8 @@
     const password = document.getElementById('examAuthPassword').value;
     const error = document.getElementById('examAuthError');
     if (id === DEMO_ID && password === DEMO_PASSWORD) {
-      sessionStorage.setItem(SESSION_KEY, '1');
+      try { sessionStorage.setItem(SESSION_KEY, '1'); }
+      catch (storageError) { error.textContent = 'このブラウザではログイン状態を保存できません。通常モードで開いてください。'; return; }
       error.textContent = '';
       unlock();
     } else {
