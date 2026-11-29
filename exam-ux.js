@@ -254,6 +254,84 @@
       #page-home .portfolio-heading>.btn{width:100%!important}
     }
   `;
+
+  /* Compact bottom navigation — prevent oversized inherited button sizing */
+  style.textContent += `
+    @media(max-width:820px){
+      #bottomNav.bottomnav{
+        box-sizing:border-box!important;
+        height:calc(78px + env(safe-area-inset-bottom))!important;
+        min-height:calc(78px + env(safe-area-inset-bottom))!important;
+        max-height:calc(78px + env(safe-area-inset-bottom))!important;
+        padding:5px 8px calc(5px + env(safe-area-inset-bottom))!important;
+        gap:3px!important;
+        align-items:center!important;
+        grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        overflow:hidden!important;
+      }
+      #bottomNav.bottomnav>button,
+      #bottomNav.bottomnav>button.active,
+      #bottomNav.bottomnav>#mobileMoreButton{
+        box-sizing:border-box!important;
+        width:100%!important;
+        height:58px!important;
+        min-height:58px!important;
+        max-height:58px!important;
+        margin:0!important;
+        padding:5px 2px!important;
+        border-radius:12px!important;
+        display:flex!important;
+        flex-direction:column!important;
+        align-items:center!important;
+        justify-content:center!important;
+        gap:3px!important;
+        font-size:10px!important;
+        line-height:1.15!important;
+        transform:none;
+      }
+      #bottomNav.bottomnav>button>b{
+        display:grid!important;
+        place-items:center!important;
+        width:21px!important;
+        height:21px!important;
+        flex:0 0 21px!important;
+        margin:0!important;
+        font-size:18px!important;
+        line-height:1!important;
+      }
+      #bottomNav.bottomnav>button>span{
+        display:block!important;
+        margin:0!important;
+        padding:0!important;
+        font-size:10px!important;
+        line-height:1.2!important;
+        white-space:nowrap!important;
+      }
+      #bottomNav.bottomnav>button.active{
+        background:#17181b!important;
+        color:#ffffff!important;
+        border:0!important;
+        box-shadow:none!important;
+      }
+      #bottomNav.bottomnav>button:not(.active){
+        background:transparent!important;
+        color:#666666!important;
+      }
+      #bottomNav.bottomnav>#mobileMoreButton .nav-more-icon{
+        width:21px!important;
+        height:21px!important;
+        flex:0 0 21px!important;
+      }
+      .main{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+    }
+    @media(max-width:390px){
+      #bottomNav.bottomnav{padding-left:5px!important;padding-right:5px!important}
+      #bottomNav.bottomnav>button,
+      #bottomNav.bottomnav>button.active,
+      #bottomNav.bottomnav>#mobileMoreButton{height:56px!important;min-height:56px!important;max-height:56px!important}
+      #bottomNav.bottomnav>button>span{font-size:9px!important}
+    }
+  `;
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
