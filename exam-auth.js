@@ -9,6 +9,7 @@
   style.textContent = `
     body.exam-locked{overflow:hidden}
     body.exam-locked .app{visibility:hidden!important;pointer-events:none!important}
+    body.exam-locked #bottomNav,body.exam-locked .bottomnav,body.exam-locked #mobileMorePanel,body.exam-locked #mobileMoreBackdrop{display:none!important;visibility:hidden!important;pointer-events:none!important}
     #examAuthGate{position:fixed;inset:0;z-index:99999;overflow:auto;background:#f7f7f8;color:#17191f;font-family:Inter,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
     #examAuthGate *{box-sizing:border-box}
     #examAuthGate [hidden]{display:none!important}
