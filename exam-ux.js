@@ -67,7 +67,7 @@
       .layout{grid-template-columns:220px minmax(0,1fr)}
       .main{padding-left:25px;padding-right:25px}
     }
-    @media(max-width:760px){
+    @media(max-width:820px){
       .topbar{height:60px;padding:0 16px}
       .topnote{display:none}
       .layout{display:block}
