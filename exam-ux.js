@@ -332,6 +332,119 @@
       #bottomNav.bottomnav>button>span{font-size:9px!important}
     }
   `;
+
+  /* Final navigation polish: floating, compact, balanced and monochrome */
+  style.textContent += `
+    @media(max-width:820px){
+      #bottomNav.bottomnav{
+        position:fixed!important;
+        left:12px!important;
+        right:12px!important;
+        bottom:calc(7px + env(safe-area-inset-bottom))!important;
+        width:auto!important;
+        height:66px!important;
+        min-height:66px!important;
+        max-height:66px!important;
+        box-sizing:border-box!important;
+        display:grid!important;
+        grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        align-items:center!important;
+        gap:4px!important;
+        padding:5px!important;
+        overflow:hidden!important;
+        border:1px solid #e6e6e8!important;
+        border-radius:19px!important;
+        background:rgba(255,255,255,.96)!important;
+        -webkit-backdrop-filter:blur(22px) saturate(1.25)!important;
+        backdrop-filter:blur(22px) saturate(1.25)!important;
+        box-shadow:0 7px 28px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.04)!important;
+      }
+      #bottomNav.bottomnav>button,
+      #bottomNav.bottomnav>button.active,
+      #bottomNav.bottomnav>#mobileMoreButton{
+        appearance:none!important;
+        -webkit-appearance:none!important;
+        box-sizing:border-box!important;
+        width:100%!important;
+        height:54px!important;
+        min-height:54px!important;
+        max-height:54px!important;
+        min-width:0!important;
+        margin:0!important;
+        padding:4px 1px!important;
+        display:flex!important;
+        flex-direction:column!important;
+        align-items:center!important;
+        justify-content:center!important;
+        gap:3px!important;
+        border:0!important;
+        border-radius:13px!important;
+        background:transparent!important;
+        color:#77797e!important;
+        box-shadow:none!important;
+        font-family:inherit!important;
+        font-size:9px!important;
+        font-weight:650!important;
+        line-height:1.1!important;
+        letter-spacing:0!important;
+        white-space:nowrap!important;
+        transform:none!important;
+        transition:background .18s ease,color .18s ease!important;
+      }
+      #bottomNav.bottomnav>button>b{
+        display:grid!important;
+        place-items:center!important;
+        width:21px!important;
+        height:21px!important;
+        flex:0 0 21px!important;
+        margin:0!important;
+        padding:0!important;
+        color:currentColor!important;
+        font-size:19px!important;
+        font-weight:600!important;
+        line-height:1!important;
+      }
+      #bottomNav.bottomnav>button>span{
+        display:block!important;
+        width:100%!important;
+        margin:0!important;
+        padding:0!important;
+        color:currentColor!important;
+        font-size:9px!important;
+        font-weight:650!important;
+        line-height:1.15!important;
+        text-align:center!important;
+        white-space:nowrap!important;
+      }
+      #bottomNav.bottomnav>button.active{
+        background:#17181b!important;
+        color:#fff!important;
+        font-weight:750!important;
+      }
+      #bottomNav.bottomnav>button:not(.active):active,
+      #bottomNav.bottomnav>button.active:active{
+        transform:scale(.96)!important;
+      }
+      #bottomNav.bottomnav>#mobileMoreButton .nav-more-icon{
+        display:block!important;
+        width:21px!important;
+        height:21px!important;
+        flex:0 0 21px!important;
+        fill:currentColor!important;
+      }
+      #bottomNav.bottomnav>#mobileMoreButton[aria-expanded="true"]{
+        background:#ededee!important;
+        color:#111!important;
+      }
+      .main{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+      .mobile-more-panel{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+    }
+    @media(max-width:390px){
+      #bottomNav.bottomnav{left:9px!important;right:9px!important;height:64px!important;min-height:64px!important;max-height:64px!important;padding:4px!important;gap:2px!important}
+      #bottomNav.bottomnav>button,#bottomNav.bottomnav>button.active,#bottomNav.bottomnav>#mobileMoreButton{height:54px!important;min-height:54px!important;max-height:54px!important}
+      #bottomNav.bottomnav>button>span{font-size:8.5px!important}
+    }
+  `;
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
