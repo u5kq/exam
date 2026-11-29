@@ -198,6 +198,16 @@
       #examAuthGate .auth-mobile-cta{display:none!important}
     }
   `;
+  style.textContent += `
+    #examFolioIdButton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 13px;border:1px solid #dedfe3;border-radius:999px;background:#f7f7f8;color:#111;font-size:12px;font-weight:700;white-space:nowrap}
+    #examFolioIdButton .folio-id-user-icon{width:18px;height:18px;flex:0 0 18px}
+    #examFolioIdButton .folio-id-chevron{font-size:14px;line-height:1;color:#666}
+    #examFolioIdButton[aria-expanded="true"]{background:#ededee;border-color:#c9c9c9}
+    #examFolioIdMenu{position:fixed;z-index:99998;right:12px;top:76px;width:min(280px,calc(100vw - 24px));padding:16px;background:#fff;border:1px solid #e4e5e8;border-radius:15px;box-shadow:0 18px 55px #17191f22;color:#17191f}
+    #examFolioIdMenu[hidden]{display:none!important}
+    #examFolioIdMenu button{width:100%;height:40px;border:1px solid #dedfe3;background:#fff;color:#111;border-radius:9px;margin-top:12px;font-size:12px;font-weight:700}
+    @media(max-width:620px){#examFolioIdButton{min-height:38px;padding:5px 10px;gap:6px;font-size:11px}#examFolioIdMenu{top:64px}}
+  `;
   document.head.appendChild(style);
   document.body.classList.add('exam-locked');
 
@@ -327,7 +337,7 @@
     if(actions&&!document.getElementById('examFolioIdButton')){
       const profile=document.createElement('button');
       profile.id='examFolioIdButton';profile.type='button';profile.className='id-chip';
-      profile.innerHTML='<span class="id-avatar">F</span><span>Folio ID</span><span aria-hidden="true">⌄</span>';
+      profile.innerHTML='<svg class="folio-id-user-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19c.7-3.2 3-4.8 6.5-4.8s5.8 1.6 6.5 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Folio ID</span><span class="folio-id-chevron" aria-hidden="true">⌄</span>';
       profile.setAttribute('aria-haspopup','true');profile.setAttribute('aria-expanded','false');
       const menu=document.createElement('div');menu.id='examFolioIdMenu';menu.hidden=true;
       menu.style.cssText='position:fixed;z-index:99998;right:16px;top:64px;width:min(290px,calc(100vw - 32px));padding:16px;background:#fff;border:1px solid #e4e5e8;border-radius:15px;box-shadow:0 18px 55px #17191f22;color:#17191f';
