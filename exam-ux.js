@@ -130,6 +130,46 @@
   style.textContent += "\n  /* Unified visual system — typography, icon rhythm and navigation clarity */\n  :root{\n    --ink:#191a1e;--muted:#707580;--line:#e6e7ea;--paper:#f7f7f8;\n    --surface:#fff;--accent:#25262b;--soft:#f0f1f2;\n    font-family:-apple-system,BlinkMacSystemFont,\"Hiragino Sans\",\"Noto Sans JP\",\"Yu Gothic UI\",Meiryo,sans-serif;\n    font-synthesis:none;text-rendering:optimizeLegibility;\n  }\n  html,body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,\"Hiragino Sans\",\"Noto Sans JP\",\"Yu Gothic UI\",Meiryo,sans-serif}\n  body{color:var(--ink);background:var(--paper);letter-spacing:.01em}\n  h1,h2,h3,.brand,.metric{font-family:inherit}\n  h1{letter-spacing:-.035em;line-height:1.25}\n  h2,h3{letter-spacing:-.02em;line-height:1.45}\n  p,.sub,.small,.muted{line-height:1.75}\n  button{font-family:inherit}\n  .nav button b,.bottomnav button b,.mobile-more-grid button b{\n    display:inline-grid;place-items:center;flex:0 0 22px;\n    width:22px;height:22px;line-height:1;font-size:17px;\n    font-family:inherit;font-weight:650;font-style:normal;\n    font-variant-numeric:tabular-nums;\n  }\n  .bottomnav button{gap:4px;min-height:54px}\n  .bottomnav button span{font-size:10px;line-height:1.25;letter-spacing:.01em}\n  .bottomnav button.active{background:#ededee;color:#191a1e}\n  #mobileMoreButton .nav-icon-more{\n    font-size:19px;letter-spacing:1px;font-weight:800;\n    transform:translateY(-3px);\n  }\n  #mobileMoreButton[aria-expanded=\"true\"]{background:#ededee;color:#191a1e}\n  .mobile-more-panel{\n    background:rgba(255,255,255,.98);border:1px solid #e3e4e7;\n    box-shadow:0 18px 54px rgba(20,22,28,.16);\n    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);\n  }\n  .mobile-more-head{display:flex;align-items:center;justify-content:space-between;gap:14px}\n  .mobile-more-head strong{font-size:15px;letter-spacing:-.02em}\n  .mobile-more-head small{display:block;margin-top:3px;color:#7b8089;font-size:10px;line-height:1.5}\n  .mobile-more-head>button{\n    display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;\n    border:1px solid #e5e6e9;border-radius:50%;background:#f7f7f8;\n    color:#42464e;font-size:20px;\n  }\n  .mobile-more-grid button{\n    display:flex;flex-direction:column;align-items:center;justify-content:center;\n    gap:8px;min-width:0;min-height:76px;padding:10px 5px;\n    border:1px solid #e8e9ec;border-radius:13px;background:#fafafb;\n    color:#30333a;font-size:11px;font-weight:650;line-height:1.4;\n    text-align:center;overflow-wrap:anywhere;\n  }\n  .mobile-more-grid button b{\n    width:30px;height:30px;flex-basis:30px;border-radius:10px;\n    background:#f0f1f2;color:#30333a;font-size:17px;\n  }\n  .mobile-more-grid button:active{background:#f0f0f2;border-color:#d8dade}\n  .mobile-more-legal{\n    display:flex;flex-wrap:wrap;align-items:center;gap:10px;\n    border-top:1px solid #ececef;margin-top:14px;padding-top:13px;\n  }\n  .mobile-more-legal a,.mobile-more-legal button{\n    color:#737883;font-size:10px;text-decoration:none;\n  }\n  .panel,.card,.home-panel,.home-stat{border-color:#e5e6e9}\n  .btn{letter-spacing:.01em}\n  .field input,.field select,.field textarea{font-family:inherit}\n  @media(max-width:760px){\n    .bottomnav{padding-left:8px;padding-right:8px}\n    .mobile-more-panel{max-height:min(72dvh,620px);overflow:auto}\n    .mobile-more-grid{gap:8px}\n    .mobile-more-grid button{min-height:72px}\n  }\n  @media(max-width:390px){\n    .bottomnav button span{font-size:9px}\n    .mobile-more-grid button{min-height:68px;font-size:10px}\n  }\n";
   style.textContent += "\n  /* folio.exam navigation icon alignment */\n  #mobileMoreButton.bottomnav-more{gap:4px;min-height:54px}\n  #mobileMoreButton .nav-more-icon{display:block;width:22px;height:22px;flex:0 0 22px;fill:currentColor;overflow:visible}\n  #mobileMoreButton[aria-expanded=\"true\"]{background:#ededee;color:#191a1e}\n  #mobileMoreButton:focus-visible{outline:3px solid #aeb1b8;outline-offset:2px}\n  .mobile-more-panel{overscroll-behavior:contain}\n";
   style.textContent += "\n  /* Strict monochrome identity: black, white and neutral grays only */\n  :root{--ink:#111111;--muted:#666666;--line:#E5E5E5;--paper:#FFFFFF;--white:#FFFFFF;--accent:#000000;--soft:#F2F2F2;color-scheme:light}\n  body{background:#FFFFFF;color:#111111}\n  .topbar,.sidebar,.panel,.card,.home-panel,.home-stat,.mobile-more-panel{background:#FFFFFF}\n  .nav button,.bottomnav button{color:#555555}\n  .nav button.active,.bottomnav button.active,#mobileMoreButton[aria-expanded=\"true\"]{background:#EEEEEE;color:#000000;border-color:#E5E5E5}\n  .btn{background:#000000;border-color:#000000;color:#FFFFFF}\n  .btn:hover{background:#222222;border-color:#222222}\n  .btn.light,.command-trigger,#examFolioIdButton,.exam-page-tools button{background:#FFFFFF;color:#111111;border-color:#DADADA}\n  .btn.light:hover,.command-trigger:hover,#examFolioIdButton:hover,.exam-page-tools button:hover{background:#F2F2F2;border-color:#BDBDBD}\n  .notice,.tag,th,.mobile-more-grid button,.mobile-more-grid button b{background:#F2F2F2;color:#333333;border-color:#E5E5E5}\n  .field input,.field select,.field textarea{background:#FFFFFF;color:#111111;border-color:#DADADA}\n  .field input:focus,.field select:focus,.field textarea:focus{border-color:#555555;box-shadow:0 0 0 3px rgba(0,0,0,.08)}\n  #examFolioIdButton .id-avatar{background:#000000;color:#FFFFFF}\n  .bottomnav{background:rgba(255,255,255,.97);border-top-color:#DDDDDD}\n  .mobile-more-panel{border-color:#DDDDDD}\n  a{color:#111111}\n";
+
+  /* Compact controls and correctly centered More drawer */
+  .btn{min-height:37px;padding:8px 12px;font-size:11px;border-radius:9px}
+  .btn.light{min-height:37px;padding:8px 12px}
+  .heading .btn{width:auto!important;min-width:0;align-self:flex-start}
+  .mobile-more-panel{
+    left:50%!important;right:auto!important;
+    width:min(560px,calc(100vw - 24px))!important;
+    transform:translate(-50%,16px)!important;
+    padding:12px 14px 14px;
+    border-radius:19px;
+  }
+  .mobile-more-panel.open{transform:translate(-50%,0)!important}
+  .mobile-more-grid{gap:7px}
+  .mobile-more-grid button{min-height:54px;padding:7px 9px;gap:8px;font-size:10px;border-radius:11px}
+  .mobile-more-grid button b{width:26px;height:26px;flex-basis:26px;font-size:15px}
+  .mobile-more-head{margin-bottom:11px}
+  .mobile-more-head strong{font-size:14px}
+  .mobile-more-head>button{width:32px;height:32px;flex-basis:32px;font-size:18px}
+  @media(max-width:820px){
+    .btn{min-height:39px;padding:9px 12px;font-size:12px}
+    .heading .btn{width:auto!important}
+    .mobile-more-panel{
+      left:50%!important;right:auto!important;
+      width:calc(100vw - 24px)!important;
+      max-width:560px;bottom:calc(70px + env(safe-area-inset-bottom));
+      max-height:min(74dvh,620px);overflow:auto;
+      transform:translate(-50%,16px)!important;
+    }
+    .mobile-more-panel.open{transform:translate(-50%,0)!important}
+    .mobile-more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .mobile-more-grid button{min-height:56px;padding:7px 9px}
+  }
+  @media(max-width:390px){
+    .btn{min-height:37px;padding:8px 10px;font-size:11px}
+    .mobile-more-panel{width:calc(100vw - 20px)!important;padding:11px 11px 12px}
+    .mobile-more-grid{gap:6px}
+    .mobile-more-grid button{min-height:52px;font-size:9px}
+  }
+
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
