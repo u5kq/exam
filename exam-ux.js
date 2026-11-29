@@ -170,6 +170,90 @@
     .mobile-more-grid button{min-height:52px;font-size:9px}
   }
 
+
+  /* Dashboard usability pass: restore touch targets and unify the home hierarchy */
+  style.textContent += `
+    /* Shared controls: readable and comfortably tappable */
+    .btn{min-height:44px;padding:10px 14px;font-size:13px;border-radius:11px}
+    .btn.light{min-height:44px;padding:10px 14px}
+    .heading .btn{width:auto!important;min-width:0;align-self:flex-start}
+    .text-action{min-height:38px;padding:8px 10px;border-radius:9px}
+    /* Home dashboard: calm monochrome surfaces */
+    #page-home{max-width:1160px}
+    #page-home .home-hero{
+      background:#111111!important;color:#ffffff!important;
+      border:1px solid #111111;box-shadow:none;border-radius:20px;
+    }
+    #page-home .home-hero:after{display:none!important}
+    #page-home .hero-live,#page-home .hero-caption{color:#d1d1d1}
+    #page-home .countdown-setting{background:#262626;border:1px solid #454545;border-radius:13px;padding:11px 13px}
+    #page-home .countdown-setting label{color:#dedede}
+    #page-home .countdown-setting input{color:#fff;background:#333;border:1px solid #666;min-height:42px}
+    #page-home .hero-bottom{border-top:1px solid #444;padding-top:13px;margin-top:14px}
+    #page-home .hero-bottom button{min-height:40px;background:#fff;color:#111;border:0;border-radius:10px;padding:8px 13px;font-weight:750}
+    #page-home .home-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    #page-home .home-quick-grid button{
+      min-height:112px;padding:15px;border:1px solid #e3e3e3;
+      background:#fff;color:#111;border-radius:15px;justify-content:flex-start;
+    }
+    #page-home .home-quick-grid button>span{
+      display:grid;place-items:center;width:34px;height:34px;
+      border-radius:10px;background:#111;color:#fff;font-size:17px;
+    }
+    #page-home .home-quick-grid b{font-size:12px;line-height:1.45;color:#111}
+    #page-home .home-quick-grid small{font-size:10px;color:#707070;line-height:1.5}
+    #page-home .home-stat-grid{gap:10px}
+    #page-home .home-stat,#page-home .home-stat:nth-child(n){
+      background:#fff!important;color:#111;border:1px solid #e3e3e3;
+      box-shadow:none;border-radius:15px;min-height:112px;
+    }
+    #page-home .home-stat .stat-label,#page-home .home-stat .stat-link{color:#555}
+    #page-home .home-stat strong{color:#111}
+    #page-home .home-panel,#page-home .portfolio-card{
+      background:#fff;border:1px solid #e3e3e3;box-shadow:none;border-radius:16px;
+    }
+    #page-home .portfolio-summary>*{border-color:#e3e3e3}
+    #page-home .mission-room{background:#f4f4f4;border:1px solid #e4e4e4;color:#111;border-radius:20px}
+    #page-home .mission-focus{background:#111;color:#fff;border-radius:16px}
+    #page-home .mission-focus .focus-caption,#page-home .mission-focus .focus-today{color:#d0d0d0}
+    #page-home .mission-focus .focus-preset{background:#333;color:#fff;border-color:#555}
+    #page-home .mission-focus .focus-preset.active,#page-home .mission-focus .focus-start{background:#fff;color:#111;border-color:#fff}
+    #page-home .mission-focus .focus-reset{background:transparent;color:#fff;border-color:#777}
+    #page-home .mission-pick,#page-home .mission-quote{background:#fff;color:#111;border:1px solid #e2e2e2;border-radius:15px}
+    #page-home .mission-pick p,#page-home .mission-quote small{color:#666}
+    #page-home .mission-pick button{background:#111;color:#fff;border-radius:10px;min-height:42px}
+    #page-home .mission-sticker{background:#111;color:#fff;border-radius:13px}
+    #page-home .home-section-head h2{color:#111}
+    /* Responsive dashboard: preserve a clear two-column mobile rhythm */
+    @media(max-width:820px){
+      .btn{min-height:44px;padding:10px 13px;font-size:13px}
+      .heading .btn{width:100%!important}
+      #page-home .home-hero{padding:17px;border-radius:17px}
+      #page-home .home-countdown{gap:12px}
+      #page-home .countdown-value{font-size:clamp(28px,8vw,42px)}
+      #page-home .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      #page-home .home-quick-grid button{min-height:104px;padding:12px}
+      #page-home .home-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      #page-home .home-stat{min-height:104px;padding:12px}
+      #page-home .home-columns{grid-template-columns:1fr;gap:10px}
+      #page-home .portfolio-grid{grid-template-columns:1fr;gap:10px}
+      #page-home .mission-grid{grid-template-columns:1fr;gap:10px}
+      #page-home .mission-room{padding:15px}
+    }
+    @media(max-width:430px){
+      #page-home .home-hero-top{align-items:flex-start;flex-direction:column;gap:5px}
+      #page-home .home-countdown{grid-template-columns:1fr}
+      #page-home .countdown-setting{display:flex;align-items:center;justify-content:space-between;gap:10px}
+      #page-home .countdown-setting input{width:min(58%,190px)}
+      #page-home .hero-bottom{align-items:flex-start;flex-direction:column}
+      #page-home .hero-bottom button{width:100%}
+      #page-home .home-quick-grid button{min-height:100px}
+      #page-home .home-quick-grid small{font-size:9px}
+      #page-home .home-section-head h2{font-size:16px}
+      #page-home .portfolio-heading{align-items:flex-start;flex-direction:column;gap:10px}
+      #page-home .portfolio-heading>.btn{width:100%!important}
+    }
+  `;
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
