@@ -11,6 +11,14 @@
     body.exam-locked .app{visibility:hidden!important;pointer-events:none!important}
     #examAuthGate{position:fixed;inset:0;z-index:99999;overflow:auto;background:#f7f7f8;color:#17191f;font-family:Inter,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
     #examAuthGate *{box-sizing:border-box}
+    #examAuthGate [hidden]{display:none!important}
+    #examPublicPolicy{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(15,16,20,.42);backdrop-filter:blur(5px)}
+    #examPublicPolicy[hidden]{display:none!important}
+    #examPublicPolicy .policy-card{width:min(100%,560px);max-height:min(78dvh,680px);overflow:auto;background:#fff;border:1px solid #e5e6e9;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0002}
+    #examPublicPolicy .policy-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    #examPublicPolicy h2{font-size:19px;margin:0}
+    #examPublicPolicy p{font-size:12px;line-height:1.9;color:#666b74}
+    #examPublicPolicy button{border:1px solid #e1e2e5;background:#fff;border-radius:9px;min-height:36px;padding:0 12px;font-size:11px;font-weight:700}
     #examAuthGate button,#examAuthGate input{font:inherit}
     #examAuthGate button{cursor:pointer}
     #examAuthGate .landing{min-height:100%;display:flex;flex-direction:column}
@@ -211,6 +219,7 @@
         <p class="login-foot">現在は動作確認用の仮ログインです。正式なFolio ID認証・アカウント登録・クラウド同期は未実装です。</p>
       </div>
     </section>
+    <div id="examPublicPolicy" hidden><section class="policy-card" role="dialog" aria-modal="true" aria-labelledby="examPublicPolicyTitle"><div class="policy-head"><h2 id="examPublicPolicyTitle">ポリシー</h2><button type="button" data-close-policy aria-label="閉じる">閉じる</button></div><div id="examPublicPolicyBody"></div></section></div>
     <div class="id-menu" id="examIdMenu" hidden><strong>Folio ID · EXAM-DEMO</strong><small>デモセッションでログイン中</small><button type="button" data-logout>ログアウト</button></div>
   `;
   document.body.appendChild(gate);
@@ -226,7 +235,15 @@
     if(target.hasAttribute('data-back'))showLanding();
     if(target.hasAttribute('data-demo')){showLogin();gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
-    if(target.dataset.policy&&typeof window.openPolicy==='function')window.openPolicy(target.dataset.policy);
+    if(target.dataset.policy){
+      const copy={
+        privacy:['プライバシーポリシー','<p>現在、成績・模試・志望校・学習記録などは利用中のブラウザ内に保存されます。クラウド同期は未実装です。</p><p>氏名・住所・受験番号・パスワードなどの個人情報や秘密情報は入力しないでください。仮ログインはデータ保護を保証しません。</p>'],
+        terms:['利用ポリシー','<p>Examは高校入試の情報整理・学習支援を目的とする非公式ツールです。実際の募集要項・選抜基準・日程・費用は学校や自治体の最新公式資料を確認してください。</p><p>シミュレーションは参考計算であり、合格を保証しません。オンライン出願練習は架空情報を使ってください。</p>'],
+        safety:['安全・免責事項','<p>Examは学校・教育委員会・出願システムの公式サービスではありません。入力した情報は利用中のブラウザに保存され、端末変更やブラウザデータ削除で失われる場合があります。</p><p>仮ログインはクライアント側のデモであり、公開ファイルやデータを保護する認証ではありません。</p>']
+      }[target.dataset.policy];
+      if(copy){gate.querySelector('#examPublicPolicyTitle').textContent=copy[0];gate.querySelector('#examPublicPolicyBody').innerHTML=copy[1];gate.querySelector('#examPublicPolicy').hidden=false;}
+    }
+    if(target.hasAttribute('data-close-policy'))gate.querySelector('#examPublicPolicy').hidden=true;
   });
 
   const unlock=()=>{
