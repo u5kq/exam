@@ -57,6 +57,13 @@
   const unlock = () => {
     document.body.classList.remove('exam-locked');
     gate.remove();
+    const loginButton = document.querySelector('.login-button');
+    if (loginButton) {
+      loginButton.textContent = 'ログイン済み';
+      loginButton.disabled = true;
+      loginButton.removeAttribute('onclick');
+      loginButton.setAttribute('aria-label', '仮ログイン中');
+    }
     const actions = document.querySelector('.topbar-actions');
     if (actions && !document.getElementById('examLogout')) {
       const button = document.createElement('button');
