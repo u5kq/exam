@@ -96,6 +96,42 @@
     #examAuthGate .demo-box{background:#f4f4f5;border-radius:12px;padding:12px;font-size:10px;line-height:1.8;color:#686d76;margin-top:13px}
     #examAuthGate .demo-box strong{color:#24262c}
     #examAuthGate .login-foot{font-size:9px;color:#898d95;line-height:1.7;margin:15px 0 0}
+
+    /* Monochrome identity and richer product presentation */
+    #examAuthGate .brand>span:not(.brand-mark){color:#111111!important}
+    #examAuthGate .brand>span:not(.brand-mark) small{color:#777b83!important}
+    #examAuthGate .hero h1 span{color:#777b83!important}
+    #examAuthGate .eyebrow{color:#55585f}
+    #examAuthGate .feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #examAuthGate .feature{min-height:178px;position:relative;overflow:hidden}
+    #examAuthGate .feature-icon{background:#17191f;color:#fff;width:39px;height:39px;border-radius:12px;font-weight:800}
+    #examAuthGate .feature p{font-size:11px}
+    #examAuthGate .workflow{border:1px solid #e3e4e7;border-radius:22px;background:#fff;padding:clamp(18px,3vw,30px);overflow:hidden}
+    #examAuthGate .workflow-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;position:relative}
+    #examAuthGate .workflow-step{position:relative;min-width:0;text-align:center;padding:16px 9px 14px;border:1px solid #e7e7e9;border-radius:15px;background:#fafafa}
+    #examAuthGate .workflow-step:not(:last-child):after{content:"→";position:absolute;right:-13px;top:30px;z-index:1;width:16px;height:20px;color:#777;font-size:15px;font-weight:800}
+    #examAuthGate .workflow-symbol{width:44px;height:44px;margin:0 auto 11px;border-radius:14px;background:#17191f;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800}
+    #examAuthGate .workflow-step b{display:block;font-size:12px;margin-bottom:5px}
+    #examAuthGate .workflow-step small{font-size:9px;color:#777b84;line-height:1.6;display:block}
+    #examAuthGate .workflow-caption{margin:15px 0 0;text-align:center;color:#777b84;font-size:10px;line-height:1.8}
+    #examAuthGate .feature-detail{display:block;margin-top:10px;padding-top:9px;border-top:1px solid #ededee;color:#555963;font-size:9px;line-height:1.65}
+    #examAuthGate .auth-mobile-cta{display:none!important}
+    @media(max-width:900px){#examAuthGate .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){
+      #examAuthGate .hero{padding-top:35px}
+      #examAuthGate .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      #examAuthGate .feature{min-height:175px;padding:14px}
+      #examAuthGate .workflow{padding:15px;border-radius:16px}
+      #examAuthGate .workflow-track{grid-template-columns:1fr;gap:8px}
+      #examAuthGate .workflow-step{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:11px;align-items:center;text-align:left;padding:10px 12px}
+      #examAuthGate .workflow-symbol{grid-row:span 2;width:38px;height:38px;margin:0;border-radius:12px}
+      #examAuthGate .workflow-step b{margin:0 0 3px}
+      #examAuthGate .workflow-step small{font-size:9px}
+      #examAuthGate .workflow-step:not(:last-child):after{content:"↓";right:auto;left:25px;top:auto;bottom:-14px;width:15px;height:18px;font-size:13px}
+      #examAuthGate .workflow-caption{text-align:left}
+      #examAuthGate .public-footer{padding-bottom:22px}
+    }
+
     #examAuthGate .auth-mobile-cta{display:none}
     #examAuthGate .id-chip{display:flex;align-items:center;gap:7px;border:1px solid #dedfe3;background:#fff;border-radius:999px;padding:8px 12px;color:#33363d;font-size:11px;font-weight:750}
     #examAuthGate .id-avatar{width:23px;height:23px;border-radius:50%;background:#17191f;color:#fff;display:grid;place-items:center;font-size:10px}
@@ -179,12 +215,27 @@
         <section class="section" id="features">
           <div class="section-head"><div><div class="eyebrow">ONE WORKSPACE</div><h2>受験に必要な機能を、まとめて。</h2></div><p>情報を探す場所と、記録する場所を分けずに。日々の準備から学校選びまで一続きで管理できます。</p></div>
           <div class="feature-grid">
-            <article class="feature"><div class="feature-icon">⌕</div><h3>高校データベース</h3><p>全国の学校を検索。学校情報や候補校を整理して比較。</p></article>
-            <article class="feature"><div class="feature-icon">↗</div><h3>志望校・入試分析</h3><p>選考比率や得点を入力し、参考値をシミュレーション。</p></article>
-            <article class="feature"><div class="feature-icon">▤</div><h3>成績・模試の記録</h3><p>内申や模試結果を記録し、変化や課題を確認。</p></article>
-            <article class="feature"><div class="feature-icon">✓</div><h3>学習タスク</h3><p>やること・期限・優先度を整理して日々の学習へ。</p></article>
-            <article class="feature"><div class="feature-icon">▦</div><h3>予定・出願準備</h3><p>説明会、締切、必要書類をまとめてチェック。</p></article>
-            <article class="feature"><div class="feature-icon">⌘</div><h3>クイック操作</h3><p>機能検索やショートカットで必要な画面へすぐ移動。</p></article>
+            <article class="feature"><div class="feature-icon">⌕</div><h3>高校データベース</h3><p>地域・学校名・条件から高校を探し、学校ごとの情報を確認。</p><small class="feature-detail">学校検索 · 詳細情報 · 条件絞り込み</small></article>
+            <article class="feature"><div class="feature-icon">⇄</div><h3>志望校比較</h3><p>気になる学校を並べて、通学や学費などの違いを整理。</p><small class="feature-detail">候補校 · 比較表 · お気に入り</small></article>
+            <article class="feature"><div class="feature-icon">∑</div><h3>入試シミュレーター</h3><p>内申や学力検査の条件を入力して、選考の目安を確認。</p><small class="feature-detail">得点入力 · 比率確認 · 条件別試算</small></article>
+            <article class="feature"><div class="feature-icon">▤</div><h3>内申・成績管理</h3><p>教科ごとの成績を記録し、学期ごとの変化を把握。</p><small class="feature-detail">教科別記録 · 推移 · 振り返り</small></article>
+            <article class="feature"><div class="feature-icon">◫</div><h3>模試・学力分析</h3><p>模試結果を蓄積し、得点や分野ごとの課題を見つける。</p><small class="feature-detail">模試履歴 · 分析 · 弱点の整理</small></article>
+            <article class="feature"><div class="feature-icon">✓</div><h3>学習タスク・計画</h3><p>やることや期限をまとめ、今日取り組む内容を明確に。</p><small class="feature-detail">タスク · 優先度 · スケジュール</small></article>
+            <article class="feature"><div class="feature-icon">▣</div><h3>出願・書類管理</h3><p>出願準備や必要書類、面接対策などを一か所に整理。</p><small class="feature-detail">出願管理 · 書類 · 面接準備</small></article>
+            <article class="feature"><div class="feature-icon">⌘</div><h3>過去問・クイック操作</h3><p>過去問の記録や機能検索を使って、必要な作業へ移動。</p><small class="feature-detail">過去問分析 · 検索 · ページ操作</small></article>
+          </div>
+        </section>
+        <section class="section" aria-labelledby="workflowTitle">
+          <div class="section-head"><div><div class="eyebrow">FROM INFORMATION TO ACTION</div><h2 id="workflowTitle">情報を集めて、比べて、次の一歩へ。</h2></div><p>受験準備の流れを、ひとつのワークスペースでつなげます。</p></div>
+          <div class="workflow" role="img" aria-label="高校を探す、候補を比較する、成績や模試を記録する、入試の目安を確認する、学習と出願の準備を進める流れ">
+            <div class="workflow-track">
+              <div class="workflow-step"><span class="workflow-symbol">⌕</span><b>01 高校を探す</b><small>学校情報・条件検索</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">⇄</span><b>02 比較する</b><small>候補校・違いを整理</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">▤</span><b>03 記録する</b><small>内申・模試・学習</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">∑</span><b>04 見通しを立てる</b><small>入試条件・得点の試算</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">✓</span><b>05 準備を進める</b><small>タスク・出願・書類</small></div>
+            </div>
+            <p class="workflow-caption">入力した内容をもとに、自分の状況を整理。合格を保証するものではなく、学校・入試の最新情報は公式資料で確認してください。</p>
           </div>
         </section>
         <section class="section" id="how">
