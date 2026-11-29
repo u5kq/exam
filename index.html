@@ -575,12 +575,19 @@ initialSchoolCatalog.forEach((s,i)=>{
  const existing=(code?existingSchoolsByCode.get(code):null)||legacySchoolsByNamePlace.get(nameKey);
  if(existing){
   const wasSeeded=existing.seeded===true;
-  if(wasSeeded){existing.name=s[0];existing.place=s[1];existing.type=s[2]}
+  if(wasSeeded){
+   if(existing.name!==s[0]||existing.place!==s[1]||existing.type!==s[2]){
+    existing.name=s[0];existing.place=s[1];existing.type=s[2];catalogChanged=true;
+   }
+  }
   if(meta){
-   Object.entries(meta).forEach(([k,v])=>{if(wasSeeded||existing[k]===undefined||existing[k]===null||existing[k]==='')existing[k]=v});
+   Object.entries(meta).forEach(([k,v])=>{
+    if((wasSeeded||existing[k]===undefined||existing[k]===null||existing[k]==='')&&existing[k]!==v){
+     existing[k]=v;catalogChanged=true;
+    }
+   });
    if(code)existingSchoolsByCode.set(code,existing);
   }
-  catalogChanged=true;
  }else{
   const added={id:'mext-'+(code||i),name:s[0],place:s[1],type:s[2],url:'',seeded:true,...(meta||{verification:'公式情報未確認'})};
   schools.push(added);if(code)existingSchoolsByCode.set(code,added);catalogChanged=true;
@@ -594,7 +601,7 @@ const officialSchoolCorrections=[
  {code:'D134310000415',name:'シンギュラリティ高等学校',place:'広島県呉市・安芸郡府中町',address:'安浦キャンパス：広島県呉市安浦町大字中切330／向洋駅前キャンパス：広島県安芸郡府中町青崎南5-11',postal:'〒737-2504／〒735-0017',url:'https://singularity.ed.jp/',verification:'学校公式サイトで校名・2キャンパス所在地を確認（2026/11/28）',sourceUrl:'https://singularity.ed.jp/information/'}
 ];
 officialSchoolCorrections.forEach(c=>{const x=schools.find(y=>y.schoolCode===c.code);if(x)Object.assign(x,c)});
-save('schools',schools);
+if(catalogChanged)save('schools',schools);
 /* VERIFIED SCHOOL EVENT SEED: Komaba Gakuen, 2027 admissions */
 const komabaSchool=schools.find(x=>schoolKey(x.name)===schoolKey('駒場学園'));
 if(komabaSchool&&!events.some(e=>e.date==='2026-12-05'&&e.schoolName==='駒場学園'&&String(e.name||'').includes('普通科'))){
