@@ -7,7 +7,7 @@
   const style = document.createElement('style');
   style.textContent = `
     .exam-page-tools{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:-8px 0 14px}
-    .exam-page-tools button{appearance:none;border:1px solid #e1e2e5;background:#fff;color:#34373d;border-radius:8px;min-height:36px;padding:7px 11px;font:600 11px/1.2 inherit;cursor:pointer}
+    .exam-page-tools button{appearance:none;border:1px solid #e1e2e5;background:#fff;color:#34373d;border-radius:8px;min-height:36px;padding:7px 11px;font:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer}
     .exam-page-tools button:hover{background:#f2f2f3}
     .exam-page-tools button:focus-visible{outline:3px solid #aeb1b8;outline-offset:2px}
     button,a,input,select,textarea{touch-action:manipulation}
