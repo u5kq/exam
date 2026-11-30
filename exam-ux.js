@@ -445,6 +445,58 @@
       #bottomNav.bottomnav>button>span{font-size:8.5px!important}
     }
   `;
+  /* Final compact navigation override: one predictable hit area and sane stacking. */
+  style.textContent += `
+    @media(max-width:820px){
+      body>#bottomNav.bottomnav{
+        position:fixed!important;
+        left:9px!important;right:9px!important;
+        bottom:calc(6px + env(safe-area-inset-bottom))!important;
+        width:auto!important;height:56px!important;
+        min-height:56px!important;max-height:56px!important;
+        display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+        gap:2px!important;padding:4px!important;
+        box-sizing:border-box!important;overflow:hidden!important;
+        z-index:10000!important;isolation:isolate!important;
+        visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+        border:1px solid #e5e5e7!important;border-radius:15px!important;
+        background:rgba(255,255,255,.98)!important;
+        box-shadow:0 4px 18px rgba(0,0,0,.09)!important;
+      }
+      body>#bottomNav.bottomnav>button{
+        position:relative!important;z-index:1!important;
+        display:flex!important;align-items:center!important;justify-content:center!important;
+        flex-direction:column!important;gap:2px!important;
+        width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+        min-width:0!important;margin:0!important;padding:3px 1px!important;
+        border:0!important;border-radius:10px!important;
+        background:transparent!important;color:#666!important;
+        font-size:9px!important;line-height:1.1!important;font-weight:650!important;
+        pointer-events:auto!important;touch-action:manipulation!important;
+        -webkit-tap-highlight-color:transparent!important;
+      }
+      body>#bottomNav.bottomnav>button>b,
+      body>#bottomNav.bottomnav>#mobileMoreButton .nav-more-icon{
+        display:grid!important;place-items:center!important;
+        width:18px!important;height:18px!important;flex:0 0 18px!important;
+        margin:0!important;font-size:17px!important;line-height:1!important;
+      }
+      body>#bottomNav.bottomnav>button>span{
+        display:block!important;width:100%!important;margin:0!important;padding:0!important;
+        font-size:8.5px!important;line-height:1.1!important;text-align:center!important;
+        white-space:nowrap!important;
+      }
+      body>#bottomNav.bottomnav>button.active{
+        background:#171717!important;color:#fff!important;font-weight:750!important;
+      }
+      body>#mobileMoreBackdrop{z-index:9998!important;pointer-events:none}
+      body>#mobileMoreBackdrop.open{pointer-events:auto}
+      body>#mobileMorePanel{z-index:9999!important;pointer-events:none}
+      body>#mobileMorePanel.open{pointer-events:auto}
+      .main{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+      .mobile-more-panel{bottom:calc(68px + env(safe-area-inset-bottom))!important}
+    }
+  `;
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
