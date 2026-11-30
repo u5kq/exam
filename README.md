@@ -64,6 +64,7 @@
 
 - GitHub Pages: `main` ブランチ / root フォルダ
 - メイン画面: `index.html`
+- メインアプリケーション処理（キャッシュ可能な外部スクリプト）: `exam-app.js`
 - UI・モバイル表示・印刷: `exam-ux.js`
 - モバイルナビゲーションの独立レイヤー・タップ処理: `exam-navigation.js`
 - デモ認証: `exam-auth.js`
