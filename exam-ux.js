@@ -600,6 +600,11 @@
     if(heading)heading.insertAdjacentElement('afterend',tools);else page.insertAdjacentElement('afterbegin',tools);
   });
 
+  // All standalone controls are explicitly non-submit buttons.
+  document.querySelectorAll('button:not([type])').forEach((button)=>{
+    if(!button.closest('form'))button.type='button';
+  });
+
   document.addEventListener('click',(event)=>{
     const button=event.target.closest('[data-exam-action]');
     if(!button)return;
