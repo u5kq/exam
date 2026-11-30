@@ -73,7 +73,7 @@
     }
     body.exam-locked>#bottomNav,body.exam-locked>#mobileMoreBackdrop,
     body.exam-locked>#mobileMorePanel{visibility:hidden!important;pointer-events:none!important}
-    @media(min-width:761px){body>#bottomNav.bottomnav{display:none!important}}
+    @media(min-width:821px){body>#bottomNav.bottomnav{display:none!important}}
     @media(max-width:390px){body>#bottomNav.bottomnav{left:7px!important;right:7px!important}}
   `;
   document.head.appendChild(style);
