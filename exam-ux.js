@@ -132,6 +132,7 @@
   style.textContent += "\n  /* Strict monochrome identity: black, white and neutral grays only */\n  :root{--ink:#111111;--muted:#666666;--line:#E5E5E5;--paper:#FFFFFF;--white:#FFFFFF;--accent:#000000;--soft:#F2F2F2;color-scheme:light}\n  body{background:#FFFFFF;color:#111111}\n  .topbar,.sidebar,.panel,.card,.home-panel,.home-stat,.mobile-more-panel{background:#FFFFFF}\n  .nav button,.bottomnav button{color:#555555}\n  .nav button.active,.bottomnav button.active,#mobileMoreButton[aria-expanded=\"true\"]{background:#EEEEEE;color:#000000;border-color:#E5E5E5}\n  .btn{background:#000000;border-color:#000000;color:#FFFFFF}\n  .btn:hover{background:#222222;border-color:#222222}\n  .btn.light,.command-trigger,#examFolioIdButton,.exam-page-tools button{background:#FFFFFF;color:#111111;border-color:#DADADA}\n  .btn.light:hover,.command-trigger:hover,#examFolioIdButton:hover,.exam-page-tools button:hover{background:#F2F2F2;border-color:#BDBDBD}\n  .notice,.tag,th,.mobile-more-grid button,.mobile-more-grid button b{background:#F2F2F2;color:#333333;border-color:#E5E5E5}\n  .field input,.field select,.field textarea{background:#FFFFFF;color:#111111;border-color:#DADADA}\n  .field input:focus,.field select:focus,.field textarea:focus{border-color:#555555;box-shadow:0 0 0 3px rgba(0,0,0,.08)}\n  #examFolioIdButton .id-avatar{background:#000000;color:#FFFFFF}\n  .bottomnav{background:rgba(255,255,255,.97);border-top-color:#DDDDDD}\n  .mobile-more-panel{border-color:#DDDDDD}\n  a{color:#111111}\n";
 
   /* Compact controls and correctly centered More drawer */
+  style.textContent += `
   .btn{min-height:37px;padding:8px 12px;font-size:11px;border-radius:9px}
   .btn.light{min-height:37px;padding:8px 12px}
   .heading .btn{width:auto!important;min-width:0;align-self:flex-start}
@@ -169,7 +170,7 @@
     .mobile-more-grid{gap:6px}
     .mobile-more-grid button{min-height:52px;font-size:9px}
   }
-
+  `;
 
   /* Dashboard usability pass: restore touch targets and unify the home hierarchy */
   style.textContent += `
