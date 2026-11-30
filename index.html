@@ -671,34 +671,65 @@ function showMoreSchools(){
 }
 function renderSchools(){
  const el=document.getElementById('schoolRows');if(!el)return;
- const rawQuery=(document.getElementById('schoolSearch')?.value||'').trim().toLowerCase(),queryTokens=rawQuery.split(/[\\s　]+/).filter(Boolean),q=rawQuery,type=document.getElementById('schoolFilter')?.value||'',schoolCategory=document.getElementById('schoolCategoryFilter')?.value||'',prefecture=document.getElementById('prefectureFilter')?.value||'',clubType=document.getElementById('clubFinderType')?.value||'all',sort=document.getElementById('schoolSort')?.value||'name';
- const allSchools=schools.filter(s=>schoolKey(s.name)!=='麻生総合');
- const schoolResults=allSchools.map(s=>{
+ const rawQuery=(document.getElementById('schoolSearch')?.value||'').trim().toLowerCase();
+ const queryTokens=rawQuery.split(/[\\s　]+/).filter(Boolean);
+ const q=rawQuery,type=document.getElementById('schoolFilter')?.value||'';
+ const schoolCategory=document.getElementById('schoolCategoryFilter')?.value||'';
+ const prefecture=document.getElementById('prefectureFilter')?.value||'';
+ const clubType=document.getElementById('clubFinderType')?.value||'all';
+ const sort=document.getElementById('schoolSort')?.value||'name';
+ const schoolResults=[];
+ for(const s of schools){
+  if(schoolKey(s.name)==='麻生総合')continue;
+  if(type&&s.type!==type)continue;
+  if(schoolCategory&&s.schoolKind!==schoolCategory)continue;
   const cacheKey=String(s.schoolCode||s.id||s.name);
   let cached=schoolRenderCache.get(cacheKey);
   if(!cached){
-   const research=schoolResearchByCode?.[s.schoolCode]||schoolResearch[schoolKey(s.name)]||{},profile=research.profile||{},lists=getSchoolClubLists(s),clubEntries=[];
-   [['sports','運動部'],['culture','文化部']].forEach(([key,label])=>splitClubEntries(lists[key]).forEach(name=>clubEntries.push({name,category:label})));
+   const research=schoolResearchByCode?.[s.schoolCode]||schoolResearch[schoolKey(s.name)]||{};
+   const profile=research.profile||{},lists=getSchoolClubLists(s),clubEntries=[];
+   for(const [key,label] of [['sports','運動部'],['culture','文化部']]){
+    for(const name of splitClubEntries(lists[key]))clubEntries.push({name,category:label});
+   }
    const nonClubResearch=(research.items||[]).filter(x=>!String(x[0]||'').includes('部活動')).map(x=>x.join(' ')).join(' ');
-   cached={research,profile,clubEntries,nonClubResearch};
+   const baseSearchable=[s.name,s.place,s.address,s.schoolCode,profile.address,Object.values(schoolDetails[String(s.id)]||{}).join(' '),nonClubResearch].join(' ').toLowerCase();
+   cached={research,profile,clubEntries,nonClubResearch,baseSearchable};
    schoolRenderCache.set(cacheKey,cached);
   }
-  const {profile,clubEntries,nonClubResearch}=cached;
+  const {profile,clubEntries}=cached;
+  const addressText=[s.place,s.address,profile.address].filter(Boolean).join(' ');
+  if(prefecture&&!addressText.includes(prefecture))continue;
   const visibleClubs=clubType==='all'?clubEntries:clubEntries.filter(x=>x.category===(clubType==='sports'?'運動部':'文化部'));
-  const searchable=[s.name,s.place,s.address,s.schoolCode,profile.address,Object.values(schoolDetails[String(s.id)]||{}).join(' '),nonClubResearch,visibleClubs.map(x=>x.name).join(' ')].join(' ').toLowerCase();
+  if(clubType!=='all'&&!visibleClubs.length)continue;
+  if(queryTokens.length){
+   const haystack=cached.baseSearchable+' '+visibleClubs.map(x=>x.name).join(' ').toLowerCase();
+   if(!queryTokens.every(token=>haystack.includes(token)))continue;
+  }
   const matchedClubs=q?visibleClubs.filter(x=>queryTokens.every(token=>x.name.toLowerCase().includes(token))):visibleClubs;
-  const addressText=[s.place,s.address,profile.address].filter(Boolean).join(' '),prefectureMatch=!prefecture||addressText.includes(prefecture),clubDataMatch=clubType==='all'||visibleClubs.length>0,keywordMatch=!queryTokens.length||queryTokens.every(token=>searchable.includes(token));
-  return {school:s,profile,clubEntries:visibleClubs,matchedClubs,match:(!type||s.type===type)&&(!schoolCategory||s.schoolKind===schoolCategory)&&prefectureMatch&&clubDataMatch&&keywordMatch};
- }).filter(x=>x.match);
- if(sort==='deviation')schoolResults.sort((a,b)=>(Number((b.profile.deviation||'').split('-').pop())||0)-(Number((a.profile.deviation||'').split('-').pop())||0));else schoolResults.sort((a,b)=>a.school.name.localeCompare(b.school.name,'ja'));
- const campusPanel=document.getElementById('correspondenceCampusDirectory'),campusCards=[...(campusPanel?.querySelectorAll('.correspondence-campus-card')||[])];
+  schoolResults.push({school:s,profile,clubEntries:visibleClubs,matchedClubs});
+ }
+ if(sort==='deviation')schoolResults.sort((a,b)=>(Number((b.profile.deviation||'').split('-').pop())||0)-(Number((a.profile.deviation||'').split('-').pop())||0));
+ else schoolResults.sort((a,b)=>a.school.name.localeCompare(b.school.name,'ja'));
+ const campusPanel=document.getElementById('correspondenceCampusDirectory');
+ const campusCards=campusPanel?[...campusPanel.querySelectorAll('.correspondence-campus-card')]:[];
  const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>card.textContent.toLowerCase().includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
- const total=schoolResults.length+campusResults.length,count=document.getElementById('schoolCount');if(count)count.textContent='検索結果 '+total+'件（対象校 '+schoolResults.length+'件 ／ 通信制キャンパス・学習施設 '+campusResults.length+'施設）・登録校データ '+schools.length+'件';
- const schoolHtml=schoolResults.slice(0,schoolResultLimit).map(x=>{const s=x.school,p=x.profile,research=schoolResearchByCode?.[s.schoolCode]||schoolResearch[schoolKey(s.name)]||{},audit=schoolAuditFlags[schoolKey(s.name)],kindLabel=s.schoolKind==='D2'?'中等教育学校（後期課程）':s.schoolKind==='E1'?'特別支援学校（学部構成は別確認）':'高等学校',visibleClubs=q?x.matchedClubs:x.clubEntries,clubHtml=visibleClubs.length?'<div class="unified-result-clubs">'+visibleClubs.slice(0,12).map(c=>'<span class="unified-result-club">'+esc(c.category)+'：'+esc(c.name)+'</span>').join('')+(visibleClubs.length>12?'<span class="unified-result-club">ほか '+(visibleClubs.length-12)+' 件</span>':'')+'</div>':'',researchMeta=(research.items||[]).length?'個別調査項目 '+research.items.length+'件 ・ 出典リンク '+(research.links||[]).length+'件'+(research.checkedAt?' ・ 確認日 '+research.checkedAt:''):'個別調査情報は未登録',official=p.official||(s.url&&/^https:/.test(s.url)?s.url:'');return '<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(s.name)+'</div><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" onclick="openSchoolDetailByCode(this.dataset.schoolCode,this.dataset.schoolName)">学校詳細を見る</button></div></article>'}).join('');
- const campusHtml=campusResults.map(c=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(c.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(c.kind)+' ・ '+esc(c.text)+'</div><div class="unified-result-actions"><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
+ const total=schoolResults.length+campusResults.length;
+ const count=document.getElementById('schoolCount');
+ if(count)count.textContent='検索結果 '+total+'件（対象校 '+schoolResults.length+'件 ／ 通信制キャンパス・学習施設 '+campusResults.length+'施設）・登録校データ '+schools.length+'件';
+ const schoolHtml=schoolResults.slice(0,schoolResultLimit).map(x=>{
+  const s=x.school,p=x.profile;
+  const research=schoolResearchByCode?.[s.schoolCode]||schoolResearch[schoolKey(s.name)]||{};
+  const audit=schoolAuditFlags[schoolKey(s.name)];
+  const kindLabel=s.schoolKind==='D2'?'中等教育学校（後期課程）':s.schoolKind==='E1'?'特別支援学校（学部構成は別確認）':'高等学校';
+  const visibleClubs=q?x.matchedClubs:x.clubEntries;
+  const clubHtml=visibleClubs.length?'<div class="unified-result-clubs">'+visibleClubs.slice(0,12).map(club=>'<span class="unified-result-club">'+esc(club.category)+'：'+esc(club.name)+'</span>').join('')+(visibleClubs.length>12?'<span class="unified-result-club">ほか '+(visibleClubs.length-12)+' 件</span>':'')+'</div>':'';
+  const researchMeta=(research.items||[]).length?'個別調査項目 '+research.items.length+'件 ・ 出典リンク '+(research.links||[]).length+'件'+(research.checkedAt?' ・ 確認日 '+research.checkedAt:''):'個別調査情報は未登録';
+  const official=p.official||(s.url&&/^https:/.test(s.url)?s.url:'');
+  return '<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(s.name)+'</div><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" onclick="openSchoolDetailByCode(this.dataset.schoolCode,this.dataset.schoolName)">学校詳細を見る</button></div></article>';
+ }).join('');
+ const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
  el.innerHTML=total?schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(80,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
 }
-
 function getSchoolClubLists(school){
  const override=schoolClubOverridesByCode[school.schoolCode];
  const research=override?{items:override.items}:(schoolResearchByCode?.[school.schoolCode]||schoolResearch[schoolKey(school.name)]);
