@@ -52,6 +52,9 @@
         button=document.createElement('button');
         button.type='button';
         button.className='exam-favorite-button';
+        const star=document.createElement('span');star.className='exam-star';star.setAttribute('aria-hidden','true');
+        const label=document.createElement('span');label.className='exam-favorite-label';
+        button.append(star,label);
         button.addEventListener('click',()=>{
           const current=button.dataset.favoriteKey;
           if(favorites.includes(current))favorites=favorites.filter(x=>x!==current);
@@ -85,7 +88,9 @@
     document.querySelectorAll('.exam-favorite-button').forEach(button=>{
       const active=favorites.includes(button.dataset.favoriteKey);
       button.setAttribute('aria-pressed',String(active));
-      button.innerHTML='<span class="exam-star">'+(active?'★':'☆')+'</span>'+(active?'保存済み':'候補に保存');
+      const star=button.querySelector('.exam-star'),label=button.querySelector('.exam-favorite-label');
+      if(star)star.textContent=active?'★':'☆';
+      if(label)label.textContent=active?'保存済み':'候補に保存';
     });
     const count=document.getElementById('examFavoriteCount');
     if(count)count.textContent=favorites.length+'校を保存中';
