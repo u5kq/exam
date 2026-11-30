@@ -64,7 +64,8 @@
 
 - GitHub Pages: `main` ブランチ / root フォルダ
 - メイン画面: `index.html`
-- UI・モバイル操作: `exam-ux.js`
+- UI・モバイル表示・印刷: `exam-ux.js`
+- モバイルナビゲーションの独立レイヤー・タップ処理: `exam-navigation.js`
 - デモ認証: `exam-auth.js`
 - 学校候補の保存: `exam-school-shortlist.js`
 - 学校カタログ生成スクリプト: `scripts/build-school-catalog.py`
