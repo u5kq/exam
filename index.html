@@ -622,13 +622,21 @@ function closeMobileMore(){const panel=document.getElementById('mobileMorePanel'
  const backdrop=document.getElementById('mobileMoreBackdrop');
  [nav,backdrop,panel].forEach(el=>{if(el&&el.parentElement!==document.body)document.body.appendChild(el)});
  if(nav){
-  nav.querySelectorAll('button[data-page]').forEach(button=>{
-   const page=button.getAttribute('data-page');
-   button.onclick=function(){showPage(page)};
-   button.setAttribute('type','button');
+  /* Use one delegated listener. Remove inline handlers to avoid double toggles
+     and keep taps reliable after the navigation is moved under <body>. */
+  nav.querySelectorAll('button').forEach(button=>{
+   button.onclick=null;
+   button.removeAttribute('onclick');
+   button.type='button';
   });
-  const more=document.getElementById('mobileMoreButton');
-  if(more){more.onclick=function(){toggleMobileMore()};more.setAttribute('type','button')}
+  nav.addEventListener('click',function(event){
+   const button=event.target.closest('button');
+   if(!button||!nav.contains(button))return;
+   event.preventDefault();
+   if(button.id==='mobileMoreButton'){toggleMobileMore();return}
+   const page=button.getAttribute('data-page');
+   if(page)showPage(page);
+  },true);
  }
  /* Bind every destination inside the mobile "More" drawer.
     The drawer is moved under body above, so bind after it is mounted. */
@@ -636,7 +644,9 @@ function closeMobileMore(){const panel=document.getElementById('mobileMorePanel'
   panel.querySelectorAll('button[data-page]').forEach(button=>{
    const page=button.getAttribute('data-page');
    button.type='button';
-   button.onclick=function(){showPage(page)};
+   button.onclick=null;
+   button.removeAttribute('onclick');
+   button.addEventListener('click',function(event){event.preventDefault();showPage(page)});
   });
  }
  const date=document.getElementById('examTargetDate');
