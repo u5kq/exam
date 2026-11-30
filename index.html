@@ -510,10 +510,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 
 <section class="page" id="page-compare">
 <div class="eyebrow">SCHOOL COMPARISON</div>
-<div class="heading"><div><h1>志望校を比較</h1><div class="sub">気になる高校を最大5校まで登録。条件検索・優先順位・学校情報をまとめて比較できます。</div></div></div>
+<div class="heading"><div><h1>志望校を比較</h1><div class="sub">気になる高校を最大4校まで登録。条件検索・優先順位・学校情報をまとめて比較できます。</div></div></div>
 <div class="compare-summary" id="compareSummary"></div>
 <div class="panel compare-select-panel">
- <div class="compare-panel-head"><div><h2 class="section-title">① 比較する学校を選ぶ</h2><p class="small">学校名・地域・部活動などで検索できます。チェックすると比較表に追加されます。</p></div><span class="tag" id="compareCount">0 / 5校</span></div>
+ <div class="compare-panel-head"><div><h2 class="section-title">① 比較する学校を選ぶ</h2><p class="small">学校名・地域・部活動などで検索できます。チェックすると比較表に追加されます。</p></div><span class="tag" id="compareCount">0 / 4校</span></div>
  <div class="compare-search-row"><input id="compareSearch" type="search" placeholder="学校名・市区町村・キーワードで検索" oninput="renderCompare()"><select id="compareType" onchange="renderCompare()"><option value="">すべての区分</option><option value="公立">公立</option><option value="私立">私立</option></select></div>
  <div class="compare-selected" id="compareSelected"></div>
  <div class="compare-checks" id="compareChecks"></div>
@@ -563,6 +563,7 @@ if(Array.isArray(window.FOLIO_EXTRA_SCHOOL_CATALOG)){
  });
 }
 let schools=load('schools',[]),mocks=load('mocks',[]),grades=load('grades',{}),events=load('events',[]),tasks=load('tasks',[]),applications=load('applications',[]),compareIds=load('compareIds',[]),preps=load('preps',[]),papers=load('papers',[]),documents=load('documents',[]),sources=load('sources',[]);
+if(compareIds.length>4){compareIds=compareIds.slice(0,4);save('compareIds',compareIds)}
 let gradeTerm=localStorage.getItem('folioExam_gradeTerm')||'';
 const schoolKey=s=>String(s||'').replace(/神奈川県立|川崎市立|高等学校|高校|\\s/g,'').toLowerCase();const schoolAuditFlags={"麻生総合":{label:"2026年4月に再編統合",note:"2026年4月、田奈高校と再編統合し、新校（青葉総合高校）として開校。麻生総合高校名での現行募集校ではありません。",url:"https://www.pen-kanagawa.ed.jp/tana-h/shinkou.html",checkedAt:"2026-11-28"},"京北学園白山":{label:"休校・現行募集なし",note:"東洋大学の公式案内では、京北学園白山高等学校は2016年4月より休校。現行の募集校として扱わないよう注意が必要です。",url:"https://www.toyo.ac.jp/about/introducing/yellowpage/index.html",checkedAt:"2026-11-28"},"横浜翠嵐":{label:"定時制は2026年度から募集停止",note:"横浜翠嵐高校は全日制と定時制を区別してください。2026年度入学者選抜から定時制課程の募集を停止しています。全日制まで募集停止という意味ではありません。",url:"https://www.pref.kanagawa.jp/documents/120464/r8bosyuannna1.pdf",checkedAt:"2026-11-28"},"向の岡工業":{label:"定時制は2025年度から募集停止",note:"向の岡工業高校は課程別の確認が必要です。定時制課程は2025年度入学者選抜から募集停止。学校全体・全日制の募集停止を示すものではありません。",url:"https://www.pref.kanagawa.jp/documents/120464/r8bosyuannna1.pdf",checkedAt:"2026-11-28"},"磯子工業":{label:"定時制は2026年度から募集停止",note:"磯子工業高校は課程別の確認が必要です。定時制課程は2026年度入学者選抜から募集停止。全日制課程とは区別してください。",url:"https://www.pref.kanagawa.jp/documents/120464/r8bosyuannna1.pdf",checkedAt:"2026-11-28"},"秦野総合":{label:"定時制は2026年度から募集停止",note:"秦野総合高校は課程別の確認が必要です。定時制課程は2026年度入学者選抜から募集停止。全日制課程とは区別してください。",url:"https://www.pref.kanagawa.jp/documents/120464/r8bosyuannna1.pdf",checkedAt:"2026-11-28"},"茅ケ崎":{label:"定時制は2026年度から募集停止",note:"茅ケ崎高校は課程別の確認が必要です。定時制課程は2026年度入学者選抜から募集停止。全日制課程とは区別してください。",url:"https://www.pref.kanagawa.jp/documents/120464/r8bosyuannna1.pdf",checkedAt:"2026-11-28"},"伊勢原":{label:"定時制は2026年度から募集停止",note:"伊勢原高校は課程別の確認が必要です。定時制課程は2026年度入学者選抜から募集停止。全日制課程とは区別してください。",url:"https://www.pref.kanagawa.jp/documents/120464/r8bosyuannna1.pdf",checkedAt:"2026-11-28"},"永谷":{label:"2025年度から募集停止・再編予定",note:"永谷高校は2025年度入学者選抜から募集停止。2027年度に横浜桜陽高校と再編・統合予定です。現行募集校として扱わないでください。",url:"https://www.pref.kanagawa.jp/documents/120464/r8bosyuannna1.pdf",checkedAt:"2026-11-28"},"横浜旭陵":{label:"2025年度から募集停止・2027年再編",note:"横浜旭陵高校は2025年度以降の入学生募集を停止。旭高校と再編統合し、2027年4月から新校となる予定です。",url:"https://www.pen-kanagawa.ed.jp/y-kyokuryo-h/nyugaku/index.html",checkedAt:"2026-11-28"},"東邦音楽大学附属東邦":{label:"2027年度入試は募集停止",note:"東京都の令和9年度（2027年度）私立高校入学者選抜実施要項で募集停止校として掲載されています。過年度の募集実績と混同しないでください。",url:"https://www.my.metro.tokyo.lg.jp/w/116-20261007-270259347",checkedAt:"2026-11-28"}};let catalogChanged=false;
 const existingSchoolsByCode=new Map(),legacySchoolsByNamePlace=new Map();
@@ -2521,8 +2522,8 @@ function renderCompare(){
  const box=document.getElementById('compareChecks');if(!box)return;
  const q=(document.getElementById('compareSearch')?.value||'').trim().toLowerCase(),type=document.getElementById('compareType')?.value||'';
  const chosen=schools.filter(s=>compareIds.includes(s.id)),filtered=schools.filter(s=>(!type||String(s.type||'').includes(type))&&(!q||[s.name,s.place,s.address,s.type,s.schoolCode,...Object.values(schoolDetails[String(s.id)]||{})].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'ja'));
- const count=document.getElementById('compareCount');if(count)count.textContent=chosen.length+' / 5校';
- const summary=document.getElementById('compareSummary');if(summary)summary.innerHTML='<div><strong>'+chosen.length+'</strong><span>比較中</span></div><div><strong>'+Math.max(0,5-chosen.length)+'</strong><span>あと追加可能</span></div><div><strong>'+schools.length+'</strong><span>登録高校</span></div>';
+ const count=document.getElementById('compareCount');if(count)count.textContent=chosen.length+' / 4校';
+ const summary=document.getElementById('compareSummary');if(summary)summary.innerHTML='<div><strong>'+chosen.length+'</strong><span>比較中</span></div><div><strong>'+Math.max(0,4-chosen.length)+'</strong><span>あと追加可能</span></div><div><strong>'+schools.length+'</strong><span>登録高校</span></div>';
  const selected=document.getElementById('compareSelected');if(selected)selected.innerHTML=chosen.length?chosen.map((s,i)=>'<span class="compare-chip"><b>'+(i+1)+'</b>'+esc(s.name)+'<button type="button" aria-label="'+esc(s.name)+'を解除" onclick="toggleCompare('+s.id+',false)">×</button></span>').join(''):'<span class="small">まだ学校が選択されていません。</span>';
  box.innerHTML=filtered.map(s=>'<label class="compare-option '+(compareIds.includes(s.id)?'is-selected':'')+'"><input type="checkbox" '+(compareIds.includes(s.id)?'checked':'')+' onchange="toggleCompare('+s.id+',this.checked)"><span class="compare-option-copy"><strong>'+esc(s.name)+'</strong><small>'+esc(s.place||'所在地未登録')+' ・ '+esc(s.type||'区分未登録')+'</small></span>'+(compareIds.includes(s.id)?'<em>比較中</em>':'<span class="compare-add">＋ 追加</span>')+'</label>').join('')||'<div class="empty">条件に一致する学校はありません。</div>';
  const rows=['所在地','郵便番号','学校区分','偏差値','男女区分','アクセス','電話番号','公式サイト'];
@@ -2536,9 +2537,9 @@ function renderCompare(){
  const grouped=groupOrder.map(g=>({name:g,labels:labels.filter(x=>groupFor(x)===g)})).filter(g=>g.labels.length);
  body.innerHTML=grouped.map(g=>'<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">'+esc(g.name)+'</th></tr>'+g.labels.map(label=>'<tr><th>'+esc(label)+'</th>'+chosen.map(s=>{let v=compareValue(s,label);if(!v){const item=(compareResearchFor(s).items||[]).find(x=>String(x?.[0]||'')===label);v=item?.[1]||''}if(label==='公式サイト'&&v&&/^https:\/\//i.test(v))return '<td><a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">公式サイトを開く ↗</a></td>';return '<td>'+(v?esc(String(v)):'<span class="compare-missing">未登録</span>')+'</td>'}).join('')+'</tr>').join('')).join('');
 }
-function toggleCompare(id,on){if(on){if(compareIds.length>=5){alert('比較できるのは最大5校です。');renderCompare();return}if(!compareIds.includes(id))compareIds.push(id)}else compareIds=compareIds.filter(x=>x!==id);save('compareIds',compareIds);renderCompare();if(typeof activeSchoolDetailId!=='undefined'&&activeSchoolDetailId===id)renderSchoolDetail()}
+function toggleCompare(id,on){if(on){if(compareIds.length>=4){alert('比較できるのは最大4校です。');renderCompare();return}if(!compareIds.includes(id))compareIds.push(id)}else compareIds=compareIds.filter(x=>x!==id);save('compareIds',compareIds);renderCompare();if(typeof activeSchoolDetailId!=='undefined'&&activeSchoolDetailId===id)renderSchoolDetail()}
 function clearCompare(){if(!compareIds.length)return;if(!confirm('比較中の学校をすべて解除しますか？'))return;compareIds=[];save('compareIds',compareIds);renderCompare()}
-function selectVisibleCompare(){const q=(document.getElementById('compareSearch')?.value||'').trim().toLowerCase(),type=document.getElementById('compareType')?.value||'',visible=schools.filter(s=>(!type||String(s.type||'').includes(type))&&(!q||[s.name,s.place,s.address,s.type,s.schoolCode,...Object.values(schoolDetails[String(s.id)]||{})].join(' ').toLowerCase().includes(q)));for(const s of visible){if(compareIds.length>=5)break;if(!compareIds.includes(s.id))compareIds.push(s.id)}save('compareIds',compareIds);renderCompare();if(visible.length>5)showExamToast('最大5校まで追加しました。残りは検索条件を絞ってください。')}
+function selectVisibleCompare(){const q=(document.getElementById('compareSearch')?.value||'').trim().toLowerCase(),type=document.getElementById('compareType')?.value||'',visible=schools.filter(s=>(!type||String(s.type||'').includes(type))&&(!q||[s.name,s.place,s.address,s.type,s.schoolCode,...Object.values(schoolDetails[String(s.id)]||{})].join(' ').toLowerCase().includes(q)));for(const s of visible){if(compareIds.length>=4)break;if(!compareIds.includes(s.id))compareIds.push(s.id)}save('compareIds',compareIds);renderCompare();if(visible.length>4)showExamToast('最大4校まで追加しました。残りは検索条件を絞ってください。')}
 function exportComparePdf(){
  const chosen=schools.filter(s=>compareIds.includes(s.id));
  if(!chosen.length)return alert('先に比較する学校を選択してください。');
@@ -2664,4 +2665,5 @@ initExamLab();
 <script src="./kanagawa-school-sources.js?v=20261130-r1" defer></script>
 <script src="./kanagawa-2027-selection-data.js?v=20261130-r1" defer></script>
 <script src="./kanagawa-past-paper-library.js?v=20261130-r1" defer></script>
+<script src="./exam-school-shortlist.js?v=20261130-r1" defer></script>
 </body></html>
