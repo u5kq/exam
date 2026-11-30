@@ -657,16 +657,16 @@ function calculateAdmission(){const get=id=>document.getElementById(id).value;co
 
 function addSchool(){return alert('高校の新規登録は運営側で行っています。高校データベースをご利用ください。')}
 function resetSchoolFilters(){['schoolSearch','prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=id==='clubFinderType'?'all':id==='schoolSort'?'name':''});renderSchools();}
-let schoolResultLimit=60;
+let schoolResultLimit=24;
 let schoolSearchTimer=null;
 const schoolRenderCache=new Map();
 function scheduleSchoolSearch(){
  clearTimeout(schoolSearchTimer);
- schoolResultLimit=60;
+ schoolResultLimit=24;
  schoolSearchTimer=setTimeout(()=>{renderSchools()},180);
 }
 function showMoreSchools(){
- schoolResultLimit+=80;
+ schoolResultLimit+=40;
  renderSchools();
 }
 function renderSchools(){
@@ -728,7 +728,7 @@ function renderSchools(){
   return '<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(s.name)+'</div><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" onclick="openSchoolDetailByCode(this.dataset.schoolCode,this.dataset.schoolName)">学校詳細を見る</button></div></article>';
  }).join('');
  const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
- el.innerHTML=total?schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(80,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
+ el.innerHTML=total?schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(40,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
 }
 function getSchoolClubLists(school){
  const override=schoolClubOverridesByCode[school.schoolCode];
