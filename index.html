@@ -2612,7 +2612,7 @@ function renderEvents(){
  el.innerHTML=filtered.map(e=>'<div class="item"><span style="min-width:0;flex:1"><strong>'+esc(e.date)+' '+esc(e.time||'')+'｜'+esc(e.name)+'</strong><br><span class="muted">'+esc(e.schoolName||'学校未指定')+' ・ '+esc(e.type||'その他')+(e.venue?' ・ '+esc(e.venue):'')+'</span>'+(e.note?'<br><span class="small">'+esc(e.note)+'</span>':'')+(e.url?'<br><a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">公式案内を確認 ↗</a>':'')+'</span><button class="btn light" onclick="removeEvent('+Number(e.id)+')">削除</button></div>').join('')||'<div class="empty">条件に合うイベントはありません。日付や高校を変えるか、イベントを登録してください。</div>';
 }
 function removeEvent(id){if(confirm('このイベントを削除しますか？')){events=events.filter(e=>e.id!==id);save('events',events);renderEvents()}}
-let examTargetDate=localStorage.getItem('folioExam_targetDate')||'';
+let examTargetDate=(()=>{try{return localStorage.getItem('folioExam_targetDate')||''}catch(error){return ''}})();
 function setExamTargetDate(value){examTargetDate=value;try{localStorage.setItem('folioExam_targetDate',value)}catch(error){console.error('入試予定日の保存に失敗しました',error)}updateHome()}
 function setFirstChoice(id){schools=schools.map(s=>({...s,firstChoice:s.id===id,role:s.id===id?'第一志望':(s.role==='第一志望'?'併願校':s.role||'検討中')}));save('schools',schools);renderSchools();renderPortfolio();updateHome();if(typeof activeSchoolDetailId!=='undefined'&&activeSchoolDetailId===id)renderSchoolDetail()}
 function setSchoolRole(id,role){schools=schools.map(s=>s.id===id?({...s,role,firstChoice:role==='第一志望'}):({...s,firstChoice:role==='第一志望'?false:s.firstChoice,role:s.firstChoice&&role!=='第一志望'?(s.role==='第一志望'?'併願校':s.role):s.role}));save('schools',schools);renderSchools();renderPortfolio();updateHome()}
