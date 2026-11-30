@@ -14,7 +14,7 @@
   ],
   private:[
    {title:'神奈川県 令和9年度公立高校募集案内（私立高校入試概要を含む）',url:PREF+'bosyuannai.html',desc:'県内私立高校入試の概要を確認。個別校の推薦・併願基準は各校の募集要項を優先'},
-   {title:'神奈川県私立中学高等学校協会',url:'https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/bosyuannai.html',desc:'県内私立学校の公式情報を探すための案内窓口'}
+   {title:'神奈川県私立中学高等学校協会',url:'https://phsk.or.jp/school/division/high/',desc:'県内私立高校の学校紹介・高校募集の有無・公式サイトへのリンク'}
   ]
  };
  function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
