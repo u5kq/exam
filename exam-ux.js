@@ -449,7 +449,7 @@
   /* Final compact navigation override: one predictable hit area and sane stacking. */
   style.textContent += `
     @media(max-width:820px){
-      body>#bottomNav.bottomnav{
+      .app #bottomNav.bottomnav{
         position:fixed!important;
         left:9px!important;right:9px!important;
         bottom:calc(6px + env(safe-area-inset-bottom))!important;
@@ -464,7 +464,7 @@
         background:rgba(255,255,255,.98)!important;
         box-shadow:0 4px 18px rgba(0,0,0,.09)!important;
       }
-      body>#bottomNav.bottomnav>button{
+      .app #bottomNav.bottomnav>button{
         position:relative!important;z-index:1!important;
         display:flex!important;align-items:center!important;justify-content:center!important;
         flex-direction:column!important;gap:2px!important;
@@ -476,24 +476,24 @@
         pointer-events:auto!important;touch-action:manipulation!important;
         -webkit-tap-highlight-color:transparent!important;
       }
-      body>#bottomNav.bottomnav>button>b,
-      body>#bottomNav.bottomnav>#mobileMoreButton .nav-more-icon{
+      .app #bottomNav.bottomnav>button>b,
+      .app #bottomNav.bottomnav>#mobileMoreButton .nav-more-icon{
         display:grid!important;place-items:center!important;
         width:18px!important;height:18px!important;flex:0 0 18px!important;
         margin:0!important;font-size:17px!important;line-height:1!important;
       }
-      body>#bottomNav.bottomnav>button>span{
+      .app #bottomNav.bottomnav>button>span{
         display:block!important;width:100%!important;margin:0!important;padding:0!important;
         font-size:8.5px!important;line-height:1.1!important;text-align:center!important;
         white-space:nowrap!important;
       }
-      body>#bottomNav.bottomnav>button.active{
+      .app #bottomNav.bottomnav>button.active{
         background:#171717!important;color:#fff!important;font-weight:750!important;
       }
-      body>#mobileMoreBackdrop{z-index:9998!important;pointer-events:none}
-      body>#mobileMoreBackdrop.open{pointer-events:auto}
-      body>#mobileMorePanel{z-index:9999!important;pointer-events:none}
-      body>#mobileMorePanel.open{pointer-events:auto}
+      .app #mobileMoreBackdrop{z-index:9998!important;pointer-events:none}
+      .app #mobileMoreBackdrop.open{pointer-events:auto}
+      .app #mobileMorePanel{z-index:9999!important;pointer-events:none}
+      .app #mobileMorePanel.open{pointer-events:auto}
       .main{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
       .mobile-more-panel{bottom:calc(68px + env(safe-area-inset-bottom))!important}
     }
