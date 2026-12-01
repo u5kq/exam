@@ -1,7 +1,4 @@
-/* folio.exam — resilient mobile navigation
- * Mount fixed controls at body level to escape ancestor stacking contexts.
- * Rebuild the nav nodes to discard stale handlers, then bind one delegated path.
- */
+/* folio.exam — reliable navigation and touch interaction layer */
 (() => {
   'use strict';
 
@@ -42,6 +39,7 @@
       gap:2px!important;background:transparent!important;color:#666!important;
       pointer-events:auto!important;touch-action:manipulation!important;
       -webkit-tap-highlight-color:transparent!important;font-size:9px!important;
+      cursor:pointer!important;
     }
     body>#bottomNav.bottomnav>button>b{display:grid!important;place-items:center!important;
       width:20px!important;height:20px!important;flex:0 0 20px!important;margin:0!important;
@@ -52,8 +50,7 @@
     body>#bottomNav.bottomnav>button.active{background:#171717!important;color:#fff!important}
     body>#mobileMoreBackdrop{
       position:fixed!important;inset:0!important;z-index:2147482000!important;
-      display:none!important;background:rgba(0,0,0,.24)!important;
-      pointer-events:none!important
+      display:none!important;background:rgba(0,0,0,.24)!important;pointer-events:none!important
     }
     body>#mobileMoreBackdrop.open{display:block!important;pointer-events:auto!important}
     body>#mobileMorePanel{
@@ -65,7 +62,8 @@
       opacity:0!important;pointer-events:none!important;
       background:rgba(255,255,255,.99)!important;border:1px solid #dedfe3!important;
       border-radius:17px!important;box-shadow:0 16px 48px rgba(0,0,0,.17)!important;
-      -webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important
+      -webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;
+      overscroll-behavior:contain!important;
     }
     body>#mobileMorePanel.open{
       transform:translate(-50%,0)!important;visibility:visible!important;
@@ -75,34 +73,54 @@
     body.exam-locked>#mobileMorePanel{visibility:hidden!important;pointer-events:none!important}
     @media(min-width:821px){body>#bottomNav.bottomnav{display:none!important}}
     @media(max-width:390px){body>#bottomNav.bottomnav{left:7px!important;right:7px!important}}
+    @media(prefers-reduced-motion:reduce){body>#mobileMorePanel{transition:none!important}}
   `;
   document.head.appendChild(style);
 
+  const activatePage = (name) => {
+    if (!name || typeof window.showPage !== 'function') return;
+    const ok = window.showPage(name);
+    if (ok === false) return;
+    nav?.querySelectorAll('[data-page]').forEach((item) => {
+      const active = item.dataset.page === name;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+  };
+
   if (nav) {
-    nav.querySelectorAll('[onclick]').forEach((el) => el.removeAttribute('onclick'));
+    nav.querySelectorAll('button').forEach((button) => {
+      button.type = 'button';
+      button.removeAttribute('onclick');
+      button.setAttribute('tabindex', '0');
+    });
+    /* One capture-phase handler prevents stale or duplicate button actions. */
     nav.addEventListener('click', (event) => {
       const button = event.target.closest('button');
       if (!button || !nav.contains(button)) return;
       event.preventDefault();
+      event.stopImmediatePropagation();
       if (button.id === 'mobileMoreButton') {
         if (typeof window.toggleMobileMore === 'function') window.toggleMobileMore();
         return;
       }
-      const page = button.dataset.page;
-      if (page && typeof window.showPage === 'function') window.showPage(page);
+      activatePage(button.dataset.page);
     }, true);
   }
 
   if (panel) {
     panel.querySelectorAll('button[data-page]').forEach((button) => {
-      button.removeAttribute('onclick');
       button.type = 'button';
+      button.removeAttribute('onclick');
+      button.setAttribute('aria-label', button.textContent.trim());
     });
     panel.addEventListener('click', (event) => {
       const button = event.target.closest('button[data-page]');
       if (!button || !panel.contains(button)) return;
       event.preventDefault();
-      if (typeof window.showPage === 'function') window.showPage(button.dataset.page);
+      event.stopImmediatePropagation();
+      activatePage(button.dataset.page);
     }, true);
   }
 
@@ -111,4 +129,9 @@
       if (typeof window.closeMobileMore === 'function') window.closeMobileMore();
     });
   }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (typeof window.closeMobileMore === 'function') window.closeMobileMore();
+  });
 })();
