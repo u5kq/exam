@@ -159,17 +159,13 @@ function scheduleSchoolSearch(){
  schoolResultLimit=24;
  const count=document.getElementById('schoolCount');
  if(count)count.textContent='検索条件を更新しています…';
- schoolSearchTimer=setTimeout(()=>{renderSchools().catch(error=>{
-  console.error('folio.exam: school search failed',error);
-  const rows=document.getElementById('schoolRows');
-  if(rows)rows.innerHTML='<div class="notice" role="alert">高校検索を完了できませんでした。条件を少なくして再度お試しください。</div>';
- })},220);
+ schoolSearchTimer=setTimeout(()=>{renderSchools()},220);
 }
 function showMoreSchools(){
  schoolResultLimit+=40;
  renderSchools();
 }
-async function renderSchools(){
+async function renderSchoolsAsync(){
  const el=document.getElementById('schoolRows');if(!el)return;
  const renderToken=(window.__folioSchoolSearchToken||0)+1;
  window.__folioSchoolSearchToken=renderToken;
@@ -261,6 +257,17 @@ async function renderSchools(){
  const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
  el.innerHTML=total?schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(40,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
 }
+
+function renderSchools(){
+ renderSchoolsAsync().catch(error=>{
+  console.error('folio.exam: school directory render failed',error);
+  const rows=document.getElementById('schoolRows');
+  const count=document.getElementById('schoolCount');
+  if(count)count.textContent='高校一覧を表示できませんでした';
+  if(rows)rows.innerHTML='<div class="notice" role="alert">高校一覧の表示中に問題が発生しました。検索条件をリセットするか、ページを再読み込みしてください。保存データは削除していません。</div>';
+ });
+}
+
 function getSchoolClubLists(school){
  const override=schoolClubOverridesByCode?.[school.schoolCode];
  const research=override?{items:override.items}:(schoolResearchByCode?.[school.schoolCode]||schoolResearch[schoolKey(school.name)]);
