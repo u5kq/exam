@@ -2335,7 +2335,14 @@ function openLogin(){closePolicy();document.getElementById("loginBackdrop").clas
   },true);
   document.addEventListener('click',event=>{
    const trigger=event.target&&event.target.closest?event.target.closest('#schoolSearchSubmit'):null;
-   if(trigger){event.preventDefault();const field=document.getElementById('schoolSearch');if(field)field.focus();scheduleSchoolSearch()}
+   if(trigger){event.preventDefault();event.stopPropagation();const field=document.getElementById('schoolSearch');if(field)field.focus();scheduleSchoolSearch()}
+  },true);
+  document.addEventListener('change',event=>{
+   const control=event.target;
+   if(!control||!['prefectureFilter','schoolFilter','clubFinderType','schoolSort'].includes(control.id))return;
+   event.preventDefault();
+   event.stopPropagation();
+   renderSchools();
   },true);
  }
 }
