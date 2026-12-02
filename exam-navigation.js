@@ -77,11 +77,37 @@
   `;
   document.head.appendChild(style);
 
+  const closeMore = () => {
+    if (typeof window.closeMobileMore === 'function') {
+      window.closeMobileMore();
+    } else {
+      panel?.classList.remove('open');
+      backdrop?.classList.remove('open');
+      nav?.querySelector('#mobileMoreButton')?.setAttribute('aria-expanded', 'false');
+    }
+  };
+
   const activatePage = (name) => {
-    if (!name || typeof window.showPage !== 'function') return;
-    const ok = window.showPage(name);
-    if (ok === false) return;
-    nav?.querySelectorAll('[data-page]').forEach((item) => {
+    if (!name) return;
+    const target = document.getElementById('page-' + name);
+    if (!target) return;
+
+    // Prefer the app's full renderer; retain a safe navigation fallback.
+    if (typeof window.showPage === 'function') {
+      try {
+        if (window.showPage(name) === false) return;
+      } catch (error) {
+        console.error('folio.exam: navigation handler failed', error);
+      }
+    }
+    if (!target.classList.contains('active')) {
+      document.querySelectorAll('.page').forEach((page) => {
+        page.classList.toggle('active', page === target);
+      });
+      try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (_) {}
+    }
+    closeMore();
+    document.querySelectorAll('[data-page]').forEach((item) => {
       const active = item.dataset.page === name;
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
@@ -102,7 +128,14 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       if (button.id === 'mobileMoreButton') {
-        if (typeof window.toggleMobileMore === 'function') window.toggleMobileMore();
+        if (typeof window.toggleMobileMore === 'function') {
+          window.toggleMobileMore();
+        } else {
+          const open = !panel?.classList.contains('open');
+          panel?.classList.toggle('open', open);
+          backdrop?.classList.toggle('open', open);
+          button.setAttribute('aria-expanded', String(open));
+        }
         return;
       }
       activatePage(button.dataset.page);
@@ -125,13 +158,11 @@
   }
 
   if (backdrop) {
-    backdrop.addEventListener('click', () => {
-      if (typeof window.closeMobileMore === 'function') window.closeMobileMore();
-    });
+    backdrop.addEventListener('click', closeMore);
   }
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (typeof window.closeMobileMore === 'function') window.closeMobileMore();
+    closeMore();
   });
 })();
