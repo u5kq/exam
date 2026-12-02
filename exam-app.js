@@ -58,7 +58,12 @@ function showPage(name){
  const target=document.getElementById('page-'+name);
  if(!target){console.warn('folio.exam: unknown page',name);return false}
  document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page===target));
- document.querySelectorAll('#sideNav [data-page],#bottomNav [data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page===name));
+ document.querySelectorAll('[data-page]').forEach(button=>{
+  const selected=button.dataset.page===name;
+  button.classList.toggle('active',selected);
+  if(selected)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ });
  closeMobileMore();
  try{window.scrollTo({top:0,left:0,behavior:'auto'})}catch(error){}
  try{
@@ -92,40 +97,30 @@ function showPage(name){
 }
 function toggleMobileMore(){const panel=document.getElementById('mobileMorePanel'),backdrop=document.getElementById('mobileMoreBackdrop'),button=document.getElementById('mobileMoreButton');if(!panel)return;const open=!panel.classList.contains('open');panel.classList.toggle('open',open);if(backdrop)backdrop.classList.toggle('open',open);if(button){button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'その他の機能を閉じる':'その他の機能を開く')}}
 function closeMobileMore(){const panel=document.getElementById('mobileMorePanel'),backdrop=document.getElementById('mobileMoreBackdrop'),button=document.getElementById('mobileMoreButton');if(panel)panel.classList.remove('open');if(backdrop)backdrop.classList.remove('open');if(button){button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','その他の機能を開く')}}
-/* iPhone-safe controls: direct button actions, native date picker, and body-level fixed UI. */
-(function bindMobileControls(){
- const nav=document.getElementById('bottomNav');
- const panel=document.getElementById('mobileMorePanel');
- const backdrop=document.getElementById('mobileMoreBackdrop');
- /* Keep navigation inside the app shell. The shell has no transform/filter,
-    so fixed positioning works without escaping the auth and layout context. */
- if(nav){
-  /* Bind each navigation control directly. This avoids delegated hit-testing
-     issues in mobile WebKit when fixed UI is reparented under body. */
-  nav.querySelectorAll('button').forEach(button=>{
-   button.onclick=null;
-   button.removeAttribute('onclick');
-   button.type='button';
-   button.addEventListener('click',function(event){
-    event.preventDefault();
-    event.stopPropagation();
-    if(button.id==='mobileMoreButton'){toggleMobileMore();return}
-    const page=button.getAttribute('data-page');
-    if(page)showPage(page);
-   },{passive:false});
-  });
- }
- /* Bind every destination inside the mobile "More" drawer.
-    The drawer remains inside .app; bind its destinations directly. */
- if(panel){
-  panel.querySelectorAll('button[data-page]').forEach(button=>{
-   const page=button.getAttribute('data-page');
-   button.type='button';
-   button.onclick=null;
-   button.removeAttribute('onclick');
-   button.addEventListener('click',function(event){event.preventDefault();showPage(page)});
-  });
- }
+/* Unified navigation for desktop, tablet, mobile and the More drawer. */
+(function bindUnifiedNavigation(){
+ const navSelector='#sideNav, #bottomNav, #mobileMorePanel';
+ document.querySelectorAll(navSelector+' button[data-page]').forEach(button=>{
+  button.type='button';
+  button.removeAttribute('onclick');
+ });
+ const moreButton=document.getElementById('mobileMoreButton');
+ if(moreButton){moreButton.type='button';moreButton.removeAttribute('onclick')}
+ document.addEventListener('click',function(event){
+  const target=event.target;
+  if(!target||typeof target.closest!=='function')return;
+  const more=target.closest('#mobileMoreButton');
+  if(more){
+   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+   toggleMobileMore();return;
+  }
+  const button=target.closest(navSelector+' button[data-page]');
+  if(!button)return;
+  const page=button.getAttribute('data-page');
+  if(!page)return;
+  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  showPage(page);
+ },true);
  const date=document.getElementById('examTargetDate');
  if(date){
   date.onchange=function(){setExamTargetDate(date.value)};
