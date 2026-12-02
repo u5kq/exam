@@ -7,7 +7,7 @@
   const style=document.createElement('style');
   style.textContent=`
     :root{--ink:#17191f;--muted:#6d727c;--line:#e6e7ea;--paper:#f7f7f8;--white:#fff;--accent:#202228;--soft:#f0f1f2;--radius:15px}
-    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    html{scroll-behavior:auto;scroll-padding-top:86px}
     body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
     button,a,input,select,textarea{touch-action:manipulation}
     button{ -webkit-tap-highlight-color:transparent}
