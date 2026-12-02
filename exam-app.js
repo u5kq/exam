@@ -165,6 +165,33 @@ function showMoreSchools(){
  schoolResultLimit+=40;
  renderSchools();
 }
+
+function printSchoolSheets(mode,code,name){
+ const selected=mode==='selected'
+  ?[...document.querySelectorAll('[data-school-select]:checked')].map(el=>({code:el.dataset.schoolCode||'',name:el.dataset.schoolName||''}))
+  :[{code:String(code||''),name:String(name||'')}];
+ const targets=selected.map(x=>schools.find(s=>x.code&&String(s.schoolCode||'')===x.code)||schools.find(s=>String(s.name||'')===x.name)).filter(Boolean);
+ if(!targets.length){alert(mode==='selected'?'印刷する高校を選択してください。':'高校データが見つかりません。');return}
+ const popup=window.open('','_blank');
+ if(!popup){alert('印刷画面を開けませんでした。ブラウザのポップアップ設定を確認してください。');return}
+ const sheets=targets.map((school,index)=>{
+  const research=schoolResearchByCode?.[school.schoolCode]||schoolResearch[schoolKey(school.name)]||{};
+  const profile=research.profile||{};
+  const club=getSchoolClubLists(school);
+  const clubs=[['運動部',club.sports],['文化部',club.culture]].filter(x=>x[1]);
+  const items=(research.items||[]).filter(x=>Array.isArray(x)&&x.length>1);
+  const links=(research.links||[]).filter(x=>Array.isArray(x)&&x.length>1);
+  const facts=[['所在地',profile.address||school.address||school.place],['郵便番号',profile.postal],['学校種別',profile.kind||school.type],['課程・学科',profile.course||''],['アクセス',profile.access],['電話番号',profile.phone],['学校コード',school.schoolCode],['公式サイト',profile.official||school.url]];
+  return '<article class="sheet"><header><div class="brand">FIRIO. / folio.exam</div><div class="number">'+(index+1)+' / '+targets.length+'</div></header><h1>'+esc(school.name)+'</h1><p class="sub">'+esc(school.place||'')+'　'+esc(school.type||'')+'</p><section><h2>基本情報</h2><div class="facts">'+facts.filter(x=>x[1]).map(x=>'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+'</div></section>'+(items.length?'<section><h2>学校情報</h2><div class="items">'+items.map(x=>'<div><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join('')+'</div></section>':'')+(clubs.length?'<section><h2>部活動</h2>'+clubs.map(x=>'<p><b>'+esc(x[0])+'：</b>'+esc(x[1])+'</p>').join('')+'</section>':'')+(links.length?'<section><h2>参考リンク</h2><ul>'+links.map(x=>'<li>'+esc(x[0])+'：'+esc(x[1])+'</li>').join('')+'</ul></section>':'')+'<footer>掲載情報は調査時点のものです。最新の募集・入試情報は学校・自治体の公式資料で確認してください。'+(research.checkedAt?'　確認日：'+esc(research.checkedAt):'')+'</footer></article>';
+ }).join('');
+ popup.document.open();
+ popup.document.write('<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高校資料</title><style>*{box-sizing:border-box}body{margin:0;color:#17191f;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}.sheet{padding:14mm 15mm;min-height:277mm;page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}header{display:flex;justify-content:space-between;border-bottom:1px solid #bbb;padding-bottom:5mm}.brand,.number,.sub,footer{color:#68707b;font-size:9pt}h1{font-size:23pt;margin:8mm 0 2mm}h2{font-size:12pt;border-left:3px solid #333;padding-left:8px;margin:6mm 0 3mm}.facts{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.facts div{border:1px solid #ddd;border-radius:5px;padding:2.5mm;display:flex;flex-direction:column;gap:1mm}.facts b,.items b{font-size:9pt}.facts span,.items p,section p,li{font-size:9pt;line-height:1.5;margin:0;overflow-wrap:anywhere}.items{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.items>div{break-inside:avoid}.items p{margin-top:1mm}ul{padding-left:5mm}footer{border-top:1px solid #ddd;margin-top:7mm;padding-top:3mm;line-height:1.5}@page{size:A4;margin:0}@media print{.sheet{height:297mm;overflow:hidden}}@media screen{body{background:#eee}.sheet{background:white;width:210mm;min-height:297mm;margin:12px auto;box-shadow:0 2px 14px #0002}}</style></head><body>'+sheets+'</body></html>');
+ popup.document.close();
+ popup.focus();
+ setTimeout(()=>{try{popup.print()}catch(error){console.error('folio.exam: print failed',error)}},450);
+}
+function printSchoolSheet(code,name){printSchoolSheets('single',code,name)}
+function printSelectedSchools(){printSchoolSheets('selected')}
 async function renderSchoolsAsync(){
  const el=document.getElementById('schoolRows');if(!el)return;
  const renderToken=(window.__folioSchoolSearchToken||0)+1;
@@ -258,10 +285,10 @@ async function renderSchoolsAsync(){
   const clubHtml=visibleClubs.length?'<div class="unified-result-clubs">'+visibleClubs.slice(0,12).map(club=>'<span class="unified-result-club">'+esc(club.category)+'：'+esc(club.name)+'</span>').join('')+(visibleClubs.length>12?'<span class="unified-result-club">ほか '+(visibleClubs.length-12)+' 件</span>':'')+'</div>':'';
   const researchMeta=(research.items||[]).length?'個別調査項目 '+research.items.length+'件 ・ 出典リンク '+(research.links||[]).length+'件'+(research.checkedAt?' ・ 確認日 '+research.checkedAt:''):'個別調査情報は未登録';
   const official=p.official||(s.url&&/^https:/.test(s.url)?s.url:'');
-  return '<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(s.name)+'</div><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" onclick="openSchoolDetailByCode(this.dataset.schoolCode,this.dataset.schoolName)">学校詳細を見る</button></div></article>';
+  return '<article class="unified-result-card"><div class="unified-result-top"><label class="school-print-select"><input type="checkbox" data-school-select data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'"> 印刷</label><div class="unified-result-title">'+esc(s.name)+'</div><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" onclick="printSchoolSheet(\''+esc(s.schoolCode||'')+'\',\''+esc(s.name||'').replace(/'/g,"&#39;")+'\')">1校PDF・印刷</button><button class="btn light" type="button" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" onclick="openSchoolDetailByCode(this.dataset.schoolCode,this.dataset.schoolName)">学校詳細を見る</button></div></article>';
  }).join('');
  const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
- el.innerHTML=total?schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(40,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
+ el.innerHTML=total?'<div class="school-print-toolbar"><span>チェックした高校をまとめて印刷</span><button type="button" class="btn light" onclick="printSelectedSchools()">選択した高校を冊子用に印刷</button></div>'+schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(40,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
 }
 
 function renderSchools(){
