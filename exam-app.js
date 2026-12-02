@@ -188,7 +188,10 @@ function renderSchools(){
   }
   return cached.clubEntries;
  };
- for(const s of schools){
+ for(const s of (Array.isArray(schools)?schools:[])){
+  /* Ignore malformed legacy/local records without allowing one bad row
+     to abort the entire directory render. Keep the original saved data intact. */
+  if(!s||typeof s!=='object'||typeof s.name!=='string'||!s.name.trim())continue;
   if(schoolKey(s.name)==='麻生総合')continue;
   if(type&&s.type!==type)continue;
   if(schoolCategory&&s.schoolKind!==schoolCategory)continue;
@@ -214,7 +217,7 @@ function renderSchools(){
   schoolResults.push({school:s,profile,clubEntries:visibleClubs,matchedClubs,cached});
  }
  if(sort==='deviation')schoolResults.sort((a,b)=>(Number((b.profile.deviation||'').split('-').pop())||0)-(Number((a.profile.deviation||'').split('-').pop())||0));
- else schoolResults.sort((a,b)=>a.school.name.localeCompare(b.school.name,'ja'));
+ else schoolResults.sort((a,b)=>String(a.school.name||'').localeCompare(String(b.school.name||''),'ja'));
  const campusPanel=document.getElementById('correspondenceCampusDirectory');
  const campusCards=campusPanel?[...campusPanel.querySelectorAll('.correspondence-campus-card')]:[];
  const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>card.textContent.toLowerCase().includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
