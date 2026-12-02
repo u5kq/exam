@@ -666,6 +666,23 @@
       *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
     }
   `;
+
+  /* Search controls: guarantee a real, selectable touch target above decorative layers. */
+  style.textContent += `
+    .school-search-workspace,.school-search-main,.school-search-field,.school-search-input-row{
+      position:relative;pointer-events:auto;isolation:isolate;
+    }
+    .school-search-icon{pointer-events:none!important;user-select:none}
+    #schoolSearch{
+      position:relative!important;z-index:5!important;display:block!important;
+      width:100%!important;min-width:0!important;min-height:50px!important;
+      pointer-events:auto!important;touch-action:pan-y!important;
+      user-select:text!important;-webkit-user-select:text!important;
+      opacity:1!important;visibility:visible!important;
+    }
+    #schoolSearchSubmit{position:relative!important;z-index:6!important;pointer-events:auto!important;touch-action:manipulation!important}
+    .school-search-field label{position:relative;z-index:4;pointer-events:auto}
+  `;
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
