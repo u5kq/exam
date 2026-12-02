@@ -32,6 +32,20 @@
       outline: 3px solid rgba(70,74,82,.32);
       outline-offset: 3px;
     }
+    .bottomnav button.active, .bottomnav button[aria-current="page"] {
+      color:#17191f !important;
+      background:#f0f0f1 !important;
+      border-radius:10px;
+      font-weight:850;
+      box-shadow:inset 0 0 0 1px #dedfe2;
+    }
+    #sideNav button[aria-current="page"] {
+      background:#ececee !important;
+      border-color:#d9dade !important;
+      color:#17191f !important;
+      font-weight:850;
+      box-shadow:inset 3px 0 0 #303238;
+    }
     .page.active {
       animation: none;
     }
