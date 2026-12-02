@@ -730,3 +730,37 @@
     const title=button.getAttribute('title');if(title)button.setAttribute('aria-label',title);
   });
 })();
+  /* Database input recovery: keep the active directory above adjacent page layers
+     and make native controls receive touch, pointer, and keyboard input. */
+  style.textContent += `
+    #page-schools.active{
+      position:relative!important;
+      z-index:40!important;
+      isolation:isolate!important;
+      overflow:visible!important;
+    }
+    #page-schools.active .school-search-workspace,
+    #page-schools.active .school-search-main,
+    #page-schools.active .school-search-field,
+    #page-schools.active .school-search-input-row,
+    #page-schools.active .school-filter-grid-enhanced,
+    #page-schools.active .school-filter-grid-enhanced .field{
+      pointer-events:auto!important;
+      transform:none;
+    }
+    #page-schools.active #schoolSearch,
+    #page-schools.active #schoolSearchSubmit,
+    #page-schools.active .school-filter-grid-enhanced select{
+      position:relative!important;
+      z-index:60!important;
+      pointer-events:auto!important;
+      opacity:1!important;
+      visibility:visible!important;
+      -webkit-user-select:text!important;
+      user-select:text!important;
+    }
+    #page-schools.active .school-search-icon,
+    #page-schools.active .school-search-step{
+      pointer-events:none!important;
+    }
+  `;
