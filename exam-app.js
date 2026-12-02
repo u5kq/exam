@@ -201,7 +201,7 @@ async function renderSchoolsAsync(){
  const schoolSource=Array.isArray(schools)?schools:[];
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
   if(renderToken!==window.__folioSchoolSearchToken)return;
-  if(schoolIndex>0&&schoolIndex%60===0){
+  if(schoolIndex>0&&schoolIndex%25===0){
    const count=document.getElementById('schoolCount');
    if(count)count.textContent='高校を検索中… '+schoolIndex+' / '+schoolSource.length+'件';
    await new Promise(resolve=>setTimeout(resolve,0));
@@ -226,11 +226,17 @@ async function renderSchoolsAsync(){
   if(queryTokens.length){
    if(!cached.baseSearchable){
     const research=cached.research;
-    const nonClubResearch=(research.items||[]).filter(x=>!String(x[0]||'').includes('部活動')).map(x=>x.join(' ')).join(' ');
-    cached.baseSearchable=[s.name,s.place,s.address,s.schoolCode,profile.address,Object.values(schoolDetails[String(s.id)]||{}).join(' '),nonClubResearch].join(' ').toLowerCase();
+    const nonClubResearch=(research.items||[]).filter(x=>x&& !String(x[0]||'').includes('部活動')).map(x=>Array.isArray(x)?x.join(' '):'').join(' ');
+    const detail=schoolDetails&&typeof schoolDetails==='object'?schoolDetails[String(s.id)]||schoolDetails[String(s.schoolCode)]||{}:{};
+    cached.baseSearchable=[s.name,s.place,s.address,s.schoolCode,profile.address,Object.values(detail&&typeof detail==='object'?detail:{}).join(' '),nonClubResearch].join(' ').toLowerCase();
    }
-   const haystack=cached.baseSearchable+' '+visibleClubs.map(x=>x.name).join(' ').toLowerCase();
-   if(!queryTokens.every(token=>haystack.includes(token)))continue;
+   const baseMatches=queryTokens.every(token=>cached.baseSearchable.includes(token));
+   if(!baseMatches){
+    const entries=getClubEntries(s,cached);
+    visibleClubs=clubType==='all'?entries:entries.filter(x=>x.category===(clubType==='sports'?'運動部':'文化部'));
+    const combined=cached.baseSearchable+' '+visibleClubs.map(x=>x.name).join(' ').toLowerCase();
+    if(!queryTokens.every(token=>combined.includes(token)))continue;
+   }
   }
   const matchedClubs=q?visibleClubs.filter(x=>queryTokens.every(token=>x.name.toLowerCase().includes(token))):visibleClubs;
   schoolResults.push({school:s,profile,clubEntries:visibleClubs,matchedClubs,cached});
