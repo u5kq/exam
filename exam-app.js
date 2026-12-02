@@ -97,30 +97,26 @@ function showPage(name){
 }
 function toggleMobileMore(){const panel=document.getElementById('mobileMorePanel'),backdrop=document.getElementById('mobileMoreBackdrop'),button=document.getElementById('mobileMoreButton');if(!panel)return;const open=!panel.classList.contains('open');panel.classList.toggle('open',open);if(backdrop)backdrop.classList.toggle('open',open);if(button){button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'その他の機能を閉じる':'その他の機能を開く')}}
 function closeMobileMore(){const panel=document.getElementById('mobileMorePanel'),backdrop=document.getElementById('mobileMoreBackdrop'),button=document.getElementById('mobileMoreButton');if(panel)panel.classList.remove('open');if(backdrop)backdrop.classList.remove('open');if(button){button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','その他の機能を開く')}}
-/* Unified navigation for desktop, tablet, mobile and the More drawer. */
-(function bindUnifiedNavigation(){
+/* Direct navigation binding: attach the action to each real button.
+   This avoids relying on document-level event delegation on touch browsers. */
+(function bindDirectNavigation(){
  const navSelector='#sideNav, #bottomNav, #mobileMorePanel';
  document.querySelectorAll(navSelector+' button[data-page]').forEach(button=>{
+  const page=button.getAttribute('data-page');
   button.type='button';
-  button.removeAttribute('onclick');
+  button.onclick=function(event){
+   event.preventDefault();
+   showPage(page);
+  };
  });
  const moreButton=document.getElementById('mobileMoreButton');
- if(moreButton){moreButton.type='button';moreButton.removeAttribute('onclick')}
- document.addEventListener('click',function(event){
-  const target=event.target;
-  if(!target||typeof target.closest!=='function')return;
-  const more=target.closest('#mobileMoreButton');
-  if(more){
-   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
-   toggleMobileMore();return;
-  }
-  const button=target.closest(navSelector+' button[data-page]');
-  if(!button)return;
-  const page=button.getAttribute('data-page');
-  if(!page)return;
-  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
-  showPage(page);
- },true);
+ if(moreButton){
+  moreButton.type='button';
+  moreButton.onclick=function(event){
+   event.preventDefault();
+   toggleMobileMore();
+  };
+ }
  const date=document.getElementById('examTargetDate');
  if(date){
   date.onchange=function(){setExamTargetDate(date.value)};
