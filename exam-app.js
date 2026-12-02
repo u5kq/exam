@@ -62,6 +62,8 @@ function showPage(name){
  closeMobileMore();
  try{window.scrollTo({top:0,left:0,behavior:'auto'})}catch(error){}
  try{
+  /* Render only the destination page. Heavy lists and analysis are prepared
+     on demand instead of blocking the initial home screen. */
   if(name==='schools')renderSchools();
   else if(name==='analysis')renderAnalysis();
   else if(name==='admission')renderAdmissionInputs();
@@ -69,6 +71,14 @@ function showPage(name){
   else if(name==='compare')renderCompare();
   else if(name==='simulator')renderSimulatorSchools();
   else if(name==='home')updateHome();
+  else if(name==='grades')renderGrades();
+  else if(name==='mocks')renderMocks();
+  else if(name==='tasks')renderTasks();
+  else if(name==='applications')renderApplications();
+  else if(name==='interview')renderPrep();
+  else if(name==='papers')renderPapers();
+  else if(name==='documents')renderDocuments();
+  else if(name==='sources')renderSources();
  }catch(error){
   console.error('folio.exam: page render failed',name,error);
   const message=target.querySelector('.page-error');
@@ -2173,7 +2183,8 @@ function renderDocuments(){const el=document.getElementById('documentRows');if(!
 function toggleDocument(id,on){const d=documents.find(x=>x.id===id);if(d){d.done=on;save('documents',documents);renderDocuments()}}
 function removeDocument(id){if(confirm('チェック項目を削除しますか？')){documents=documents.filter(x=>x.id!==id);save('documents',documents);renderDocuments()}}
 
-render();
+/* Fast startup: populate only the home dashboard. Other pages render when opened. */
+updateHome();
 function arrangeUnifiedSchoolSearch(){
  const directory=document.querySelector('.school-directory-panel');
  const filters=directory?.querySelector('.school-filter-grid');
