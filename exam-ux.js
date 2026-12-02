@@ -680,8 +680,18 @@
       user-select:text!important;-webkit-user-select:text!important;
       opacity:1!important;visibility:visible!important;
     }
-    #schoolSearchSubmit{position:relative!important;z-index:6!important;pointer-events:auto!important;touch-action:manipulation!important}
-    .school-search-field label{position:relative;z-index:4;pointer-events:auto}
+    #schoolSearchSubmit{position:relative!important;z-index:36!important;pointer-events:auto!important;touch-action:manipulation!important}
+    .school-search-field label{position:relative;z-index:34;pointer-events:auto}
+    /* Keep every database control and result action above adjacent decorative layers. */
+    #page-schools .school-search-workspace{position:relative!important;z-index:30!important;isolation:isolate}
+    #page-schools .school-search-main{position:relative!important;z-index:31!important}
+    #page-schools .school-filter-grid-enhanced{position:relative!important;z-index:32!important;pointer-events:auto!important}
+    #page-schools .school-filter-grid-enhanced .field{position:relative!important;z-index:33!important;pointer-events:auto!important}
+    #page-schools .school-filter-grid-enhanced select{position:relative!important;z-index:35!important;display:block!important;width:100%!important;min-height:48px!important;pointer-events:auto!important;touch-action:manipulation!important;opacity:1!important;visibility:visible!important}
+    #page-schools #schoolRows{position:relative!important;z-index:1!important;pointer-events:auto!important}
+    #page-schools .unified-result-card{position:relative;isolation:isolate}
+    #page-schools .unified-result-actions{position:relative;z-index:2;pointer-events:auto}
+    #page-schools .unified-result-actions button{position:relative;z-index:3;pointer-events:auto!important;touch-action:manipulation!important}
   `;
   document.head.appendChild(style);
 
