@@ -113,6 +113,11 @@
       .bottomnav button{font-size:9px}
       .grid{gap:7px}
     }
+    .school-print-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:12px 0;background:#f5f5f6;border:1px solid #e4e5e8;border-radius:12px;font-size:12px;font-weight:700;color:#454a53}
+    .school-print-select{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#656b75;white-space:nowrap}
+    .school-print-select input{width:17px;height:17px;accent-color:#202228}
+    .unified-result-actions{flex-wrap:wrap}
+    @media(max-width:820px){.school-print-toolbar{align-items:flex-start;flex-direction:column}.school-print-toolbar .btn{width:100%}.school-print-select{font-size:11px}}
     @media(hover:none){.btn:hover,.nav button:hover,.exam-page-tools button:hover{background:inherit}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
     @media print{
