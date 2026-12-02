@@ -33,11 +33,7 @@
       outline-offset: 3px;
     }
     .page.active {
-      animation: examPageEnter .2s ease both;
-    }
-    @keyframes examPageEnter {
-      from { opacity: .78; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      animation: none;
     }
     @media (prefers-reduced-motion: reduce) {
       .page.active { animation: none !important; }
