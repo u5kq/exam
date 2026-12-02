@@ -39,12 +39,18 @@
       font-weight:850;
       box-shadow:inset 0 0 0 1px #dedfe2;
     }
-    #sideNav button[aria-current="page"] {
-      background:#ececee !important;
-      border-color:#d9dade !important;
+    #sideNav > button.active,
+    #sideNav > button[aria-current="page"] {
+      background-color:#e7e8eb !important;
+      background-image:linear-gradient(90deg,rgba(23,25,31,.055),rgba(23,25,31,.015)) !important;
+      border:1px solid #d5d7dc !important;
       color:#17191f !important;
-      font-weight:850;
-      box-shadow:inset 3px 0 0 #303238;
+      font-weight:850 !important;
+      box-shadow:inset 4px 0 0 #303238,0 1px 2px rgba(20,22,28,.04) !important;
+    }
+    #sideNav > button.active b,
+    #sideNav > button[aria-current="page"] b {
+      color:#17191f !important;
     }
     .page.active {
       animation: none;
