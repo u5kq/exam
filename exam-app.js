@@ -204,7 +204,7 @@ async function renderSchoolsAsync(){
  const clubType=document.getElementById('clubFinderType')?.value||'all';
  const sort=document.getElementById('schoolSort')?.value||'name';
  const schoolResults=[];
- const needsClubData=clubType!=='all'||queryTokens.length>0;
+ const needsClubData=clubType!=='all'; // キーワード検索だけでは全校の部活動情報を先読みしない
  const getCachedSchool=(s)=>{
   const cacheKey=String(s.schoolCode||s.id||s.name);
   let cached=schoolRenderCache.get(cacheKey);
@@ -228,7 +228,7 @@ async function renderSchoolsAsync(){
  const schoolSource=Array.isArray(schools)?schools:[];
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
   if(renderToken!==window.__folioSchoolSearchToken)return;
-  if(schoolIndex>0&&schoolIndex%25===0){
+  if(schoolIndex>0&&schoolIndex%80===0){
    const count=document.getElementById('schoolCount');
    if(count)count.textContent='高校を検索中… '+schoolIndex+' / '+schoolSource.length+'件';
    await new Promise(resolve=>setTimeout(resolve,0));
@@ -268,8 +268,10 @@ async function renderSchoolsAsync(){
   const matchedClubs=q?visibleClubs.filter(x=>queryTokens.every(token=>x.name.toLowerCase().includes(token))):visibleClubs;
   schoolResults.push({school:s,profile,clubEntries:visibleClubs,matchedClubs,cached});
  }
- if(sort==='deviation')schoolResults.sort((a,b)=>(Number((b.profile.deviation||'').split('-').pop())||0)-(Number((a.profile.deviation||'').split('-').pop())||0));
- else schoolResults.sort((a,b)=>String(a.school.name||'').localeCompare(String(b.school.name||''),'ja'));
+ if(schoolResults.length>1){
+  if(sort==='deviation')schoolResults.sort((a,b)=>(Number((b.profile.deviation||'').split('-').pop())||0)-(Number((a.profile.deviation||'').split('-').pop())||0));
+  else schoolResults.sort((a,b)=>String(a.school.name||'').localeCompare(String(b.school.name||''),'ja'));
+ }
  const campusPanel=document.getElementById('correspondenceCampusDirectory');
  const campusCards=campusPanel?[...campusPanel.querySelectorAll('.correspondence-campus-card')]:[];
  const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>card.textContent.toLowerCase().includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
