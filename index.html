@@ -481,6 +481,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 .school-crest-wrap.is-fallback .school-crest-image{display:none}
 @media(max-width:520px){.school-title-with-crest{gap:11px}.school-crest-wrap{width:56px;height:56px;flex-basis:56px;border-radius:15px}.school-crest-fallback{font-size:25px}.school-title-with-crest h1{font-size:clamp(20px,5.8vw,28px)}}
 @media print{.school-crest-wrap{box-shadow:none}}
+
+.school-calendar-controls{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.school-calendar-controls .btn{min-width:34px;padding:6px 10px;font-size:20px;line-height:1}
+.school-calendar-controls strong{font-size:14px;min-width:92px;text-align:center}
+.school-event-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.school-calendar-weekday{text-align:center;font-size:12px;font-weight:700;color:var(--muted,#777);padding:7px 2px}
+.school-calendar-cell{min-width:0;min-height:86px;padding:6px;border:1px solid rgba(127,127,127,.22);border-radius:10px;background:rgba(127,127,127,.045);overflow:hidden}
+.school-calendar-cell.is-empty{border-color:transparent;background:transparent}
+.school-calendar-cell.is-today{outline:2px solid currentColor;outline-offset:-2px}
+.school-calendar-cell.has-events{background:rgba(127,127,127,.10)}
+.school-calendar-day-number{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+.school-calendar-event{font-size:10px;line-height:1.35;margin-top:3px;padding:3px 4px;border-radius:5px;background:rgba(127,127,127,.15);overflow-wrap:anywhere}
+.school-calendar-event b{font-weight:800}
+.school-calendar-more{font-size:10px;color:var(--muted,#777);margin-top:3px}
+@media(max-width:600px){.school-event-calendar{gap:3px}.school-calendar-cell{min-height:72px;padding:4px 3px;border-radius:7px}.school-calendar-day-number{font-size:11px}.school-calendar-event{font-size:9px;padding:2px 3px}.school-calendar-weekday{font-size:11px;padding:5px 1px}.school-calendar-controls{gap:5px}}
 </style>
 </head>
 <body class="exam-locked"><div class="app">
@@ -524,6 +539,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <section class="page" id="page-schedule">
 <div class="eyebrow">SCHOOL EVENTS / DATE FINDER</div>
 <div class="heading"><div><h1>学校イベントカレンダー</h1><div class="sub">第一志望・候補校・併願校に登録した学校の説明会や見学会を自動で集約。</div></div></div>
+<div class="panel">
+ <div class="source-row"><h2 class="section-title">マイカレンダー</h2><div class="school-calendar-controls"><button class="btn light" type="button" aria-label="前の月" onclick="shiftSchoolCalendarMonth(-1)">‹</button><strong id="schoolCalendarMonth"></strong><button class="btn light" type="button" aria-label="次の月" onclick="shiftSchoolCalendarMonth(1)">›</button></div></div>
+ <div id="schoolEventCalendar" class="school-event-calendar" aria-label="学校イベントの月間カレンダー"></div>
+ <p class="small">登録した学校の確認済みイベントと、手動登録した予定を日付ごとに表示します。</p>
+</div>
 <div class="panel"><h2 class="section-title">日程から高校を探す</h2>
 <div class="fieldrow"><div class="field"><label>開始日</label><input id="eventFilterFrom" type="date" onchange="renderEvents()"></div><div class="field"><label>終了日</label><input id="eventFilterTo" type="date" onchange="renderEvents()"></div></div>
 <div class="fieldrow"><div class="field"><label>イベントの種類</label><select id="eventFilterType" onchange="renderEvents()"><option value="">すべて</option><option>学校説明会</option><option>個別相談会</option><option>授業公開・見学会</option><option>文化祭・体育祭</option><option>オープンキャンパス</option><option>入試説明会</option><option>模試・外部イベント</option><option>その他</option></select></div><div class="field"><label>高校</label><select id="eventFilterSchool" onchange="renderEvents()"><option value="">すべての高校</option></select></div></div>
