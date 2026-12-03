@@ -2220,7 +2220,7 @@ function renderCompare(){
  const labels=[...rows,...[...researchLabels].filter(x=>!rows.includes(x))];
  const head=document.getElementById('compareHead'),body=document.getElementById('compareBody');
  if(!chosen.length){head.innerHTML='';body.innerHTML='<tr><td class="empty">上の一覧から比較したい学校を追加してください。</td></tr>';return}
- head.innerHTML='<tr><th>比較項目</th>'+chosen.map((s,i)=>'<th><span class="compare-school-index">候補 '+(i+1)+'</span><strong>'+esc(s.name)+'</strong><button class="compare-remove" type="button" onclick="toggleCompare('+s.id+',false)">比較から外す</button></th>').join('')+'</tr>';
+ head.innerHTML='<tr><th>比較項目</th>'+chosen.map((s,i)=>'<th><span class="compare-school-index">候補 '+(i+1)+'</span><strong>'+esc(s.name)+'</strong><button class="compare-remove" type="button" data-compare-action="remove" data-compare-id="'+esc(String(s.id))+'">比較から外す</button></th>').join('')+'</tr>';
  const groupFor=label=>{if(['所在地','郵便番号','学校区分','男女区分','電話番号','公式サイト','アクセス'].includes(label))return '基本情報';if(/偏差値|コース|学科|教育|授業|カリキュラム|ICT|探究|進学|進路|大学|資格/.test(label))return '学び・進路';if(/入試|選抜|募集|推薦|併願|専願|内申|合格|試験|出願|倍率/.test(label))return '入試';if(/学費|納入|授業料|施設費|費用|購入用品|学年費|旅行積立|奨学/.test(label))return '学費・支援';if(/部活|クラブ|運動部|文化部/.test(label))return '部活動';if(/行事|イベント|説明会|オープン|文化祭|体育祭/.test(label))return '学校生活';return '特色・その他'};
  const groupOrder=['基本情報','学び・進路','入試','学費・支援','部活動','学校生活','特色・その他'];
  const grouped=groupOrder.map(g=>({name:g,labels:labels.filter(x=>groupFor(x)===g)})).filter(g=>g.labels.length);
