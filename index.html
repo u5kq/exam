@@ -481,6 +481,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 .school-crest-wrap.is-fallback .school-crest-image{display:none}
 @media(max-width:520px){.school-title-with-crest{gap:11px}.school-crest-wrap{width:56px;height:56px;flex-basis:56px;border-radius:15px}.school-crest-fallback{font-size:25px}.school-title-with-crest h1{font-size:clamp(20px,5.8vw,28px)}}
 @media print{.school-crest-wrap{box-shadow:none}}
+
+.school-calendar-controls{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.school-calendar-controls .btn{min-width:34px;padding:6px 10px;font-size:20px;line-height:1}
+.school-calendar-controls strong{font-size:14px;min-width:92px;text-align:center}
+.school-event-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.school-calendar-weekday{text-align:center;font-size:12px;font-weight:700;color:var(--muted,#777);padding:7px 2px}
+.school-calendar-cell{min-width:0;min-height:86px;padding:6px;border:1px solid rgba(127,127,127,.22);border-radius:10px;background:rgba(127,127,127,.045);overflow:hidden}
+.school-calendar-cell.is-empty{border-color:transparent;background:transparent}
+.school-calendar-cell.is-today{outline:2px solid currentColor;outline-offset:-2px}
+.school-calendar-cell.has-events{background:rgba(127,127,127,.10)}
+.school-calendar-day-number{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+.school-calendar-event{font-size:10px;line-height:1.35;margin-top:3px;padding:3px 4px;border-radius:5px;background:rgba(127,127,127,.15);overflow-wrap:anywhere}
+.school-calendar-event b{font-weight:800}
+.school-calendar-more{font-size:10px;color:var(--muted,#777);margin-top:3px}
+@media(max-width:600px){.school-event-calendar{gap:3px}.school-calendar-cell{min-height:72px;padding:4px 3px;border-radius:7px}.school-calendar-day-number{font-size:11px}.school-calendar-event{font-size:9px;padding:2px 3px}.school-calendar-weekday{font-size:11px;padding:5px 1px}.school-calendar-controls{gap:5px}}
 </style>
 </head>
 <body class="exam-locked"><div class="app">
@@ -523,12 +538,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <section class="page" id="page-analysis"><div class="eyebrow">PERFORMANCE INSIGHTS</div><div class="heading"><div><h1>学力分析</h1><div class="sub">保存済みの模試データから、現状を整理します。</div></div></div><div class="panel"><h2 class="section-title">模試の得点推移・教科別分析</h2><div id="subjectBars"><div class="empty">模試を2件以上記録すると推移を比較できます。</div></div></div><div class="panel"><h2 class="section-title">分析について</h2><p class="small">表示するのは入力された点数に基づく集計です。模試会社・受験者層・志望校の選抜方式が異なるため、点数だけで合格可能性を断定しません。判定資料や学校公式の選抜基準が揃った段階で、根拠を明示した分析機能を拡張します。</p></div></section>
 <section class="page" id="page-schedule">
 <div class="eyebrow">SCHOOL EVENTS / DATE FINDER</div>
-<div class="heading"><div><h1>説明会・イベント検索</h1><div class="sub">日程から高校を探す。学校説明会・文化祭・公開授業・個別相談会などをまとめて管理。</div></div></div>
+<div class="heading"><div><h1>学校イベントカレンダー</h1><div class="sub">第一志望・候補校・併願校に登録した学校の説明会や見学会を自動で集約。</div></div></div>
+<div class="panel">
+ <div class="source-row"><h2 class="section-title">マイカレンダー</h2><div class="school-calendar-controls"><button class="btn light" type="button" aria-label="前の月" onclick="shiftSchoolCalendarMonth(-1)">‹</button><strong id="schoolCalendarMonth"></strong><button class="btn light" type="button" aria-label="次の月" onclick="shiftSchoolCalendarMonth(1)">›</button></div></div>
+ <div id="schoolEventCalendar" class="school-event-calendar" aria-label="学校イベントの月間カレンダー"></div>
+ <p class="small">登録した学校の確認済みイベントと、手動登録した予定を日付ごとに表示します。</p>
+</div>
 <div class="panel"><h2 class="section-title">日程から高校を探す</h2>
 <div class="fieldrow"><div class="field"><label>開始日</label><input id="eventFilterFrom" type="date" onchange="renderEvents()"></div><div class="field"><label>終了日</label><input id="eventFilterTo" type="date" onchange="renderEvents()"></div></div>
 <div class="fieldrow"><div class="field"><label>イベントの種類</label><select id="eventFilterType" onchange="renderEvents()"><option value="">すべて</option><option>学校説明会</option><option>個別相談会</option><option>授業公開・見学会</option><option>文化祭・体育祭</option><option>オープンキャンパス</option><option>入試説明会</option><option>模試・外部イベント</option><option>その他</option></select></div><div class="field"><label>高校</label><select id="eventFilterSchool" onchange="renderEvents()"><option value="">すべての高校</option></select></div></div>
 <div class="fieldrow"><div class="field"><label>キーワード</label><input id="eventFilterQuery" type="search" placeholder="学校名・イベント名・会場" oninput="renderEvents()"></div><div class="field"><label>表示順</label><select id="eventSort" onchange="renderEvents()"><option value="asc">日付が近い順</option><option value="desc">日付が遠い順</option></select></div></div>
-<div class="notice">日程は年度によって変わります。登録されたイベントのみ検索結果に表示されます。未登録の説明会を開催予定として表示することはありません。</div>
+<div class="notice">第一志望・候補校・併願校・安全校・検討中に設定した学校の、公式日程を確認できたイベントを自動表示します。未発表・未確認の日程は追加しません。学校の位置づけを「未設定」に戻すと、自動連動の予定はカレンダーから外れます。開催・予約状況は参加前に公式案内を確認してください。</div>
 </div>
 <div class="panel"><h2 class="section-title">イベントを登録</h2>
 <div class="fieldrow"><div class="field"><label>高校</label><select id="eventSchool"><option value="">学校を選択（任意）</option></select></div><div class="field"><label>イベント名</label><input id="eventName" placeholder="例：第1回学校説明会"></div></div>
@@ -578,7 +598,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <div class="command-backdrop" id="commandBackdrop" onclick="closeCommand()"></div><section class="command-modal" id="commandModal" role="dialog" aria-modal="true" aria-label="機能を検索"><div class="command-search"><span>⌕</span><input id="commandInput" type="search" placeholder="高校・模試・出願・学習などを検索…" oninput="filterCommands(this.value)"><kbd>ESC</kbd></div><div class="command-label">QUICK ACCESS</div><div class="command-results" id="commandResults"></div><div class="command-foot">↑ ↓ で選択 ・ Enter で開く ・ ESC で閉じる</div></section><div class="mobile-more-backdrop" id="mobileMoreBackdrop" onclick="closeMobileMore()"></div><section class="mobile-more-panel" id="mobileMorePanel" aria-label="すべての機能" aria-modal="true" role="dialog"><div class="mobile-more-grabber"></div><div class="mobile-more-head"><div><strong>すべての機能</strong><small>目的からすばやくアクセス</small></div><button type="button" onclick="closeMobileMore()" aria-label="閉じる">×</button></div><div class="mobile-more-grid"><button data-page="compare" onclick="showPage('compare')"><b>⇄</b><span>志望校比較</span></button><button data-page="analysis" onclick="showPage('analysis')"><b>⌁</b><span>学力分析</span></button><button data-page="mocks" onclick="showPage('mocks')"><b>◫</b><span>模試記録</span></button><button data-page="grades" onclick="showPage('grades')"><b>▧</b><span>内申・成績</span></button><button data-page="admission" onclick="showPage('admission')"><b>∑</b><span>入試シミュレーター</span></button><button data-page="tasks" onclick="showPage('tasks')"><b>✓</b><span>学習タスク</span></button><button data-page="schedule" onclick="showPage('schedule')"><b>▦</b><span>説明会・イベント</span></button><button data-page="applications" onclick="showPage('applications')"><b>▣</b><span>出願管理</span></button><button data-page="simulator" onclick="showPage('simulator')"><b>↗</b><span>出願練習</span></button><button data-page="documents" onclick="showPage('documents')"><b>✓</b><span>書類チェック</span></button><button data-page="interview" onclick="showPage('interview')"><b>✎</b><span>面接・作文</span></button><button data-page="papers" onclick="showPage('papers')"><b>▤</b><span>過去問分析</span></button><button data-page="sources" onclick="showPage('sources')"><b>◎</b><span>公式情報</span></button><button data-page="data" onclick="showPage('data')"><b>≡</b><span>データ管理</span></button></div><div class="mobile-more-legal"><a href="https://u5kq.github.io/folio.jp/" target="_blank" rel="noopener noreferrer">folio公式サイト</a><button onclick="openPolicy('privacy')">プライバシー</button><button onclick="openPolicy('terms')">利用ポリシー</button></div></section><nav class="bottomnav" id="bottomNav" aria-label="メインナビゲーション"><button class="active" data-page="home" aria-label="ホーム" onclick="showPage('home')"><b>⌂</b><span>ホーム</span></button><button data-page="schools" aria-label="高校を探す" onclick="showPage('schools')"><b>▤</b><span>高校</span></button><button data-page="compare" aria-label="志望校を比較" onclick="showPage('compare')"><b>⇄</b><span>比較</span></button><button data-page="admission" aria-label="入試分析" onclick="showPage('admission')"><b>∑</b><span>入試</span></button><button type="button" id="mobileMoreButton" class="bottomnav-more" aria-label="その他の機能を開く" aria-controls="mobileMorePanel" aria-expanded="false" onclick="toggleMobileMore()"><svg class="nav-more-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg><span>その他</span></button></nav>
 </div>
 
-<script src="./exam-app.js?v=20261203-prefecture-lazy1" defer></script><script src="./exam-ux.js?v=20261202-searchhitfix1" defer></script>
+<script src="./exam-app.js?v=20261203-school-calendar-auto1" defer></script><script src="./exam-ux.js?v=20261202-searchhitfix1" defer></script>
 <script src="./exam-auth.js?v=20261129-authfix1" defer></script>
 <script src="./kanagawa-school-sources.js?v=20261130-r1" defer></script>
 <script src="./kanagawa-2027-selection-data.js?v=20261130-r1" defer></script>
