@@ -531,17 +531,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 
 <section class="page" id="page-compare">
 <div class="eyebrow">SCHOOL COMPARISON</div>
-<div class="heading"><div><h1>志望校を比較</h1><div class="sub">気になる高校を最大4校まで登録。条件検索・優先順位・学校情報をまとめて比較できます。</div></div></div>
+<div class="heading"><div><h1>志望校を比較</h1><div class="sub">気になる高校を最大4校まで登録。比較順の入れ替え・条件検索・学校情報の横並び比較・冊子作成まで対応。</div></div></div>
 <div class="compare-summary" id="compareSummary"></div>
 <div class="panel compare-select-panel">
  <div class="compare-panel-head"><div><h2 class="section-title">① 比較する学校を選ぶ</h2><p class="small">学校名・地域・部活動などで検索できます。チェックすると比較表に追加されます。</p></div><span class="tag" id="compareCount">0 / 4校</span></div>
  <div class="compare-search-row"><input id="compareSearch" type="search" placeholder="学校名・市区町村・キーワードで検索" oninput="renderCompare()"><select id="compareType" onchange="renderCompare()"><option value="">すべての区分</option><option value="公立">公立</option><option value="私立">私立</option></select></div>
- <div class="compare-selected" id="compareSelected"></div>
+ <div class="compare-selected" id="compareSelected"></div><p class="small">追加した高校は、選択チップの ↑ ↓ で順番を変更できます。冊子の掲載順にも反映されます。</p>
  <div class="compare-checks" id="compareChecks"></div>
  <div class="compare-actions"><button class="btn light" type="button" onclick="clearCompare()">選択をすべて解除</button><button class="btn light" type="button" onclick="selectVisibleCompare()">検索結果を追加</button></div>
 </div>
 <div class="panel">
- <div class="compare-panel-head"><div><h2 class="section-title">② 比較表</h2><p class="small">似た内容を「基本情報・学び・入試・学費」などにまとめ、学校ごとの差を見比べられます。</p></div><div class="compare-actions"><button class="btn light" type="button" onclick="exportCompareCsv()">CSVで保存</button><button class="btn" type="button" onclick="exportComparePdf()">冊子PDFを作成・印刷</button></div></div>
+ <div class="compare-panel-head"><div><h2 class="section-title">② 比較表</h2><p class="small">基本情報・学び・入試・学費・部活動などを分類。選択した順番で比較表と冊子に反映されます。</p></div><div class="compare-actions"><button class="btn light" type="button" onclick="exportCompareCsv()">CSVで保存</button><button class="btn" type="button" onclick="exportComparePdf()">冊子PDFを作成・印刷</button></div></div>
  <div class="tablewrap compare-table-wrap"><table class="compare-table"><thead id="compareHead"></thead><tbody id="compareBody"></tbody></table></div>
  <div class="notice">偏差値・学費・入試基準などは年度やコースで異なります。数値だけで判断せず、必ず学校・自治体の最新公式資料で確認してください。</div>
 </div>
