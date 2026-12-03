@@ -2317,7 +2317,8 @@ function compareResearchGroupsFor(s){
   {name:'学校の特色・その他',test:/.*/}
  ];
  const result={};
- groups.forEach(g=>{const matched=items.filter(x=>g.test.test(String(x[0]||'')));if(matched.length)result[g.name]=matched.map(x=>'【'+String(x[0])+'】 '+String(x[1])).join('\n')});
+ const classify=label=>groups.slice(0,-1).find(g=>g.test.test(label))?.name||groups[groups.length-1].name;
+ groups.forEach(g=>{const matched=items.filter(x=>classify(String(x[0]||''))===g.name);if(matched.length)result[g.name]=matched.map(x=>'【'+String(x[0])+'】 '+String(x[1])).join('\n')});
  return result;
 }let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
 function getCompareDirectoryIndex(){
