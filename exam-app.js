@@ -319,7 +319,7 @@ function renderSchools(){
 }
 
 function getSchoolClubLists(school){
- const override=schoolClubOverridesByCode?.[school.schoolCode];
+ const override=(typeof schoolClubOverridesByCode!=='undefined'&&schoolClubOverridesByCode)?schoolClubOverridesByCode[school.schoolCode]:null;
  const research=override?{items:override.items}:((typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[school.schoolCode]:null)||schoolResearch[schoolKey(school.name)]);
  const items=research?.items||[];
  return {
