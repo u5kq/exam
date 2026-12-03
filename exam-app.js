@@ -44,6 +44,11 @@ initialSchoolCatalog.forEach((s,i)=>{
  }
 });const codeSeen=new Set();schools=schools.filter(x=>{if(!x.schoolCode)return true;if(!codeSeen.has(x.schoolCode)){codeSeen.add(x.schoolCode);return true}catalogChanged=true;return false});/* School-code presence confirms an identifier, not current recruitment or admissions details. */
 schools.forEach(x=>{if(x.seeded&&x.verification==='文部科学省学校コード掲載')x.verification='学校コード掲載（校名・所在地の基礎照合用／現行募集・入試は未確認）'});
+/* Keep only real, unique school IDs in the saved comparison shortlist. */
+const validCompareIds=[];
+compareIds.forEach(id=>{const key=String(id);if(validCompareIds.length<4&&!validCompareIds.some(x=>String(x)===key)&&schools.some(s=>String(s.id)===key))validCompareIds.push(schools.find(s=>String(s.id)===key).id)});
+if(validCompareIds.length!==compareIds.length||validCompareIds.some((id,index)=>String(id)!==String(compareIds[index]))){compareIds=validCompareIds;save('compareIds',compareIds)}
+
 /* Official-site corrections confirmed on 2026-11-28. */
 const officialSchoolCorrections=[
  {code:'D114315000043',name:'光明学園相模原高等学校',place:'神奈川県相模原市南区',address:'神奈川県相模原市南区当麻856',postal:'〒252-0336',url:'https://www.komyo.ed.jp/',verification:'学校公式サイトで校名・所在地を確認（2026/11/28）',sourceUrl:'https://www.komyo.ed.jp/'},
@@ -2207,8 +2212,8 @@ function renderCompare(){
  const visible=filtered.slice(0,compareResultLimit);
  const count=document.getElementById('compareCount');if(count)count.textContent=chosen.length+' / 4校';
  const summary=document.getElementById('compareSummary');if(summary)summary.innerHTML='<div><strong>'+chosen.length+'</strong><span>比較中</span></div><div><strong>'+Math.max(0,4-chosen.length)+'</strong><span>あと追加可能</span></div><div><strong>'+schools.length+'</strong><span>登録高校</span></div>';
- const selected=document.getElementById('compareSelected');if(selected)selected.innerHTML=chosen.length?chosen.map((s,i)=>'<span class="compare-chip"><b>'+(i+1)+'</b>'+esc(s.name)+(i?'<button type="button" aria-label="'+esc(s.name)+'を前へ" onclick="moveCompare('+s.id+',-1)">↑</button>':'')+(i<chosen.length-1?'<button type="button" aria-label="'+esc(s.name)+'を後ろへ" onclick="moveCompare('+s.id+',1)">↓</button>':'')+'<button type="button" aria-label="'+esc(s.name)+'を解除" onclick="toggleCompare('+s.id+',false)">×</button></span>').join(''):'<span class="small">まだ学校が選択されていません。</span>';
- box.innerHTML=visible.map(entry=>{const s=entry.school,isChosen=compareIds.some(id=>String(id)===String(s.id));return '<label class="compare-option '+(isChosen?'is-selected':'')+'"><input type="checkbox" '+(isChosen?'checked':'')+' onchange="toggleCompare('+s.id+',this.checked)"><span class="compare-option-copy"><strong>'+esc(s.name)+'</strong><small>'+esc(s.place||'所在地未登録')+' ・ '+esc(s.type||'区分未登録')+'</small></span>'+(isChosen?'<em>比較中</em>':'<span class="compare-add">＋ 追加</span>')+'</label>'}).join('')||'<div class="empty">条件に一致する学校はありません。</div>';
+ const selected=document.getElementById('compareSelected');if(selected)selected.innerHTML=chosen.length?chosen.map((s,i)=>{const id=esc(String(s.id));return '<span class="compare-chip"><b>'+(i+1)+'</b>'+esc(s.name)+(i?'<button type="button" data-compare-action="move" data-compare-id="'+id+'" data-direction="-1" aria-label="'+esc(s.name)+'を前へ">↑</button>':'')+(i<chosen.length-1?'<button type="button" data-compare-action="move" data-compare-id="'+id+'" data-direction="1" aria-label="'+esc(s.name)+'を後ろへ">↓</button>':'')+'<button type="button" data-compare-action="remove" data-compare-id="'+id+'" aria-label="'+esc(s.name)+'を解除">×</button></span>'}).join(''):'<span class="small">まだ学校が選択されていません。</span>';
+ box.innerHTML=visible.map(entry=>{const s=entry.school,id=esc(String(s.id)),isChosen=compareIds.some(value=>String(value)===String(s.id));return '<label class="compare-option '+(isChosen?'is-selected':'')+'"><input type="checkbox" data-compare-id="'+id+'" '+(isChosen?'checked':'')+'><span class="compare-option-copy"><strong>'+esc(s.name)+'</strong><small>'+esc(s.place||'所在地未登録')+' ・ '+esc(s.type||'区分未登録')+'</small></span>'+(isChosen?'<em>比較中</em>':'<span class="compare-add">＋ 追加</span>')+'</label>'}).join('')||'<div class="empty">条件に一致する学校はありません。</div>';
  if(filtered.length>compareResultLimit)box.insertAdjacentHTML('beforeend','<button type="button" class="btn light compare-more-button" onclick="showMoreCompareSchools()">さらに表示（'+Math.min(60,filtered.length-compareResultLimit)+'校／残り'+(filtered.length-compareResultLimit)+'校）</button>');
  const rows=['所在地','郵便番号','学校区分','偏差値','男女区分','アクセス','電話番号','公式サイト'];
  const researchLabels=new Set();chosen.forEach(s=>(compareResearchFor(s).items||[]).forEach(x=>{if(x?.[0])researchLabels.add(String(x[0]))}));
@@ -2221,7 +2226,23 @@ function renderCompare(){
  const grouped=groupOrder.map(g=>({name:g,labels:labels.filter(x=>groupFor(x)===g)})).filter(g=>g.labels.length);
  body.innerHTML=grouped.map(g=>'<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">'+esc(g.name)+'</th></tr>'+g.labels.map(label=>'<tr><th>'+esc(label)+'</th>'+chosen.map(s=>{let v=compareValue(s,label);if(!v){const item=(compareResearchFor(s).items||[]).find(x=>String(x?.[0]||'')===label);v=item?.[1]||''}if(label==='公式サイト'&&v&&/^https:\/\//i.test(v))return '<td><a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">公式サイトを開く ↗</a></td>';return '<td>'+(v?esc(String(v)):'<span class="compare-missing">未登録</span>')+'</td>'}).join('')+'</tr>').join('')).join('');
 }
-function toggleCompare(id,on){const key=String(id);if(on){if(compareIds.some(x=>String(x)===key))return;if(compareIds.length>=4){alert('比較できるのは最大4校です。');renderCompare();return}const school=schools.find(s=>String(s.id)===key);if(!school)return;compareIds.push(school.id)}else compareIds=compareIds.filter(x=>String(x)!==key);save('compareIds',compareIds);renderCompare();if(typeof activeSchoolDetailId!=='undefined'&&String(activeSchoolDetailId)===key)renderSchoolDetail()}
+function bindCompareControls(){
+ if(document.documentElement.dataset.compareControlsBound==='true')return;
+ document.documentElement.dataset.compareControlsBound='true';
+ document.addEventListener('change',event=>{
+  const input=event.target;
+  if(input?.matches?.('input[data-compare-id]'))toggleCompare(input.dataset.compareId,input.checked);
+ });
+ document.addEventListener('click',event=>{
+  const button=event.target?.closest?.('[data-compare-action]');
+  if(!button)return;
+  event.preventDefault();
+  const id=button.dataset.compareId,action=button.dataset.compareAction;
+  if(action==='move')moveCompare(id,Number(button.dataset.direction)||0);
+  else if(action==='remove')toggleCompare(id,false);
+ });
+}
+function toggleCompare(id,on){const key=String(id);if(on){if(compareIds.some(x=>String(x)===key))return;if(compareIds.length>=4){alert('比較できるのは最大4校です。先に選択中の学校を解除してください。');renderCompare();return}const school=schools.find(s=>String(s.id)===key);if(!school)return;compareIds.push(school.id)}else compareIds=compareIds.filter(x=>String(x)!==key);save('compareIds',compareIds);renderCompare();if(typeof activeSchoolDetailId!=='undefined'&&String(activeSchoolDetailId)===key)renderSchoolDetail()}
 function clearCompare(){if(!compareIds.length)return;if(!confirm('比較中の学校をすべて解除しますか？'))return;compareIds=[];save('compareIds',compareIds);renderCompare()}
 function selectVisibleCompare(){const q=(document.getElementById('compareSearch')?.value||'').trim().toLocaleLowerCase('ja'),type=document.getElementById('compareType')?.value||'',visible=getCompareDirectoryIndex().filter(x=>(!type||String(x.school.type||'').includes(type))&&(!q||x.searchText.includes(q)));for(const entry of visible){const s=entry.school;if(compareIds.length>=4)break;if(!compareIds.some(id=>String(id)===String(s.id)))compareIds.push(s.id)}save('compareIds',compareIds);renderCompare();if(visible.length>4)showExamToast('最大4校まで追加しました。残りは検索条件を絞ってください。')}
 function exportComparePdf(){
@@ -2390,15 +2411,11 @@ function openLogin(){closePolicy();document.getElementById("loginBackdrop").clas
    document.getElementById('schoolSearch')?.focus();
    scheduleSchoolSearch();
   },true);
-  document.addEventListener('change',event=>{
-   const control=event.target;
-   if(!control||!['prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].includes(control.id))return;
-   event.preventDefault();
-   event.stopPropagation();
-   scheduleSchoolSearch();
-  },true);
+  /* Filter selects use their native onchange handlers. Do not intercept their
+     change events here: stopping propagation prevents the inline handlers
+     from ever running on iOS, iPadOS and desktop browsers. */
  }
 }
-function initExamLab(){const q=document.getElementById('dailyQuote');if(q)q.textContent=dailyNotes[Math.floor((Date.now()/86400000)%dailyNotes.length)];paintFocus();renderCommandResults();bindSchoolSearchControls()}
+function initExamLab(){const q=document.getElementById('dailyQuote');if(q)q.textContent=dailyNotes[Math.floor((Date.now()/86400000)%dailyNotes.length)];paintFocus();renderCommandResults();bindSchoolSearchControls();bindCompareControls()}
 initExamLab();
 
