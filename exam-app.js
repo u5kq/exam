@@ -53,7 +53,6 @@ schools.forEach(x=>{if(x.seeded&&x.verification==='文部科学省学校コー�
 
  applyOfficialSchoolCorrections();
  syncShortlistSchoolEvents();
- if(catalogChanged)save('schools',schools);
 }
 /* Keep only real, unique school IDs in the saved comparison shortlist. */
 const validCompareIds=[];
@@ -73,6 +72,7 @@ if(catalogChanged)save('schools',schools);
 const schoolCatalogShardFiles={'神奈川県':'./school-data/kanagawa.json','東京都':'./school-data/tokyo.json'};
 const schoolCatalogLoadedPrefectures=new Set();
 const schoolCatalogLoadPromises=new Map();
+let schoolCatalogSaveScheduled=false;
 async function ensureSchoolCatalog(prefecture=''){
  const requested=prefecture?[prefecture]:Object.keys(schoolCatalogShardFiles);
  const unsupported=requested.filter(name=>!schoolCatalogShardFiles[name]);
@@ -92,6 +92,11 @@ async function ensureSchoolCatalog(prefecture=''){
   }
   await schoolCatalogLoadPromises.get(name);
  }));
+ // Keep synchronous storage writes out of the first-render critical path.
+ if(catalogChanged&&!schoolCatalogSaveScheduled){
+  schoolCatalogSaveScheduled=true;
+  setTimeout(()=>{schoolCatalogSaveScheduled=false;if(catalogChanged){save('schools',schools);catalogChanged=false}},0);
+ }
  return schools;
 }
 /* Verified 2027-admissions events for the six named target/candidate schools.
@@ -340,7 +345,7 @@ async function renderSchoolsAsync(){
  if(progressCount)progressCount.textContent='高校データを確認中… 0 / '+schoolSource.length+'件';
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
   if(renderToken!==window.__folioSchoolSearchToken)return;
-  if(schoolIndex>0&&schoolIndex%80===0){
+  if(schoolIndex>0&&schoolIndex%240===0&&(queryTokens.length>0||needsClubData)){
    const count=document.getElementById('schoolCount');
    if(count)count.textContent='高校データを確認中… '+schoolIndex+' / '+schoolSource.length+'件';
    await new Promise(resolve=>setTimeout(resolve,0));
