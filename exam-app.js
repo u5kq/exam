@@ -2305,7 +2305,21 @@ document.getElementById('mockInputs').innerHTML=subjects.map(s=>'<div class="fie
 
 function compareResearchFor(s){return (typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[s.schoolCode]:null)||schoolResearch[schoolKey(s.name)]||{}}
 function compareValue(s,key){const d=schoolDetails[String(s.id)]||{},p=compareResearchFor(s).profile||{};const map={所在地:d.address||p.address||s.address||s.place,郵便番号:d.postal||p.postal||s.postal,学校区分:d.kind||p.kind||s.type,偏差値:d.deviation||p.deviationLabel||p.deviation,男女区分:d.gender||p.gender,アクセス:d.access||p.access,電話番号:d.phone||p.phone,公式サイト:d.official||p.official||s.url};return map[key]||''}
-let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
+
+function compareResearchGroupsFor(s){
+ const items=(compareResearchFor(s).items||[]).filter(x=>Array.isArray(x)&&x.length>1&&String(x[1]||'').trim());
+ const groups=[
+  {name:'学科・コース・学び',test:/学科|コース|専攻|教育課程|カリキュラム|授業|学び|学習|進路|進学|大学|資格|検定|探究|理数|ICT|英語|プログラム|特進|選抜クラス/},
+  {name:'入試・募集',test:/入試|選抜|募集|推薦|併願|専願|内申|合格|試験|出願|倍率|受験|特待生|募集人員|日程/},
+  {name:'学費・支援制度',test:/学費|費用|授業料|納入|施設費|入学金|受験料|奨学|減免|支援制度|学納金|教材費/},
+  {name:'部活動',test:/部活|クラブ|運動部|文化部|同好会/},
+  {name:'学校生活・行事',test:/行事|イベント|説明会|オープン|文化祭|体育祭|学校生活|制服|食堂|施設|通学|アクセス|所在地/},
+  {name:'学校の特色・その他',test:/.*/}
+ ];
+ const result={};
+ groups.forEach(g=>{const matched=items.filter(x=>g.test.test(String(x[0]||'')));if(matched.length)result[g.name]=matched.map(x=>'【'+String(x[0])+'】 '+String(x[1])).join('\n')});
+ return result;
+}let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
 function getCompareDirectoryIndex(){
  if(compareDirectoryCache&&compareDirectoryCache.schools===schools&&compareDirectoryCache.details===schoolDetails&&compareDirectoryCache.length===schools.length)return compareDirectoryCache.rows;
  const collator=new Intl.Collator('ja');
@@ -2328,15 +2342,14 @@ function renderCompare(){
  box.innerHTML=visible.map(entry=>{const s=entry.school,id=esc(String(s.id)),isChosen=compareIds.some(value=>String(value)===String(s.id));return '<label class="compare-option '+(isChosen?'is-selected':'')+'"><input type="checkbox" data-compare-id="'+id+'" '+(isChosen?'checked':'')+'><span class="compare-option-copy"><strong>'+esc(s.name)+'</strong><small>'+esc(s.place||'所在地未登録')+' ・ '+esc(s.type||'区分未登録')+'</small></span>'+(isChosen?'<em>比較中</em>':'<span class="compare-add">＋ 追加</span>')+'</label>'}).join('')||'<div class="empty">条件に一致する学校はありません。</div>';
  if(filtered.length>compareResultLimit)box.insertAdjacentHTML('beforeend','<button type="button" class="btn light compare-more-button" onclick="showMoreCompareSchools()">さらに表示（'+Math.min(60,filtered.length-compareResultLimit)+'校／残り'+(filtered.length-compareResultLimit)+'校）</button>');
  const rows=['所在地','郵便番号','学校区分','偏差値','男女区分','アクセス','電話番号','公式サイト'];
- const researchLabels=new Set();chosen.forEach(s=>(compareResearchFor(s).items||[]).forEach(x=>{if(x?.[0])researchLabels.add(String(x[0]))}));
- const labels=[...rows,...[...researchLabels].filter(x=>!rows.includes(x))];
  const head=document.getElementById('compareHead'),body=document.getElementById('compareBody');
  if(!chosen.length){head.innerHTML='';body.innerHTML='<tr><td class="empty">上の一覧から比較したい学校を追加してください。</td></tr>';return}
  head.innerHTML='<tr><th>比較項目</th>'+chosen.map((s,i)=>'<th><span class="compare-school-index">候補 '+(i+1)+'</span><strong>'+esc(s.name)+'</strong><button class="compare-remove" type="button" data-compare-action="remove" data-compare-id="'+esc(String(s.id))+'">比較から外す</button></th>').join('')+'</tr>';
- const groupFor=label=>{if(['所在地','郵便番号','学校区分','男女区分','電話番号','公式サイト','アクセス'].includes(label))return '基本情報';if(/偏差値|コース|学科|教育|授業|カリキュラム|ICT|探究|進学|進路|大学|資格/.test(label))return '学び・進路';if(/入試|選抜|募集|推薦|併願|専願|内申|合格|試験|出願|倍率/.test(label))return '入試';if(/学費|納入|授業料|施設費|費用|購入用品|学年費|旅行積立|奨学/.test(label))return '学費・支援';if(/部活|クラブ|運動部|文化部/.test(label))return '部活動';if(/行事|イベント|説明会|オープン|文化祭|体育祭/.test(label))return '学校生活';return '特色・その他'};
- const groupOrder=['基本情報','学び・進路','入試','学費・支援','部活動','学校生活','特色・その他'];
- const grouped=groupOrder.map(g=>({name:g,labels:labels.filter(x=>groupFor(x)===g)})).filter(g=>g.labels.length);
- body.innerHTML=grouped.map(g=>'<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">'+esc(g.name)+'</th></tr>'+g.labels.map(label=>'<tr><th>'+esc(label)+'</th>'+chosen.map(s=>{let v=compareValue(s,label);if(!v){const item=(compareResearchFor(s).items||[]).find(x=>String(x?.[0]||'')===label);v=item?.[1]||''}if(label==='公式サイト'&&v&&/^https:\/\//i.test(v))return '<td><a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">公式サイトを開く ↗</a></td>';return '<td>'+(v?esc(String(v)):'<span class="compare-missing">未登録</span>')+'</td>'}).join('')+'</tr>').join('')).join('');
+ const researchGroups=['学科・コース・学び','入試・募集','学費・支援制度','部活動','学校生活・行事','学校の特色・その他'];
+ const presentGroups=researchGroups.filter(g=>chosen.some(s=>compareResearchGroupsFor(s)[g]));
+ const basicRows=rows.map(label=>'<tr><th>'+esc(label)+'</th>'+chosen.map(s=>{const v=compareValue(s,label);if(label==='公式サイト'&&v&&/^https:\/\//i.test(v))return '<td><a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">公式サイトを開く ↗</a></td>';return '<td>'+(v?esc(String(v)):'<span class="compare-missing">未登録</span>')+'</td>'}).join('')+'</tr>').join('');
+ const researchRows=presentGroups.map(group=>'<tr><th>'+esc(group)+'</th>'+chosen.map(s=>{const v=compareResearchGroupsFor(s)[group];return '<td>'+(v?'<div style="white-space:pre-line">'+esc(v)+'</div>':'<span class="compare-missing">未登録</span>')+'</td>'}).join('')+'</tr>').join('');
+ body.innerHTML='<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">基本情報</th></tr>'+basicRows+(researchRows?'<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">学校情報</th></tr>'+researchRows:'');
 }
 function bindCompareControls(){
  if(document.documentElement.dataset.compareControlsBound==='true')return;
@@ -2375,14 +2388,10 @@ function exportComparePdf(){
  const popup=window.open('','_blank');
  if(!popup)return alert('冊子作成画面を開けませんでした。ブラウザのポップアップ設定をご確認ください。');
  const date=new Date().toLocaleDateString('ja-JP');
- const groups=[['基本情報',['所在地','郵便番号','学校区分','男女区分','アクセス','電話番号','公式サイト']],['学び・進路',[]],['入試',[]],['学費・支援',[]],['部活動',[]],['学校生活',[]],['特色・その他',[]]];
- const groupFor=label=>{if(['所在地','郵便番号','学校区分','男女区分','電話番号','公式サイト','アクセス'].includes(label))return '基本情報';if(/偏差値|コース|学科|教育|授業|カリキュラム|ICT|探究|進学|進路|大学|資格/.test(label))return '学び・進路';if(/入試|選抜|募集|推薦|併願|専願|内申|合格|試験|出願|倍率/.test(label))return '入試';if(/学費|納入|授業料|施設費|費用|購入用品|学年費|旅行積立|奨学/.test(label))return '学費・支援';if(/部活|クラブ|運動部|文化部/.test(label))return '部活動';if(/行事|イベント|説明会|オープン|文化祭|体育祭/.test(label))return '学校生活';return '特色・その他'};
- const allLabels=new Set();chosen.forEach(s=>(compareResearchFor(s).items||[]).forEach(x=>{if(x?.[0])allLabels.add(String(x[0]))}));
- groups.forEach(g=>{if(g[0]!=='基本情報')g[1]=[...allLabels].filter(label=>groupFor(label)===g[0])});
- const h=value=>esc(String(value??''));
- const valueFor=(school,label)=>{let v=compareValue(school,label);if(!v){const item=(compareResearchFor(school).items||[]).find(x=>String(x?.[0]||'')===label);v=item?.[1]||''}return v};
- const tableRows=groups.filter(g=>g[1].length).map(g=>'<tr class="group"><th colspan="'+(chosen.length+1)+'">'+h(g[0])+'</th></tr>'+g[1].map(label=>'<tr><th>'+h(label)+'</th>'+chosen.map(s=>'<td>'+(valueFor(s,label)?h(valueFor(s,label)):'<span class="missing">未登録</span>')+'</td>').join('')+'</tr>').join('')).join('');
- const comparison='<section class="landscape page"><div class="running">FIRIO. / folio.exam　—　志望校比較</div><h1>志望校 比較一覧</h1><p class="muted">作成日：'+h(date)+'　｜　候補 '+chosen.length+' 校</p><table class="matrix"><thead><tr><th>比較項目</th>'+chosen.map((s,i)=>'<th><small>候補 '+(i+1)+'</small><strong>'+h(s.name)+'</strong></th>').join('')+'</tr></thead><tbody>'+tableRows+'</tbody></table><p class="footnote">「未登録」は情報が存在しない、または比較用データに未収録であることを示します。数値や制度は年度・学科・コースにより異なります。</p></section>';
+ const groups=[['基本情報',['所在地','郵便番号','学校区分','偏差値','男女区分','アクセス','電話番号','公式サイト']],['学科・コース・学び'],['入試・募集'],['学費・支援制度'],['部活動'],['学校生活・行事'],['学校の特色・その他']];
+  const h=value=>esc(String(value??''));
+  const tableRows=groups.map(g=>{const isBasic=g[0]==='基本情報';const rows=isBasic?g[1].map(label=>'<tr><th>'+h(label)+'</th>'+chosen.map(s=>'<td>'+(compareValue(s,label)?h(compareValue(s,label)):'<span class="missing">未登録</span>')+'</td>').join('')+'</tr>').join(''):chosen.some(s=>compareResearchGroupsFor(s)[g[0]])?'<tr><th>'+h(g[0])+'</th>'+chosen.map(s=>{const v=compareResearchGroupsFor(s)[g[0]];return '<td>'+(v?h(v):'<span class="missing">未登録</span>')+'</td>'}).join('')+'</tr>':'';return rows?'<tr class="group"><th colspan="'+(chosen.length+1)+'">'+h(g[0])+'</th></tr>'+rows:''}).join('');
+  const comparison='<section class="landscape page"><div class="running">FIRIO. / folio.exam　—　志望校比較</div><h1>志望校 比較一覧</h1><p class="muted">作成日：'+h(date)+'　｜　候補 '+chosen.length+' 校</p><table class="matrix"><thead><tr><th>比較項目</th>'+chosen.map((s,i)=>'<th><small>候補 '+(i+1)+'</small><strong>'+h(s.name)+'</strong></th>').join('')+'</tr></thead><tbody>'+tableRows+'</tbody></table><p class="footnote">「未登録」は情報が存在しない、または比較用データに未収録であることを示します。数値や制度は年度・学科・コースにより異なります。</p></section>';
  const profiles=chosen.map((s,i)=>{const research=compareResearchFor(s),p=research.profile||{},items=(research.items||[]).filter(x=>Array.isArray(x)&&x.length>1),clubs=getSchoolClubLists(s);const facts=[['所在地',p.address||s.address||s.place],['郵便番号',p.postal],['学校種別',p.kind||s.type],['課程・学科',p.course],['偏差値目安',p.deviationLabel||p.deviation],['アクセス',p.access],['電話番号',p.phone],['公式サイト',p.official||s.url],['確認日',research.checkedAt]];return '<section class="page profile"><div class="running">FIRIO. / folio.exam　—　高校別プロフィール</div><div class="profile-no">CANDIDATE 0'+(i+1)+'</div><h1>'+h(s.name)+'</h1><p class="muted">'+h(s.place||'')+'　'+h(s.type||'')+'</p><h2>基本情報</h2><dl>'+facts.filter(x=>x[1]).map(x=>'<div><dt>'+h(x[0])+'</dt><dd>'+h(x[1])+'</dd></div>').join('')+'</dl>'+(items.length?'<h2>学校情報・特色</h2><div class="info-items">'+items.map(x=>'<article><h3>'+h(x[0])+'</h3><p>'+h(x[1])+'</p></article>').join('')+'</div>':'<p class="muted">個別調査情報は未登録です。</p>')+((clubs.sports||clubs.culture)?'<h2>部活動</h2><div class="info-items">'+(clubs.sports?'<article><h3>運動部</h3><p>'+h(clubs.sports)+'</p></article>':'')+(clubs.culture?'<article><h3>文化部</h3><p>'+h(clubs.culture)+'</p></article>':'')+'</div>':'')+'<p class="source-note">掲載情報の確認日：'+h(research.checkedAt||'未確認')+'。募集要項・入試情報は必ず最新の学校・自治体公式資料でご確認ください。</p></section>'}).join('');
  const notes='<section class="page notes"><div class="running">FIRIO. / folio.exam　—　検討メモ</div><h1>志望校 検討ノート</h1><p class="muted">比較した日：'+h(date)+'</p><h2>自分が大切にしたい条件</h2>'+['学び・コース','通学・立地','学校生活・部活動','費用・通学負担','入試方式・受験準備','見学で確認したいこと'].map(x=>'<div class="note-block"><h3>'+h(x)+'</h3><div class="writing-lines"></div></div>').join('')+'<h2>候補校ごとの印象・次に確認すること</h2>'+chosen.map(s=>'<div class="note-school"><strong>'+h(s.name)+'</strong><div class="writing-lines short"></div></div>').join('')+'</section>';
  popup.document.open();
