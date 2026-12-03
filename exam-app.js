@@ -275,7 +275,6 @@ async function renderSchoolsAsync(){
   /* Ignore malformed legacy/local records without allowing one bad row
      to abort the entire directory render. Keep the original saved data intact. */
   if(!s||typeof s!=='object'||typeof s.name!=='string'||!s.name.trim())continue;
-  if(schoolKey(s.name)==='麻生総合')continue;
   if(type&&s.type!==type)continue;
   if(schoolCategory&&s.schoolKind!==schoolCategory)continue;
   const cached=getCachedSchool(s),profile=cached.profile;
