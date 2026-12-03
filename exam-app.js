@@ -342,12 +342,12 @@ async function renderSchoolsAsync(){
   if(!cached){if(progressCount)progressCount.textContent='高校データを読み込めませんでした';el.innerHTML='<div class="notice" role="alert">高校データを取得できませんでした。通信状態を確認して、もう一度お試しください。既存の保存データは削除していません。</div>';return;}
  }
  const schoolSource=getSchoolDirectoryOrder(sort).filter(s=>!prefecture||String([s.place,s.address].filter(Boolean).join(' ')).includes(prefecture));
- if(progressCount)progressCount.textContent='高校データを確認中… 0 / '+schoolSource.length+'件';
+ if(progressCount)progressCount.textContent=(prefecture||'全国')+'の高校データを確認中… 0 / '+schoolSource.length+'件';
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
   if(renderToken!==window.__folioSchoolSearchToken)return;
-  if(schoolIndex>0&&schoolIndex%240===0&&(queryTokens.length>0||needsClubData)){
+  if(schoolIndex>0&&schoolIndex%160===0){
    const count=document.getElementById('schoolCount');
-   if(count)count.textContent='高校データを確認中… '+schoolIndex+' / '+schoolSource.length+'件';
+   if(count)count.textContent=(prefecture||'全国')+'の高校データを確認中… '+schoolIndex+' / '+schoolSource.length+'件';
    await new Promise(resolve=>setTimeout(resolve,0));
    if(renderToken!==window.__folioSchoolSearchToken)return;
   }
