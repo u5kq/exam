@@ -764,3 +764,4 @@
       pointer-events:none!important;
     }
   `;
+   document.head.appendChild(recoveryStyle);
