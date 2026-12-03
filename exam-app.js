@@ -2197,7 +2197,7 @@ let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
 function getCompareDirectoryIndex(){
  if(compareDirectoryCache&&compareDirectoryCache.schools===schools&&compareDirectoryCache.details===schoolDetails&&compareDirectoryCache.length===schools.length)return compareDirectoryCache.rows;
  const collator=new Intl.Collator('ja');
- const rows=schools.filter(s=>s&&typeof s==='object'&&s.name).map(s=>({school:s,searchText:[s.name,s.place,s.address,s.type,s.schoolCode,...Object.values(schoolDetails[String(s.id)]||{})].filter(v=>v!=null&&typeof v!=='object')].join(' ').toLocaleLowerCase('ja')})).sort((a,b)=>collator.compare(a.school.name,b.school.name));
+ const rows=schools.filter(s=>s&&typeof s==='object'&&s.name).map(s=>({school:s,searchText:[s.name,s.place,s.address,s.type,s.schoolCode,...Object.values(schoolDetails[String(s.id)]||{}).filter(v=>v!=null&&typeof v!=='object')].join(' ').toLocaleLowerCase('ja')})).sort((a,b)=>collator.compare(a.school.name,b.school.name));
  compareDirectoryCache={schools,details:schoolDetails,length:schools.length,rows};
  return rows;
 }
