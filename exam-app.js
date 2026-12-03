@@ -207,6 +207,17 @@ function printSchoolSheets(mode,code,name){
 function printSchoolSheet(code,name){printSchoolSheets('single',code,name)}
 function printSelectedSchools(){printSchoolSheets('selected')}
 const normalizeSchoolSearchText=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/高等学校/g,'高校').replace(/自由ヶ丘/g,'自由が丘').replace(/[\s　・、，,。．.／/（）()「」『』【】\-_‐]/g,'');
+let schoolDirectoryOrderCache={source:null,length:0,name:null,deviation:null};
+function getSchoolDirectoryOrder(sort){
+ const source=Array.isArray(schools)?schools:[];
+ if(schoolDirectoryOrderCache.source!==source||schoolDirectoryOrderCache.length!==source.length){
+  const collator=new Intl.Collator('ja');
+  const valid=source.filter(s=>s&&typeof s==='object'&&typeof s.name==='string');
+  const deviationOf=s=>{const research=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[s.schoolCode]:null)||schoolResearch[schoolKey(s.name)]||{};return Number((research.profile?.deviation||'').split('-').pop())||0};
+  schoolDirectoryOrderCache={source,length:source.length,name:valid.slice().sort((a,b)=>collator.compare(a.name,b.name)),deviation:valid.slice().sort((a,b)=>deviationOf(b)-deviationOf(a))};
+ }
+ return sort==='deviation'?schoolDirectoryOrderCache.deviation:schoolDirectoryOrderCache.name;
+}
 async function renderSchoolsAsync(){
  const el=document.getElementById('schoolRows');if(!el)return;
  const renderToken=(window.__folioSchoolSearchToken||0)+1;
@@ -240,7 +251,7 @@ async function renderSchoolsAsync(){
   }
   return cached.clubEntries;
  };
- const schoolSource=Array.isArray(schools)?schools:[];
+ const schoolSource=getSchoolDirectoryOrder(sort);
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
   if(renderToken!==window.__folioSchoolSearchToken)return;
   if(schoolIndex>0&&schoolIndex%80===0){
@@ -283,10 +294,7 @@ async function renderSchoolsAsync(){
   const matchedClubs=q?visibleClubs.filter(x=>queryTokens.every(token=>normalizeSchoolSearchText(x.name).includes(token))):visibleClubs;
   schoolResults.push({school:s,profile,clubEntries:visibleClubs,matchedClubs,cached});
  }
- if(schoolResults.length>1){
-  if(sort==='deviation')schoolResults.sort((a,b)=>(Number((b.profile.deviation||'').split('-').pop())||0)-(Number((a.profile.deviation||'').split('-').pop())||0));
-  else schoolResults.sort((a,b)=>String(a.school.name||'').localeCompare(String(b.school.name||''),'ja'));
- }
+ // schoolSource is already sorted and cached; avoid sorting filtered results on every search.
  const campusPanel=document.getElementById('correspondenceCampusDirectory');
  const campusCards=campusPanel?[...campusPanel.querySelectorAll('.correspondence-campus-card')]:[];
  const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>normalizeSchoolSearchText(card.textContent).includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
