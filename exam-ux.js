@@ -732,7 +732,8 @@
 })();
   /* Database input recovery: keep the active directory above adjacent page layers
      and make native controls receive touch, pointer, and keyboard input. */
-  style.textContent += `
+  const recoveryStyle=document.createElement('style');
+   recoveryStyle.textContent = `
     #page-schools.active{
       position:relative!important;
       z-index:40!important;
