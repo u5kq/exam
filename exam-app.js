@@ -149,7 +149,18 @@ function applyAdmissionPreset(){const p=document.getElementById('admPreset').val
 function calculateAdmission(){const get=id=>document.getElementById(id).value;const g2=allSubjects.map(s=>get('adm_g2_'+s)),g3=allSubjects.map(s=>get('adm_g3_'+s));if(g2.some(v=>v==='')||g3.some(v=>v===''))return alert('第2学年・第3学年の9教科評定をすべて入力してください。');const nums=[...g2,...g3].map(Number);if(nums.some(v=>!Number.isInteger(v)||v<1||v>5))return alert('評定は1〜5の整数で入力してください。');const scores=subjects.map(s=>get('adm_exam_'+s));if(scores.some(v=>v===''))return alert('学力検査5教科の得点を入力してください。');const marks=scores.map(Number);if(marks.some(v=>!Number.isFinite(v)||v<0||v>100))return alert('学力検査は各教科0〜100点で入力してください。');const f=Number(get('admF')),g=Number(get('admG')),i=Number(get('admI')),g2r=Number(get('admG2')),h=Number(get('admH2')),i2=Number(get('admI2'));if(!Number.isInteger(f)||!Number.isInteger(g)||f<2||g<2||f+g!==10||!Number.isInteger(g2r)||!Number.isInteger(h)||g2r<2||h<2||g2r+h!==10||!Number.isInteger(i)||!Number.isInteger(i2)||i<0||i>5||i2<0||i2>5||(i>0&&i<1)||(i2>0&&i2<1))return alert('比率を確認してください。評定・学力の比率は各合計10、各2以上。特色比率は実施校のみ1〜5です。');const wG=allSubjects.map(s=>admissionWeight('admGradeWeights1',s)),wE1=subjects.map(s=>admissionWeight('admExamWeights1',s)),wE2=subjects.map(s=>admissionWeight('admExamWeights2',s)),wA=allSubjects.map(s=>admissionWeight('admAttWeights2',s));if(wG.filter(v=>v===2).length>3||wE1.filter(v=>v===2).length>2||wE2.filter(v=>v===2).length>2||wA.filter(v=>v===2).length>3)return alert('重点化できる教科数の上限を超えています。評定・態度は3教科まで、学力検査は2教科までです。');const gv=allSubjects.map((s,j)=>Number(g2[j])+2*Number(g3[j]));const a=admissionWeightedAverage(gv,wG,15);const b1=admissionWeightedAverage(marks,wE1,100);const b2=admissionWeightedAverage(marks,wE2,100);const att=allSubjects.map(s=>get('adm_att_'+s));const c=att.every(Boolean)?admissionWeightedAverage(att.map(v=>({A:3,B:2,C:1}[v])),wA,3):null;const sp=get('admSpecial'),d=sp===''?null:Number(sp);if(d!==null&&(!Number.isFinite(d)||d<0||d>100))return alert('特色検査は0〜100で入力してください。');const use1=i>0,use2=i2>0;if(!(use1||use2)&&d!==null)return alert('この学校は特色検査を実施しない設定です。学校設定を確認してください。');const s1=a*f+b1*g+(use1&&d!==null?d*i:0);const s2=c===null?null:b2*g2r+c*h+(use2&&d!==null?d*i2:0);const target=Number(get('admTargetTotal')||400);if(!Number.isFinite(target)||target<0||target>500)return alert('目標合計は0〜500点で入力してください。');const total=marks.reduce((n,v)=>n+v,0),gap=target-total,weak=subjects.map((s,j)=>({s,v:marks[j]})).sort((x,y)=>x.v-y.v).slice(0,2);const partial=(use1||use2)&&d===null;const result=document.getElementById('admResult');result.innerHTML='<h3 style="margin:0 0 10px">選考資料の試算結果</h3><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><div class="metric-label">第1次選考 S1</div><div class="metric">'+(partial?'暫定 ':'')+s1.toFixed(2)+'</div><div class="small">評定 '+(a*f).toFixed(2)+' ＋ 学力 '+(b1*g).toFixed(2)+(use1?' ＋ 特色 '+(d===null?'未入力':(d*i).toFixed(2)):'')+'</div></div><div class="card"><div class="metric-label">第2次選考 S2</div><div class="metric">'+(s2===null?'態度評価を入力':(use2&&d===null?'暫定 ':'')+s2.toFixed(2))+'</div><div class="small">学力 '+(b2*g2r).toFixed(2)+' ＋ 主体的態度 '+(c===null?'未入力':(c*h).toFixed(2))+(use2?' ＋ 特色 '+(d===null?'未入力':(d*i2).toFixed(2)):'')+'</div></div></div><div class="card"><div class="metric-label">5教科合計</div><div class="metric">'+total+' / 500</div><div class="small">'+(gap>0?'目標まであと '+gap+' 点':gap===0?'目標達成': '目標を '+Math.abs(gap)+' 点上回っています')+' ・ 1教科平均 '+(total/5).toFixed(1)+' 点</div><div class="small">優先して見直したい教科：'+weak.map(x=>x.s+' '+x.v+'点').join('、')+'</div></div><p class="small">評定換算 a '+a.toFixed(2)+' / 100　学力換算 b（第1次） '+b1.toFixed(2)+' / 100'+(c===null?'':'　態度換算 c '+c.toFixed(2)+' / 100')+'</p><div class="notice">この数値は選考資料の比率に基づく計算で、合格可能性・合否・合格最低点ではありません。重点化は入力した設定を適用しています。特色検査がある学校で得点未入力の場合は暫定値です。第1次・第2次の選考資料は別々に算出され、単純に合算して合否を判断するものではありません。</div>';saveAdmissionDraft()}
 
 function addSchool(){return alert('高校の新規登録は運営側で行っています。高校データベースをご利用ください。')}
-function resetSchoolFilters(){['schoolSearch','prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=id==='clubFinderType'?'all':id==='schoolSort'?'name':''});renderSchools();}
+function resetSchoolFilters(){
+ clearTimeout(schoolSearchTimer);
+ window.__folioSchoolSearchToken=(window.__folioSchoolSearchToken||0)+1;
+ schoolResultLimit=24;
+ ['schoolSearch','prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.value=id==='clubFinderType'?'all':id==='schoolSort'?'name':'';
+ });
+ const input=document.getElementById('schoolSearch');
+ if(input)input.value='';
+ scheduleSchoolSearch();
+}
 let schoolResultLimit=24;
 let schoolSearchTimer=null;
 const schoolRenderCache=new Map();
@@ -159,7 +170,10 @@ function scheduleSchoolSearch(){
  schoolResultLimit=24;
  const count=document.getElementById('schoolCount');
  if(count)count.textContent='検索条件を更新しています…';
- schoolSearchTimer=setTimeout(()=>{renderSchools()},220);
+ schoolSearchTimer=setTimeout(()=>{
+  schoolSearchTimer=null;
+  renderSchools();
+ },180);
 }
 function showMoreSchools(){
  schoolResultLimit+=40;
@@ -2080,7 +2094,7 @@ function downloadSchoolDossier(){
  if(!opened){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
-function saveSchoolDetail(){const id=String(activeSchoolDetailId);if(!id)return;const keys=['postal','address','phone','fax','kind','gender','deviation','deviationSource','deviationUrl','access','official','map','courses','selection','criteria','tuition','ict','commute','features', 'sources','notes'];const d={...(schoolDetails[id]||{})};keys.forEach(k=>{const el=document.getElementById('sd_'+k);if(el)d[k]=el.value.trim()});schoolDetails[id]=d;save('schoolDetails',schoolDetails);renderSchools();alert('この学校の情報を保存しました。')}
+function saveSchoolDetail(){const id=String(activeSchoolDetailId);if(!id)return;const keys=['postal','address','phone','fax','kind','gender','deviation','deviationSource','deviationUrl','access','official','map','courses','selection','criteria','tuition','ict','commute','features', 'sources','notes'];const d={...(schoolDetails[id]||{})};keys.forEach(k=>{const el=document.getElementById('sd_'+k);if(el)d[k]=el.value.trim()});schoolDetails[id]=d;save('schoolDetails',schoolDetails);schoolRenderCache.clear();renderSchools();alert('この学校の情報を保存しました。')}
 function removeSchool(id){if(confirm('この学校を削除しますか？')){schools=schools.filter(s=>s.id!==id);save('schools',schools);render()}}
 function renderGrades(){const term=document.getElementById('gradeTerm');if(term&&term.value!==gradeTerm)term.value=gradeTerm;document.getElementById('gradeInputs').innerHTML=allSubjects.map(s=>'<div class="field"><label>'+s+'</label><input type="number" min="1" max="5" id="g_'+s+'" value="'+(grades[s]??'')+'" placeholder="1〜5"></div>').join('');const vals=allSubjects.map(s=>Number(grades[s])).filter(Boolean);document.getElementById('gradeSummary').textContent=(gradeTerm?esc(gradeTerm)+' ・ ':'')+(vals.length?'入力済み '+vals.length+'/9教科 ・ 9教科合計 '+vals.reduce((a,b)=>a+b,0)+'点（未入力教科を含みません）':'評定を入力すると合計を表示します。')}
 function saveGrades(){const next={};for(const s of allSubjects){const el=document.getElementById('g_'+s);const v=el?el.value:'';if(v!==''){if(!Number.isInteger(Number(v))||Number(v)<1||Number(v)>5){alert(s+'は1〜5の整数で入力してください。');return false}next[s]=Number(v)}}grades=next;gradeTerm=document.getElementById('gradeTerm')?.value.trim()||'';save('grades',grades);try{localStorage.setItem('folioExam_gradeTerm',gradeTerm)}catch(error){console.error('folio.exam: 学期ラベルの保存に失敗しました',error)}renderGrades();updateHome();alert('成績を保存しました。');return true}
@@ -2329,42 +2343,37 @@ function runCommand(name){closeCommand();if(name==='action:backup'){exportData()
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCommand()}if(e.key==='Escape'){closeCommand();closeMobileMore();closeLogin();closePolicy()}if(document.getElementById('commandModal')?.classList.contains('open')){if(e.key==='ArrowDown'){e.preventDefault();commandIndex=Math.min(commandIndex+1,commandFiltered.length-1);renderCommandResults()}if(e.key==='ArrowUp'){e.preventDefault();commandIndex=Math.max(0,commandIndex-1);renderCommandResults()}if(e.key==='Enter'&&commandFiltered[commandIndex])runCommand(commandFiltered[commandIndex][0])}});
 function openLogin(){closePolicy();document.getElementById("loginBackdrop").classList.add("open");document.getElementById("loginDialog").classList.add("open")}function closeLogin(){document.getElementById("loginBackdrop").classList.remove("open");document.getElementById("loginDialog").classList.remove("open")}function openPolicy(kind){closeLogin();const data={privacy:["プライバシーポリシー","<p>入力した高校候補、成績、模試、タスク、予定は現在、利用中のブラウザのlocalStorageに保存されます。サーバー送信・端末間同期は未実装です。</p><h3>個人情報</h3><p>氏名・住所・受験番号・パスワードなど特定につながる情報や秘密情報は入力しないでください。出願練習は架空情報を使用してください。</p><h3>未成年の利用</h3><p>進路や出願に関する重要な判断は、保護者や学校の先生と確認してください。</p><h3>データ管理</h3><p>ブラウザデータの削除や端末変更で記録が失われる場合があります。必要に応じてバックアップしてください。</p>"],terms:["利用ポリシー","<p>本サービスは高校入試の情報整理・学習支援を目的とする補助ツールです。</p><h3>情報の正確性</h3><p>学校情報、募集要項、選抜基準、日程、費用は必ず自治体・学校の最新公式資料で確認してください。</p><h3>合否・出願</h3><p>計算や分析は参考情報であり、合格を保証しません。実際の出願送信・決済は行いません。</p><h3>禁止事項</h3><p>他人の個人情報の入力、なりすまし、不正利用を禁止します。</p>"],safety:["安全・免責事項","<p>folio.examは学校・教育委員会・出願システムの公式サービスではありません。</p><h3>公式情報を優先</h3><p>出願条件、期限、必要書類、費用は必ず公式案内で確認してください。</p><h3>データ保護</h3><p>共有端末では利用後のデータ管理に注意し、バックアップを他人と共有しないでください。認証・クラウド同期は未実装です。</p><h3>免責</h3><p>本サービスは公式機関に代わる判断や保証を行いません。</p>"]}[kind]||["ポリシー","<p>内容を確認してください。</p>"];document.getElementById("policyTitle").textContent=data[0];document.getElementById("policyContent").innerHTML=data[1];document.getElementById("policyBackdrop").classList.add("open");document.getElementById("policyDialog").classList.add("open")}function closePolicy(){document.getElementById("policyBackdrop").classList.remove("open");document.getElementById("policyDialog").classList.remove("open")}function bindSchoolSearchControls(){
  const input=document.getElementById('schoolSearch');
- const button=document.getElementById('schoolSearchSubmit');
- if(!input)return;
- input.disabled=false;input.readOnly=false;input.tabIndex=0;
- if(input.dataset.searchBound!=='true'){
-  input.dataset.searchBound='true';
-  ['input','search','change'].forEach(type=>input.addEventListener(type,()=>scheduleSchoolSearch(),{passive:true}));
-  input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();scheduleSchoolSearch()}});
- }
- if(button&&button.dataset.searchBound!=='true'){
-  button.dataset.searchBound='true';
-  button.addEventListener('click',event=>{event.preventDefault();input.focus();scheduleSchoolSearch()});
- }
- const field=input.closest('.school-search-field');
- if(field&&!field.dataset.focusBound){
-  field.dataset.focusBound='true';
-  field.addEventListener('click',event=>{if(event.target===field||event.target.closest('label'))input.focus()});
- }
- /* Capture-phase fallback: survives later DOM wrappers and touch-specific bubbling issues. */
- if(!document.documentElement.dataset.schoolSearchDelegated){
-  document.documentElement.dataset.schoolSearchDelegated='true';
+ if(input){input.disabled=false;input.readOnly=false;input.tabIndex=0;}
+ /* One capture-phase event path avoids duplicate handlers and keeps iOS/iPad
+    controls working even when the directory is moved or re-rendered. */
+ if(!document.documentElement.dataset.schoolDirectoryEventsBound){
+  document.documentElement.dataset.schoolDirectoryEventsBound='true';
   document.addEventListener('input',event=>{
    if(event.target&&event.target.id==='schoolSearch')scheduleSchoolSearch();
   },true);
   document.addEventListener('search',event=>{
    if(event.target&&event.target.id==='schoolSearch')scheduleSchoolSearch();
   },true);
+  document.addEventListener('keydown',event=>{
+   if(event.target&&event.target.id==='schoolSearch'&&event.key==='Enter'){
+    event.preventDefault();
+    scheduleSchoolSearch();
+   }
+  },true);
   document.addEventListener('click',event=>{
    const trigger=event.target&&event.target.closest?event.target.closest('#schoolSearchSubmit'):null;
-   if(trigger){event.preventDefault();event.stopPropagation();const field=document.getElementById('schoolSearch');if(field)field.focus();scheduleSchoolSearch()}
+   if(!trigger)return;
+   event.preventDefault();
+   event.stopPropagation();
+   document.getElementById('schoolSearch')?.focus();
+   scheduleSchoolSearch();
   },true);
   document.addEventListener('change',event=>{
    const control=event.target;
-   if(!control||!['prefectureFilter','schoolFilter','clubFinderType','schoolSort'].includes(control.id))return;
+   if(!control||!['prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].includes(control.id))return;
    event.preventDefault();
    event.stopPropagation();
-   renderSchools();
+   scheduleSchoolSearch();
   },true);
  }
 }
