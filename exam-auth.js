@@ -266,6 +266,88 @@
     #examAuthGate .hero-copy{max-width:470px}
     @media(max-width:620px){#examAuthGate .landing-status{margin-bottom:13px;font-size:8px;padding:7px 9px}#examAuthGate .hero h1{font-size:clamp(36px,10vw,48px);letter-spacing:-1.8px}#examAuthGate .hero-copy{font-size:13px;line-height:1.9}}
   `;
+
+  /* 2026-12-06: public landing visual refresh */
+  style.textContent += `
+    #examAuthGate{background:#faf9f7}
+    #examAuthGate .public-nav{height:76px;border-bottom-color:#ece9e5;background:rgba(255,255,255,.88)}
+    #examAuthGate .brand-mark{background:linear-gradient(145deg,#20242d,#454b59);box-shadow:0 5px 14px #1c22301c}
+    #examAuthGate .landing-main{width:min(1240px,calc(100% - 56px))}
+    #examAuthGate .hero{
+      position:relative;isolation:isolate;overflow:hidden;
+      grid-template-columns:1.02fr .98fr;gap:clamp(30px,5vw,72px);
+      padding:clamp(48px,7vw,82px) clamp(22px,4vw,54px);
+      margin:32px 0 18px;border:1px solid #e9e8e6;border-radius:30px;
+      background:
+        radial-gradient(ellipse at 83% 12%,rgba(154,136,207,.17),transparent 32%),
+        radial-gradient(ellipse at 67% 85%,rgba(98,165,143,.13),transparent 31%),
+        radial-gradient(ellipse at 10% 0%,rgba(197,140,97,.13),transparent 32%),
+        linear-gradient(135deg,#fff 0%,#fbfaf8 55%,#f5f7fb 100%);
+      box-shadow:0 18px 60px rgba(35,38,48,.055)
+    }
+    #examAuthGate .hero:before{content:"";position:absolute;z-index:-1;width:380px;height:380px;right:-135px;top:-185px;border:1px solid #d9d5e8;border-radius:50%;box-shadow:0 0 0 34px #ffffff38,0 0 0 70px #ffffff28}
+    #examAuthGate .hero>div:first-child{position:relative;z-index:1}
+    #examAuthGate .landing-status{display:inline-flex;align-items:center;gap:8px;border:1px solid #e6e4e1;background:#ffffffbd;border-radius:99px;padding:8px 12px;color:#686b73;font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:25px}
+    #examAuthGate .landing-status-dot{width:7px;height:7px;border-radius:50%;background:#7cae9a;box-shadow:0 0 0 4px #7cae9a20}
+    #examAuthGate .eyebrow{color:#777b84}
+    #examAuthGate .hero h1{font-size:clamp(40px,5.1vw,65px);line-height:1.19;letter-spacing:-2.9px;margin:17px 0 20px}
+    #examAuthGate .hero h1 span{color:#777f91!important}
+    #examAuthGate .hero-copy{max-width:490px;color:#656a74;font-size:13px;line-height:2.05}
+    #examAuthGate .hero-actions{gap:11px;margin-top:27px}
+    #examAuthGate .hero-actions .primary{background:#20242d;border-color:#20242d;box-shadow:0 8px 20px #20242d22}
+    #examAuthGate .hero-actions .secondary{background:#ffffffc9;border-color:#dedfe4}
+    #examAuthGate .micro-note{color:#858892}
+    #examAuthGate .preview.mode-preview{
+      transform:none;position:relative;padding:17px;border-radius:23px;
+      border-color:#e5e5e8;background:rgba(255,255,255,.9);
+      box-shadow:0 25px 65px rgba(35,38,48,.11),0 3px 10px #20242d08
+    }
+    #examAuthGate .mode-preview-head{padding:14px 13px 17px;border-radius:15px;background:linear-gradient(120deg,#f8f3ee,#f2f5fb 55%,#f5f1fb)}
+    #examAuthGate .mode-preview-head>span{font-size:8px;letter-spacing:1.5px;color:#85818b;font-weight:850}
+    #examAuthGate .mode-preview-head strong{display:block;font-size:clamp(15px,1.6vw,19px);line-height:1.55;letter-spacing:-.45px;margin:9px 0 5px;color:#252832}
+    #examAuthGate .mode-preview-head small{font-size:9px;color:#777b84}
+    #examAuthGate .mode-preview-list{display:grid;gap:7px;margin-top:10px}
+    #examAuthGate .mode-preview-item{min-height:57px;padding:8px 10px;border-radius:12px}
+    #examAuthGate .mode-preview-item>span:nth-child(2) b{font-size:11px}
+    #examAuthGate .mode-preview-item>span:nth-child(2) small{font-size:8px}
+    #examAuthGate .mode-preview-item em{font-size:8px}
+    #examAuthGate .mode-preview-foot{padding:13px 4px 1px;font-size:8px;letter-spacing:1px;color:#92949a}
+    #examAuthGate .section{padding:48px 0 62px}
+    #examAuthGate .section-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-1.1px}
+    #examAuthGate .feature{border-radius:17px;background:linear-gradient(145deg,#fff,#fcfcfd);border-color:#e9e8e8;transition:transform .24s,box-shadow .24s,border-color .24s}
+    #examAuthGate .feature:hover{transform:translateY(-4px);border-color:#d8d9de;box-shadow:0 14px 32px #2428320d}
+    #examAuthGate .feature-icon{background:#f0f2f6!important;color:#596b8f!important}
+    #examAuthGate .workflow{border-radius:20px;border-color:#e8e7e7;box-shadow:0 8px 30px #24283208}
+    #examAuthGate .workflow-symbol{background:#eef1f7!important;color:#596b8f!important}
+    #examAuthGate .trust{border-radius:16px;background:#fff}
+    #examAuthGate .public-footer{border-color:#e9e7e5}
+    @media(max-width:900px){
+      #examAuthGate .landing-main{width:min(100% - 36px,760px)}
+      #examAuthGate .hero{grid-template-columns:1fr .9fr;gap:22px;padding:40px 25px}
+      #examAuthGate .hero h1{font-size:clamp(37px,5vw,50px)}
+    }
+    @media(max-width:620px){
+      #examAuthGate .public-nav{height:62px}
+      #examAuthGate .landing-main{width:calc(100% - 26px)}
+      #examAuthGate .hero{margin:15px 0 5px;padding:29px 17px 19px;border-radius:22px;gap:21px}
+      #examAuthGate .hero:before{width:240px;height:240px;right:-130px;top:-145px;box-shadow:0 0 0 23px #ffffff38,0 0 0 48px #ffffff28}
+      #examAuthGate .landing-status{font-size:7px;letter-spacing:.55px;padding:7px 9px;margin-bottom:18px}
+      #examAuthGate .hero h1{font-size:clamp(37px,10.2vw,48px);line-height:1.2;letter-spacing:-1.9px}
+      #examAuthGate .hero-copy{font-size:11px;line-height:1.9}
+      #examAuthGate .hero-actions{grid-template-columns:1fr 1fr;margin-top:17px}
+      #examAuthGate .hero-actions button{font-size:10px;padding:0 7px}
+      #examAuthGate .micro-note{font-size:9px;margin-top:11px}
+      #examAuthGate .preview.mode-preview{padding:11px;border-radius:17px}
+      #examAuthGate .preview-top{height:23px;padding-bottom:8px;font-size:7px}
+      #examAuthGate .mode-preview-head{padding:11px 10px 12px}
+      #examAuthGate .mode-preview-head strong{font-size:14px}
+      #examAuthGate .mode-preview-item{min-height:52px;padding:7px 8px}
+      #examAuthGate .mode-preview-item em{font-size:7px}
+      #examAuthGate .section{padding:29px 0 40px}
+      #examAuthGate .section-head h2{font-size:22px}
+    }
+    @media(prefers-reduced-motion:reduce){#examAuthGate .feature:hover{transform:none}}
+  `;
   document.head.appendChild(style);
   document.body.classList.add('exam-locked');
 
@@ -323,7 +405,7 @@
           <div class="section-head"><div><div class="eyebrow">FROM INFORMATION TO ACTION</div><h2 id="workflowTitle">情報を集めて、比べて、次の一歩へ。</h2></div><p>受験準備の流れを、ひとつのワークスペースでつなげます。</p></div>
           <div class="workflow" role="img" aria-label="進路を探す、候補を比較する、成績や模試を記録する、入試の目安を確認する、学習と出願の準備を進める流れ">
             <div class="workflow-track">
-              <div class="workflow-step"><span class="workflow-symbol">⌕</span><b>01 高校を探す</b><small>学校・大学情報・条件検索</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">⌕</span><b>01 進路を探す</b><small>学校・大学情報・条件検索</small></div>
               <div class="workflow-step"><span class="workflow-symbol">⇄</span><b>02 比較する</b><small>候補校・違いを整理</small></div>
               <div class="workflow-step"><span class="workflow-symbol">▤</span><b>03 記録する</b><small>成績・模試・学習</small></div>
               <div class="workflow-step"><span class="workflow-symbol">∑</span><b>04 見通しを立てる</b><small>入試方式・条件の確認</small></div>
