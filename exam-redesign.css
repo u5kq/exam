@@ -232,3 +232,95 @@ body.exam-mode-highschool #page-home .home-section-head h2{letter-spacing:-.5px}
  body.exam-mode-highschool #page-home .home-quick-grid button{padding:13px}
 }
 @media(prefers-reduced-motion:reduce){body.exam-mode-highschool #page-home .home-hero{animation:none}}
+
+
+/* folio.exam motion system — shared timing, easing and interaction language */
+:root{
+  --folio-ease:cubic-bezier(.22,.72,.2,1);
+  --folio-fast:160ms;
+  --folio-mid:260ms;
+  --folio-slow:420ms;
+}
+@keyframes folioScreenIn{
+  from{opacity:0;transform:translate3d(0,12px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes folioScreenOut{
+  from{opacity:1;transform:translate3d(0,0,0)}
+  to{opacity:0;transform:translate3d(0,-5px,0)}
+}
+@keyframes folioSoftPop{
+  from{opacity:0;transform:translateY(8px) scale(.992)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+/* Authentication flow uses one consistent transition across landing, chooser and login. */
+#examAuthGate .landing,
+#examAuthGate .mode-view,
+#examAuthGate .login-view{
+  transition:opacity var(--folio-mid) var(--folio-ease),transform var(--folio-mid) var(--folio-ease),background var(--folio-mid) var(--folio-ease);
+}
+#examAuthGate .landing.screen-active,
+#examAuthGate .mode-view.screen-active,
+#examAuthGate .login-view.screen-active{
+  animation:folioScreenIn var(--folio-slow) var(--folio-ease) both;
+}
+#examAuthGate .screen-transitioning .screen-active{pointer-events:none}
+#examAuthGate .mode-card,
+#examAuthGate .feature,
+#examAuthGate .step,
+#examAuthGate .trust,
+#examAuthGate .preview{
+  transition:transform var(--folio-mid) var(--folio-ease),box-shadow var(--folio-mid) var(--folio-ease),border-color var(--folio-mid) var(--folio-ease),background var(--folio-mid) var(--folio-ease);
+}
+#examAuthGate button,
+#examAuthGate a{
+  -webkit-tap-highlight-color:transparent;
+}
+#examAuthGate button:active{transform:scale(.985)}
+/* App pages: a restrained entrance on every navigation, with shared surface timing. */
+.app .page.active{animation:folioScreenIn 340ms var(--folio-ease) both}
+.app .page.active .panel,
+.app .page.active .home-stat,
+.app .page.active .home-quick-grid button{
+  animation:folioSoftPop 380ms var(--folio-ease) both;
+}
+.app .page.active .panel:nth-of-type(2){animation-delay:35ms}
+.app .page.active .panel:nth-of-type(3){animation-delay:65ms}
+.app .page.active .panel:nth-of-type(4){animation-delay:95ms}
+/* Unified interaction response across buttons, navigation and form controls. */
+.app button,.app a,.app input,.app select,.app textarea,
+#bottomNav button,.nav button{
+  transition:
+    color var(--folio-fast) var(--folio-ease),
+    background-color var(--folio-fast) var(--folio-ease),
+    border-color var(--folio-fast) var(--folio-ease),
+    box-shadow var(--folio-fast) var(--folio-ease),
+    transform var(--folio-fast) var(--folio-ease);
+}
+.app button:active,#bottomNav button:active,.nav button:active{transform:scale(.975)}
+.app button:focus-visible,.app a:focus-visible,#bottomNav button:focus-visible,.nav button:focus-visible{
+  outline:2px solid var(--mode-accent,#7798dc);
+  outline-offset:3px;
+}
+.app input:focus,.app select:focus,.app textarea:focus{
+  border-color:var(--mode-accent,#7798dc)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--mode-accent,#7798dc) 16%,transparent)!important;
+}
+/* Dialogs and overlays share the same calm entrance and backdrop treatment. */
+.dialog-backdrop,.command-backdrop,.mobile-more-backdrop{
+  transition:opacity var(--folio-mid) var(--folio-ease),backdrop-filter var(--folio-mid) var(--folio-ease);
+}
+.app-dialog,.command-modal,.mobile-more-panel{
+  transition:opacity var(--folio-mid) var(--folio-ease),transform var(--folio-mid) var(--folio-ease),box-shadow var(--folio-mid) var(--folio-ease);
+}
+@media(hover:none){
+  #examAuthGate .mode-card:hover,.app .panel:hover,.app .school-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .app .page.active,.app .page.active .panel,.app .page.active .home-stat,
+  .app .page.active .home-quick-grid button,#examAuthGate .landing.screen-active,
+  #examAuthGate .mode-view.screen-active,#examAuthGate .login-view.screen-active{
+    animation:none!important;
+  }
+  :root{--folio-fast:0ms;--folio-mid:0ms;--folio-slow:0ms}
+}
