@@ -579,6 +579,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <div class="panel compare-select-panel">
  <div class="compare-panel-head"><div><h2 class="section-title">① 比較する学校を選ぶ</h2><p class="small">学校名・市区町村・部活動・コース名・登録済みの学校情報から検索できます。複数キーワードはスペースで区切ってください。</p></div><span class="tag" id="compareCount">0 / 4校</span></div>
  <div class="compare-search-row"><input id="compareSearch" type="search" placeholder="例：高津高校 ／ 川崎市 吹奏楽 ／ 私立 特進" oninput="renderCompare()"><select id="compareType" onchange="renderCompare()"><option value="">すべての区分</option><option value="公立">公立</option><option value="私立">私立</option></select></div>
+ <p class="compare-result-meta small" id="compareResultMeta" aria-live="polite">高校データベースを確認しています…</p>
  <div class="compare-selected" id="compareSelected"></div><p class="small">追加した高校は、選択チップの ↑ ↓ で順番を変更できます。冊子の掲載順にも反映されます。</p>
  <div class="compare-checks" id="compareChecks"></div>
  <div class="compare-actions"><button class="btn light" type="button" onclick="clearCompare()">選択をすべて解除</button><button class="btn light" type="button" onclick="selectVisibleCompare()">検索結果を追加</button></div>
