@@ -10,6 +10,8 @@ const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.classNam
 const favs=()=>{try{return new Set(JSON.parse(localStorage.getItem(FAV_KEY)||'[]'));}catch(e){return new Set();}};
 const norm=v=>String(v||'').normalize('NFKC').toLocaleLowerCase('ja');
 const prefName=slug=>(PREFS.find(x=>x[1]===slug)||[slug])[0];
+function makeCrest(s){const wrap=node('div','elementary-school-crest');const url=s.crest_url&&s.crest_source_url?s.crest_url:'';if(url){const img=node('img','',s.name+' 校章');img.src=url;img.alt=s.name+' 校章';img.loading='lazy';img.decoding='async';img.onerror=()=>{img.remove();wrap.append(node('span','elementary-crest-fallback',(s.name||'小').slice(0,1));};wrap.append(img);}else{wrap.append(node('span','elementary-crest-fallback',(s.name||'小').slice(0,1)));}return wrap;}
+function makeSchoolPhoto(s,detail=false){const frame=node('div',detail?'elementary-school-photo elementary-school-photo-detail':'elementary-school-photo');const url=s.image_url&&s.image_source_url?s.image_url:'';if(url){const img=node('img','',s.name+' 校舎・学校風景');img.src=url;img.alt=s.name+'の校舎・学校風景';img.loading='lazy';img.decoding='async';img.onerror=()=>{img.remove();frame.append(node('span','elementary-photo-placeholder','学校写真は準備中'));};frame.append(img);}else{frame.append(node('span','elementary-photo-placeholder','学校写真は準備中'));}return frame;}
 const ownerName=s=>s.ownership||'設置者区分未確認';
 function ensureEntryButton(){
  const mv=document.getElementById('examModeView'),rv=document.getElementById('examRenewalView');
@@ -104,13 +106,13 @@ function render(){
  const max=Math.max(0,Math.ceil(count/pageSize)-1);page=Math.min(page,max);
  items.slice(page*pageSize,(page+1)*pageSize).forEach(s=>{
   const card=node('article','elementary-school-card'),head=node('div','elementary-school-card-head');
-  head.append(node('h3','',s.name||'名称未登録'),node('span','elementary-owner',s.ownership||'設置者区分未確認'));
+  head.append(makeCrest(s),node('h3','',s.name||'名称未登録'),node('span','elementary-owner',s.ownership||'設置者区分未確認'));
   const loc=node('p','elementary-school-location',[s.prefecture,s.city,s.gender].filter(Boolean).join(' · ')||'所在地情報なし');
   const addr=node('p','elementary-school-address',s.admissions_status||'募集情報は公式確認中');
   const verification=node('span','elementary-verification',s.verification==='official'?'公式確認済み':'公式確認中');verification.dataset.state=s.verification==='official'?'official':'pending';
   const actions=node('div','elementary-card-actions'),detail=node('button','elementary-card-detail','基本情報を見る'),favorite=node('button','elementary-card-favorite',favs().has(s.record_key)?'★ 保存済み':'☆ お気に入り');
   detail.type='button';detail.dataset.schoolKey=s.record_key;favorite.type='button';favorite.dataset.favoriteKey=s.record_key;
-  actions.append(detail,favorite);card.append(head,loc,verification,addr,actions);list.append(card);
+  actions.append(detail,favorite);card.append(head,makeSchoolPhoto(s),loc,verification,addr,actions);list.append(card);
  });
  if(max>0){
   const prev=node('button','elementary-page-button','前へ'),label=node('span','elementary-page-label',(page+1)+' / '+(max+1)),next=node('button','elementary-page-button','次へ');
@@ -120,6 +122,8 @@ function render(){
 function showDetail(s){
  activeSchool=s;const back=root.querySelector('#elementaryDetailBackdrop'),title=root.querySelector('#elementaryDetailTitle'),body=root.querySelector('#elementaryDetailBody');
  title.textContent=s.name||'名称未登録';body.replaceChildren();
+ body.append(makeSchoolPhoto(s,true));
+ if(s.image_source_url){const src=node('a','elementary-image-source','画像の出典を確認 ↗');src.href=s.image_source_url;src.target='_blank';src.rel='noopener noreferrer';body.append(src);}
  const rows=[['入試年度',s.admissions_year?s.admissions_year+'年度':'未確認'],['都道府県',s.prefecture||'未確認'],['所在地',s.city||'未確認'],['設置者',s.ownership||'未確認'],['共学区分',s.gender||'未確認'],['募集人数',s.recruitment||'未確認'],['出願期間',s.application_period||'未確認'],['考査日',s.exam_date||'未確認'],['選考方法',s.selection_method||'未確認'],['検定料',s.exam_fee||'未確認'],['学費',s.tuition||'公式情報を確認中'],['募集情報',s.admissions_status||'公式確認中'],['確認状態',s.verification==='official'?'学校公式情報で確認済み':'公式募集要項との照合が必要'],['最終確認日',s.verified_at||'未確認']];
  rows.forEach(pair=>{const row=node('div','elementary-detail-row');row.append(node('span','',pair[0]),node('strong','',pair[1]));body.append(row);});
  body.append(node('p','elementary-detail-note','この学校は受験情報の掲載対象校として収録しています。募集学年・募集有無・出願資格・試験日程は年度ごとに変わるため、必ず学校公式サイトの最新募集要項で確認してください。'));
