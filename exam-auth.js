@@ -385,10 +385,10 @@
   const renewalView=gate.querySelector('#examRenewalView');
   const loginView=gate.querySelector('#examLoginView');
   let demoPending=false;
-  const showModeChooser=()=>{landing.hidden=true;modeView.hidden=false;modeChooser.hidden=false;renewalView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true};
+  const showModeChooser=()=>{landing.hidden=true;modeView.hidden=false;modeView.dataset.mode='';modeChooser.hidden=false;renewalView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true};
   const showLogin=()=>{landing.hidden=true;modeView.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true;setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),40)};
   const showLanding=()=>{landing.hidden=false;modeView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examAuthError').textContent=''};
-  const showRenewal=(mode)=>{modeChooser.hidden=true;renewalView.hidden=false;const junior=mode==='junior';const label=junior?'中学受験':'大学受験';gate.querySelector('#examRenewalTitle').textContent=label+'モードはリニューアル中です。';gate.querySelector('#examRenewalCopy').textContent=junior?'中学校情報の検索から、入試準備・学習管理までを一つにつなぐサービスを構想しています。':'大学・学部選びから、模試分析・学習計画・出願準備までを支えるサービスを構想しています。';const items=junior?[['学校情報','中学校の特色・募集情報を整理'],['入試準備','入試日程・出願準備の管理'],['学習サポート','教科別の学習記録・計画'],['学校比較','候補校の条件や情報を比較']]:[['大学・学部検索','大学・学部・入試方式の情報整理'],['模試・成績管理','模試結果や教科別の推移を記録'],['学習計画','目標に合わせた学習タスク管理'],['出願準備','入試日程・必要書類のチェック']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
+  const showRenewal=(mode)=>{modeView.dataset.mode=mode;modeChooser.hidden=true;renewalView.hidden=false;const junior=mode==='junior';const label=junior?'中学受験':'大学受験';gate.querySelector('#examRenewalTitle').textContent=label+'モードはリニューアル中です。';gate.querySelector('#examRenewalCopy').textContent=junior?'中学校情報の検索から、入試準備・学習管理までを一つにつなぐサービスを構想しています。':'大学・学部選びから、模試分析・学習計画・出願準備までを支えるサービスを構想しています。';const items=junior?[['学校情報','中学校の特色・募集情報を整理'],['入試準備','入試日程・出願準備の管理'],['学習サポート','教科別の学習記録・計画'],['学校比較','候補校の条件や情報を比較']]:[['大学・学部検索','大学・学部・入試方式の情報整理'],['模試・成績管理','模試結果や教科別の推移を記録'],['学習計画','目標に合わせた学習タスク管理'],['出願準備','入試日程・必要書類のチェック']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
   gate.addEventListener('click',(event)=>{
     const target=event.target.closest('button');
     if(!target)return;
@@ -396,7 +396,7 @@
     if(target.hasAttribute('data-back'))showModeChooser();
     if(target.dataset.modeBack==='landing')showLanding();
     if(target.dataset.modeBack==='chooser'){modeChooser.hidden=false;renewalView.hidden=true}
-    if(target.dataset.mode==='highschool'){showLogin();if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
+    if(target.dataset.mode==='highschool'){modeView.dataset.mode='highschool';showLogin();if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
     if(target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
     if(target.hasAttribute('data-demo')){demoPending=true;showModeChooser()}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -413,6 +413,7 @@
 
   const unlock=()=>{
     document.body.classList.remove('exam-locked');
+    document.body.classList.add('exam-mode-highschool');
     gate.remove();
     const actions=document.querySelector('.topbar-actions');
     const oldLogin=document.querySelector('.login-button');
@@ -451,3 +452,23 @@
     }
   });
 })();
+
+/* Mode identities: a restrained accent per exam track. */
+style.textContent += `
+  #examAuthGate .mode-card{--mode-accent:#315fce;--mode-soft:#edf3ff}
+  #examAuthGate .mode-card[data-mode="highschool"]{--mode-accent:#315fce;--mode-soft:#edf3ff}
+  #examAuthGate .mode-card[data-mode="junior"]{--mode-accent:#16836f;--mode-soft:#eaf7f3}
+  #examAuthGate .mode-card[data-mode="university"]{--mode-accent:#7256c8;--mode-soft:#f2effb}
+  #examAuthGate .mode-icon{background:var(--mode-soft)!important;color:var(--mode-accent)!important;border:1px solid color-mix(in srgb,var(--mode-accent) 17%,white)}
+  #examAuthGate .mode-card:hover{border-color:color-mix(in srgb,var(--mode-accent) 45%,white)}
+  #examAuthGate .mode-status:not(.renewal){color:var(--mode-accent)}
+  #examAuthGate .mode-status:not(.renewal):before{background:var(--mode-accent)}
+  #examAuthGate .mode-card[data-mode="highschool"]:after{background:#315fce}
+  #examAuthGate .mode-view[data-mode="junior"] .renewal-mark{background:#16836f;color:#fff}
+  #examAuthGate .mode-view[data-mode="university"] .renewal-mark{background:#7256c8;color:#fff}
+  #examAuthGate .mode-view[data-mode="junior"] .renewal-label{background:#eaf7f3;color:#126b5b}
+  #examAuthGate .mode-view[data-mode="university"] .renewal-label{background:#f2effb;color:#6247b5}
+  #examAuthGate .renewal-detail{border-left:3px solid #dfe1e6}
+  #examAuthGate .mode-view[data-mode="junior"] .renewal-detail{border-left-color:#16836f}
+  #examAuthGate .mode-view[data-mode="university"] .renewal-detail{border-left-color:#7256c8}
+`;
