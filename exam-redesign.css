@@ -1569,3 +1569,220 @@ td,th{padding:12px 13px!important;border-color:#e1e2e5!important}
   html{scroll-behavior:auto!important}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+
+/* PHASE 7 — editorial warmth: a calm, real-world product rather than a template */
+:root{
+  --ink:#292823!important;
+  --muted:#716e65!important;
+  --line:#e5e0d7!important;
+  --paper:#f5f3ee!important;
+  --white:#fffefa!important;
+  --accent:#7a8065!important;
+  --soft:#eeeee6!important;
+  --radius:15px!important;
+}
+body{background:#f5f3ee!important;color:#292823!important}
+.topbar{
+  background:rgba(255,254,250,.96)!important;
+  border-bottom:1px solid #e7e2d9!important;
+  box-shadow:0 2px 14px rgba(48,43,34,.025)!important;
+  backdrop-filter:blur(14px);
+}
+.brand,.brand-word{color:#292823!important;letter-spacing:-.055em!important}
+.brand span,.brand-word span{color:#7a8065!important}
+.topnote{color:#716e65!important}
+.layout{background:#f5f3ee!important}
+.sidebar{
+  background:#f8f6f1!important;
+  border-right:1px solid #e7e2d9!important;
+}
+.navlabel{color:#898579!important;letter-spacing:1.45px!important}
+.nav button{
+  color:#666359!important;
+  border-radius:9px!important;
+  font-weight:600!important;
+}
+.nav button.active,.nav button:hover{
+  background:#eae9df!important;
+  color:#35382c!important;
+}
+.main{padding-top:36px!important}
+.page>.heading h1{
+  color:#292823!important;
+  letter-spacing:-.045em!important;
+  font-weight:720!important;
+}
+.page>.heading .sub{color:#716e65!important}
+.eyebrow{
+  color:#7a8065!important;
+  letter-spacing:1.65px!important;
+  font-weight:750!important;
+}
+.panel,.card,.home-panel,.portfolio-card{
+  background:#fffefa!important;
+  border:1px solid #e5e0d7!important;
+  box-shadow:0 3px 15px rgba(55,48,36,.035)!important;
+}
+.panel{border-radius:14px!important}
+.card{border-radius:13px!important}
+.btn{
+  background:#34372d!important;
+  color:#fffefa!important;
+  border-radius:8px!important;
+  font-weight:650!important;
+}
+.btn.light{
+  background:#fffefa!important;
+  color:#34372d!important;
+  border:1px solid #dcd7cc!important;
+}
+.text-action{color:#666d52!important}
+.field label{color:#59564d!important}
+.field input,.field select,.field textarea{
+  background:#fffefa!important;
+  border-color:#d9d4c9!important;
+  color:#292823!important;
+  border-radius:8px!important;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:3px solid #e9e8dc!important;
+  border-color:#858a70!important;
+}
+input::placeholder,textarea::placeholder{color:#888479!important}
+.notice{background:#f2f0e9!important;border-color:#e4dfd3!important;color:#59564d!important}
+.tag{background:#eeede6!important;color:#555747!important}
+.progress{background:#eae7df!important}
+.progress i{background:#7a8065!important}
+table{background:#fffefa!important}
+th{background:#f1efe8!important;color:#555247!important}
+td,th{border-color:#e8e3da!important}
+#bottomNav,.bottomnav{
+  background:rgba(255,254,250,.97)!important;
+  border-top:1px solid #e6e1d8!important;
+  backdrop-filter:blur(16px);
+}
+.bottomnav button.active,#bottomNav button.active{
+  color:#4d543c!important;
+  background:#eeeee6!important;
+}
+/* Landing and mode selection retain their familiar four-card layout,
+   but receive a quieter paper-and-ink finish. */
+#examAuthGate{
+  background:#f5f3ee!important;
+  color:#292823!important;
+}
+#examAuthGate .public-nav,
+#examAuthGate .mode-view,
+#examAuthGate .login-view{color:#292823}
+#examAuthGate .mode-card{
+  background:#fffefa!important;
+  border:1px solid #e4dfd5!important;
+  box-shadow:0 8px 24px rgba(49,44,34,.045)!important;
+  border-radius:13px!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#examAuthGate .mode-card:hover{
+  transform:translateY(-3px)!important;
+  border-color:#c9c6b7!important;
+  box-shadow:0 12px 28px rgba(49,44,34,.075)!important;
+}
+#examAuthGate .mode-card .mode-name{color:#292823!important}
+#examAuthGate .mode-card .mode-desc{color:#68645b!important}
+#examAuthGate .mode-card .mode-en{color:#898579!important}
+#examAuthGate .mode-card .mode-status{color:#555b43!important}
+#examAuthGate .mode-card .mode-status.renewal{color:#777267!important}
+/* Dashboard: restrained olive, warm paper, and one deep ink feature panel. */
+#page-home .home-hero{
+  background:#34372f!important;
+  border:1px solid #34372f!important;
+  border-radius:15px!important;
+  box-shadow:0 8px 24px rgba(38,39,32,.09)!important;
+}
+#page-home .home-hero .hero-label{color:#e7e6dc!important;letter-spacing:1.5px!important}
+#page-home .home-hero .hero-live{color:#d4d3c7!important}
+#page-home .home-hero .home-countdown .countdown-value{color:#fffefa!important}
+#page-home .home-hero .hero-bottom{border-color:rgba(255,255,255,.16)!important}
+#page-home .home-hero .hero-bottom button{
+  background:#e8e8dc!important;color:#34372f!important;border-radius:7px!important
+}
+#page-home .home-quick-grid button,
+#page-home .home-stat{
+  background:#fffefa!important;
+  border:1px solid #e5e0d7!important;
+  border-radius:11px!important;
+  box-shadow:0 2px 9px rgba(55,48,36,.025)!important;
+}
+#page-home .home-quick-grid button:hover,
+#page-home .home-stat:hover{
+  border-color:#c9c8b9!important;
+  background:#fbfaf5!important;
+}
+#page-home .home-quick-grid button>span{color:#7a8065!important}
+#page-home .home-quick-grid button b,
+#page-home .home-stat strong{color:#292823!important}
+#page-home .home-quick-grid button small,
+#page-home .home-stat small,
+#page-home .home-stat .stat-label{color:#716e65!important}
+#page-home .home-stat .stat-link{color:#68704e!important}
+#page-home .home-panel{border-radius:12px!important}
+#page-home .home-panel-head h3,
+#page-home .portfolio-heading h2,
+#page-home .mission-head h2{color:#292823!important}
+#page-home .home-panel-head p,
+#page-home .portfolio-heading p,
+#page-home .mission-head p{color:#716e65!important}
+#page-home .portfolio-hub{
+  background:#eeece4!important;
+  border:1px solid #e3dfd4!important;
+  border-radius:15px!important;
+}
+#page-home .portfolio-card{
+  background:#fffefa!important;
+  border-radius:10px!important;
+}
+#page-home .portfolio-footer{color:#716e65!important;border-color:#dcd7cb!important}
+#page-home .mission-room{
+  background:#eeece4!important;
+  border:1px solid #e3dfd4!important;
+  border-radius:15px!important;
+}
+#page-home .mission-sticker{
+  background:#dfe1d2!important;color:#4d543c!important;
+  border:1px solid #d0d3c0!important;
+}
+#page-home .mission-focus{
+  background:#34372f!important;
+  border:1px solid #34372f!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+#page-home .mission-side .mission-pick{
+  background:#fffefa!important;border:1px solid #e2ddd2!important;border-radius:11px!important
+}
+#page-home .mission-side .mission-pick h3{color:#292823!important}
+#page-home .mission-side .mission-pick p{color:#716e65!important}
+#page-home .mission-side .mission-pick button{
+  background:#34372f!important;color:#fffefa!important;border-radius:7px!important
+}
+#page-home .mission-quote{
+  background:#f8f6f0!important;border:1px solid #e4dfd5!important;border-radius:11px!important
+}
+#page-home .mission-quote p{color:#4d4a42!important}
+#page-home .home-privacy{color:#777267!important}
+#page-home .home-section-head h2{color:#292823!important}
+/* Keep school and data screens crisp: warmth is in surfaces, not in low contrast. */
+#page-schools .school-result-card,
+#page-schools .school-card,
+#page-compare .compare-school-card{background:#fffefa!important;border-color:#e5e0d7!important}
+@media(max-width:760px){
+  .main{padding-top:23px!important}
+  .topbar{padding-left:17px!important;padding-right:17px!important}
+  .sidebar{background:#f8f6f1!important}
+  #page-home .home-hero{border-radius:12px!important}
+  #page-home .portfolio-hub,#page-home .mission-room{border-radius:12px!important}
+  #examAuthGate .mode-card:hover{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #examAuthGate .mode-card{transition:none!important}
+}
