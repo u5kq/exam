@@ -309,23 +309,23 @@
           <div class="section-head"><div><div class="eyebrow">ONE WORKSPACE</div><h2>受験の準備を、ひとつにつなぐ。</h2></div><p>学校選び、学習、成績の振り返り、入試日程。受験の段階に合わせて必要な情報を整理できる場所を目指します。</p></div>
           <div class="feature-grid">
             <article class="feature"><div class="feature-icon">⌕</div><h3>学校・進路データベース</h3><p>学校や大学・学部の情報を探し、自分に合った進路を考える。</p><small class="feature-detail">学校検索 · 学部検索 · 条件整理</small></article>
-            <article class="feature"><div class="feature-icon">⇄</div><h3>志望校比較</h3><p>気になる学校を並べて、通学や学費などの違いを整理。</p><small class="feature-detail">候補校 · 比較表 · お気に入り</small></article>
-            <article class="feature"><div class="feature-icon">∑</div><h3>入試シミュレーター</h3><p>内申や学力検査の条件を入力して、選考の目安を確認。</p><small class="feature-detail">得点入力 · 比率確認 · 条件別試算</small></article>
-            <article class="feature"><div class="feature-icon">▤</div><h3>内申・成績管理</h3><p>教科ごとの成績を記録し、学期ごとの変化を把握。</p><small class="feature-detail">教科別記録 · 推移 · 振り返り</small></article>
+            <article class="feature"><div class="feature-icon">⇄</div><h3>志望校・候補校の比較</h3><p>候補となる学校や大学・学部を並べ、条件や特色の違いを整理。</p><small class="feature-detail">候補校 · 比較表 · お気に入り</small></article>
+            <article class="feature"><div class="feature-icon">∑</div><h3>入試情報・条件整理</h3><p>入試方式や選考条件を整理し、自分に必要な準備を確認。</p><small class="feature-detail">得点入力 · 比率確認 · 条件別試算</small></article>
+            <article class="feature"><div class="feature-icon">▤</div><h3>成績・学習記録</h3><p>教科ごとの成績や学習の記録を残し、これまでの変化を振り返る。</p><small class="feature-detail">教科別記録 · 推移 · 振り返り</small></article>
             <article class="feature"><div class="feature-icon">◫</div><h3>模試・学力分析</h3><p>模試結果を蓄積し、得点や分野ごとの課題を見つける。</p><small class="feature-detail">模試履歴 · 分析 · 弱点の整理</small></article>
             <article class="feature"><div class="feature-icon">✓</div><h3>学習タスク・計画</h3><p>やることや期限をまとめ、今日取り組む内容を明確に。</p><small class="feature-detail">タスク · 優先度 · スケジュール</small></article>
             <article class="feature"><div class="feature-icon">▣</div><h3>出願・書類管理</h3><p>出願準備や必要書類、面接対策などを一か所に整理。</p><small class="feature-detail">出願管理 · 書類 · 面接準備</small></article>
-            <article class="feature"><div class="feature-icon">⌘</div><h3>過去問・クイック操作</h3><p>過去問の記録や機能検索を使って、必要な作業へ移動。</p><small class="feature-detail">過去問分析 · 検索 · ページ操作</small></article>
+            <article class="feature"><div class="feature-icon">⌘</div><h3>演習・クイック操作</h3><p>演習の記録や機能検索を使って、必要な作業へスムーズに移動。</p><small class="feature-detail">過去問分析 · 検索 · ページ操作</small></article>
           </div>
         </section>
         <section class="section" aria-labelledby="workflowTitle">
           <div class="section-head"><div><div class="eyebrow">FROM INFORMATION TO ACTION</div><h2 id="workflowTitle">情報を集めて、比べて、次の一歩へ。</h2></div><p>受験準備の流れを、ひとつのワークスペースでつなげます。</p></div>
-          <div class="workflow" role="img" aria-label="高校を探す、候補を比較する、成績や模試を記録する、入試の目安を確認する、学習と出願の準備を進める流れ">
+          <div class="workflow" role="img" aria-label="進路を探す、候補を比較する、成績や模試を記録する、入試の目安を確認する、学習と出願の準備を進める流れ">
             <div class="workflow-track">
-              <div class="workflow-step"><span class="workflow-symbol">⌕</span><b>01 高校を探す</b><small>学校情報・条件検索</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">⌕</span><b>01 高校を探す</b><small>学校・大学情報・条件検索</small></div>
               <div class="workflow-step"><span class="workflow-symbol">⇄</span><b>02 比較する</b><small>候補校・違いを整理</small></div>
-              <div class="workflow-step"><span class="workflow-symbol">▤</span><b>03 記録する</b><small>内申・模試・学習</small></div>
-              <div class="workflow-step"><span class="workflow-symbol">∑</span><b>04 見通しを立てる</b><small>入試条件・得点の試算</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">▤</span><b>03 記録する</b><small>成績・模試・学習</small></div>
+              <div class="workflow-step"><span class="workflow-symbol">∑</span><b>04 見通しを立てる</b><small>入試方式・条件の確認</small></div>
               <div class="workflow-step"><span class="workflow-symbol">✓</span><b>05 準備を進める</b><small>タスク・出願・書類</small></div>
             </div>
             <p class="workflow-caption">入力した内容をもとに、自分の状況を整理。合格を保証するものではなく、学校・入試の最新情報は公式資料で確認してください。</p>
@@ -334,7 +334,7 @@
         <section class="section" id="how">
           <div class="section-head"><div><div class="eyebrow">SIMPLE FLOW</div><h2>使い方は、シンプル。</h2></div></div>
           <div class="steps">
-            <div class="step"><small>01 / ORGANIZE</small><b>情報をまとめる</b><p>気になる高校や成績、模試の結果を記録。</p></div>
+            <div class="step"><small>01 / ORGANIZE</small><b>情報をまとめる</b><p>気になる進路や成績、模試の結果を記録。</p></div>
             <div class="step"><small>02 / UNDERSTAND</small><b>状況を見える化</b><p>比較や分析で、次に確認したいことを整理。</p></div>
             <div class="step"><small>03 / MOVE FORWARD</small><b>次の行動へ</b><p>タスクや予定を使って、一歩ずつ準備。</p></div>
           </div>
