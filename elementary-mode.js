@@ -46,7 +46,9 @@ function openPortal(){
  root.querySelector('#elementaryOwnership').addEventListener('change',e=>{ownership=e.target.value;page=0;render();});
  root.querySelector('#elementaryFavoritesOnly').addEventListener('change',e=>{favoritesOnly=e.target.checked;page=0;render();});
  root.addEventListener('click',handleClick);
+ pref.value='kanagawa';
  loadMeta();
+ loadPref('kanagawa');
 }
 function status(message,state){const n=root&&root.querySelector('#elementaryStatus');if(n){n.textContent=message;n.dataset.state=state||'ready';}}
 async function loadMeta(){
