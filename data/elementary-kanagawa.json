@@ -158,7 +158,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://www.kamakura-u.ac.jp/elementary/profile/spirit/img/img01_pc.jpg",
+      "crest_source_url": "https://www.kamakura-u.ac.jp/elementary/profile/spirit/index.html"
     },
     {
       "record_key": "kanagawa-07",
@@ -298,7 +300,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://www.shogak.ac.jp/elementary/files/2012/03/img_kosyo01-285x300.gif",
+      "crest_source_url": "https://www.shogak.ac.jp/elementary/introduction/badge_song"
     },
     {
       "record_key": "kanagawa-13",
@@ -346,7 +350,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://www.morimura.ed.jp/assets/img/pages/introduction/embrem.png",
+      "crest_source_url": "https://www.morimura.ed.jp/introduction/song.html"
     },
     {
       "record_key": "kanagawa-15",
