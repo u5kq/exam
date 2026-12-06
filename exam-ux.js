@@ -693,6 +693,27 @@
     #page-schools .unified-result-actions{position:relative;z-index:2;pointer-events:auto}
     #page-schools .unified-result-actions button{position:relative;z-index:3;pointer-events:auto!important;touch-action:manipulation!important}
   `;
+
+  /* Keep runtime-injected responsive UX styles on the same warm palette. */
+  style.textContent += `
+    :root{--ink:#292823;--muted:#716e65;--line:#e5e0d7;--paper:#f5f3ee;--white:#fffefa;--accent:#7a8065;--soft:#eeece4;--radius:14px}
+    body{background:#f5f3ee;color:#292823}
+    .topbar{background:rgba(255,254,250,.96);border-bottom-color:#e7e2d9}
+    .sidebar{background:#f8f6f1;border-right-color:#e7e2d9}
+    .nav button{color:#666359}
+    .nav button.active,.nav button:hover{background:#eae9df;color:#35382c}
+    .btn{background:#34372f;color:#fffefa;border-color:#34372f}
+    .btn:hover{background:#4a4e40}
+    .btn.light{background:#fffefa;color:#34372f;border-color:#dcd7cc}
+    .field input,.field select,.field textarea{background:#fffefa;border-color:#d9d4c9;color:#292823}
+    .notice{background:#f2f0e9;border-color:#e4dfd3;color:#59564d}
+    .tag{background:#eeede6;color:#555747}
+    .bottomnav{background:rgba(255,254,250,.97);border-top-color:#e6e1d8}
+    .bottomnav button.active{background:#eeeee6;color:#4d543c}
+    .command-trigger{background:#fffefa;border-color:#e5e0d7;color:#34372f}
+    .exam-page-tools{color:#716e65}
+  `;
+
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
