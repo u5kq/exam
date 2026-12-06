@@ -348,6 +348,108 @@
     }
     @media(prefers-reduced-motion:reduce){#examAuthGate .feature:hover{transform:none}}
   `;
+
+  /* Warm editorial identity — public landing, mode chooser and sign-in */
+  style.textContent += `
+    #examAuthGate{
+      background:#f5f3ee!important;color:#292823!important;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif!important;
+    }
+    #examAuthGate .public-nav{
+      background:rgba(255,254,250,.94)!important;
+      border-bottom:1px solid #e5e0d7!important;
+      box-shadow:0 2px 14px rgba(48,43,34,.025)!important;
+    }
+    #examAuthGate .brand,#examAuthGate .brand>span:last-child{color:#292823!important}
+    #examAuthGate .brand-mark,#examAuthGate .hero-kicker-mark{
+      background:#7a8065!important;color:#fffefa!important;border-radius:9px!important;
+    }
+    #examAuthGate .nav-link{color:#666359!important}
+    #examAuthGate .nav-link:hover{background:#eeece4!important;color:#34372f!important}
+    #examAuthGate .primary,#examAuthGate .hero-actions .primary,
+    #examAuthGate .login-submit:not(:disabled){
+      background:#34372f!important;color:#fffefa!important;border:1px solid #34372f!important;
+      border-radius:8px!important;box-shadow:none!important;
+    }
+    #examAuthGate .secondary,#examAuthGate .hero-actions .secondary{
+      background:#fffefa!important;color:#34372f!important;border:1px solid #dcd7cc!important;
+      border-radius:8px!important;
+    }
+    #examAuthGate .hero{
+      background:#34372f!important;color:#fffefa!important;
+      border:1px solid #34372f!important;border-radius:16px!important;
+      box-shadow:0 9px 26px rgba(38,39,32,.085)!important;
+    }
+    #examAuthGate .hero h1,#examAuthGate .hero-overline,
+    #examAuthGate .hero-kicker,#examAuthGate .hero-copy{color:#fffefa!important}
+    #examAuthGate .hero h1 span{color:#d8dbc9!important}
+    #examAuthGate .hero-kicker-mark{background:#858b6e!important}
+    #examAuthGate .hero-art{
+      background:#eeece4!important;border:1px solid #e3dfd4!important;
+      border-radius:13px!important;box-shadow:none!important;
+    }
+    #examAuthGate .hero-art-title,#examAuthGate .hero-mode-name{color:#292823!important}
+    #examAuthGate .hero-mode-row{
+      background:#fffefa!important;border:1px solid #e5e0d7!important;border-radius:9px!important;
+    }
+    #examAuthGate .hero-mode-symbol{background:#eeeee6!important;color:#596047!important}
+    #examAuthGate .hero-mode-arrow{color:#7a8065!important}
+    #examAuthGate .section{color:#292823!important}
+    #examAuthGate .section-head h2,#examAuthGate .step h3,
+    #examAuthGate .feature h3{color:#292823!important}
+    #examAuthGate .section-head p,#examAuthGate .feature p,
+    #examAuthGate .workflow-caption,#examAuthGate .trust{color:#716e65!important}
+    #examAuthGate .feature,#examAuthGate .step{
+      background:#fffefa!important;border:1px solid #e5e0d7!important;
+      border-radius:12px!important;box-shadow:0 3px 14px rgba(55,48,36,.03)!important;
+    }
+    #examAuthGate .feature-icon,#examAuthGate .workflow-symbol{
+      background:#eeeee6!important;color:#596047!important;border-radius:10px!important;
+    }
+    #examAuthGate .workflow-track{border-color:#dcd7cc!important}
+    #examAuthGate .workflow-step{color:#716e65!important}
+    #examAuthGate .public-footer{
+      background:#eeece4!important;border-top:1px solid #e3dfd4!important;color:#716e65!important;
+    }
+    #examAuthGate .mode-view,#examAuthGate .login-view{background:#f5f3ee!important;color:#292823!important}
+    #examAuthGate .mode-heading h2,#examAuthGate .login-card h2{color:#292823!important}
+    #examAuthGate .mode-heading p,#examAuthGate .login-copy,
+    #examAuthGate .login-foot{color:#716e65!important}
+    #examAuthGate .mode-card{
+      background:#fffefa!important;color:#292823!important;
+      border:1px solid #e5e0d7!important;border-radius:13px!important;
+      box-shadow:0 5px 18px rgba(55,48,36,.035)!important;
+    }
+    #examAuthGate .mode-card:hover{
+      border-color:#c9c6b7!important;box-shadow:0 10px 24px rgba(49,44,34,.065)!important;
+    }
+    #examAuthGate .mode-icon{background:#34372f!important;color:#fffefa!important;border-radius:10px!important}
+    #examAuthGate .mode-en{color:#898579!important}
+    #examAuthGate .mode-name{color:#292823!important}
+    #examAuthGate .mode-desc{color:#68645b!important}
+    #examAuthGate .mode-status{color:#555b43!important}
+    #examAuthGate .mode-status:before{background:#7a8065!important}
+    #examAuthGate .renewal-card{background:#f7f5ef!important;border-color:#e5e0d7!important}
+    #examAuthGate .login-card{
+      background:#fffefa!important;border:1px solid #e5e0d7!important;
+      border-radius:15px!important;box-shadow:0 12px 35px rgba(49,44,34,.07)!important;
+    }
+    #examAuthGate .login-card input{
+      background:#fffefa!important;border:1px solid #d9d4c9!important;
+      color:#292823!important;border-radius:8px!important;
+    }
+    #examAuthGate .login-card input:focus{border-color:#858a70!important;outline:3px solid #e9e8dc!important}
+    #examAuthGate .login-back{color:#666359!important}
+    #examAuthGate .demo-box{background:#f2f0e9!important;border-color:#e4dfd3!important;color:#59564d!important}
+    #examAuthGate button:focus-visible,#examAuthGate input:focus-visible{
+      outline:3px solid #b9bd9f!important;outline-offset:3px!important;
+    }
+    @media(max-width:620px){
+      #examAuthGate .hero{border-radius:13px!important}
+      #examAuthGate .mode-card{min-height:220px!important}
+    }
+  `;
+
   document.head.appendChild(style);
   document.body.classList.add('exam-locked');
 
