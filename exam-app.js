@@ -358,7 +358,7 @@ function getSchoolDirectoryOrder(sort){
  }
  return sort==='deviation'?schoolDirectoryOrderCache.deviation:schoolDirectoryOrderCache.name;
 }
-async function renderSchoolsAsync(){
+async function renderSchoolsAsync(catalogAlreadyReady=false){
  const el=document.getElementById('schoolRows');if(!el)return;
  const renderToken=(window.__folioSchoolSearchToken||0)+1;
  window.__folioSchoolSearchToken=renderToken;
@@ -392,11 +392,15 @@ async function renderSchoolsAsync(){
   return cached.clubEntries;
  };
  const progressCount=document.getElementById('schoolCount');
- if(progressCount)progressCount.textContent=prefecture+'の高校データを読み込み中…';
- try{await ensureSchoolCatalog(prefecture)}catch(error){
-  console.error('folio.exam: prefecture catalog load failed',error);
-  const cached=schools.some(s=>String(s.place||s.address||'').includes(prefecture));
-  if(!cached){if(progressCount)progressCount.textContent='高校データを読み込めませんでした';el.innerHTML='<div class="notice" role="alert">高校データを取得できませんでした。通信状態を確認して、もう一度お試しください。既存の保存データは削除していません。</div>';return;}
+ let catalogPromise=null;
+ if(!catalogAlreadyReady){
+  if(progressCount)progressCount.textContent=prefecture+'の保存済みデータを表示中…';
+  // Show the locally available directory immediately. Network loading happens
+  // in parallel and refreshes the list only after the requested shard is ready.
+  catalogPromise=ensureSchoolCatalog(prefecture).catch(error=>{
+   console.error('folio.exam: prefecture catalog load failed',error);
+   return null;
+  });
  }
  const schoolSource=getSchoolDirectoryOrder(sort).filter(s=>!prefecture||String([s.place,s.address].filter(Boolean).join(' ')).includes(prefecture));
  if(progressCount)progressCount.textContent=(prefecture||'全国')+'の高校データを確認中… 0 / '+schoolSource.length+'件';
@@ -463,6 +467,15 @@ async function renderSchoolsAsync(){
  }).join('');
  const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
  el.innerHTML=total?'<div class="school-print-toolbar"><span>チェックした高校をまとめて印刷</span><button type="button" class="btn light" onclick="printSelectedSchools()">選択した高校を冊子用に印刷</button></div>'+schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(40,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
+ if(catalogPromise){
+  catalogPromise.then(result=>{
+   if(result&&renderToken===window.__folioSchoolSearchToken&&document.getElementById('page-schools')?.classList.contains('active')){
+    renderSchoolsAsync(true);
+   }else if(!result&&renderToken===window.__folioSchoolSearchToken&&progressCount){
+    progressCount.textContent='保存済みデータを表示中（最新データは未取得）';
+   }
+  });
+ }
 }
 
 function renderSchools(){
