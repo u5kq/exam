@@ -186,3 +186,49 @@ body.exam-mode-highschool textarea:focus{border-color:#9bb2e7!important;box-shad
   #examAuthGate .mode-card,#examAuthGate .mode-icon,#examAuthGate .mode-preview-item,
   #examAuthGate .renewal-detail,.app .panel,.app .school-card{transition:none!important}
 }
+
+
+/* High-school workspace home — finished first-release visual direction */
+body.exam-mode-highschool{--mode-accent:#7798dc;--mode-soft:#edf3ff;--mode-wash:#f7f9ff;--mode-border:#dce6fb}
+body.exam-mode-highschool #page-home .home-heading{position:relative;margin-bottom:22px}
+body.exam-mode-highschool #page-home .home-heading:after{content:"HIGH SCHOOL MODE";display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #dce6fb;border-radius:99px;background:#f2f6ff;color:#5c7fc4;font-size:8px;font-weight:850;letter-spacing:1.1px}
+body.exam-mode-highschool #page-home .home-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 88% 8%,#5274b7 0,transparent 35%),linear-gradient(125deg,#17243b 0%,#263e67 58%,#354e7b 100%);
+  border:1px solid #344d78;border-radius:23px;padding:clamp(23px,3vw,34px);
+  box-shadow:0 18px 42px rgba(37,58,95,.17);animation:homeHeroEnter .65s cubic-bezier(.2,.75,.25,1) both
+}
+body.exam-mode-highschool #page-home .home-hero:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-140px;top:-245px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 34px #ffffff08,0 0 0 72px #ffffff06}
+body.exam-mode-highschool #page-home .home-hero:after{content:"";position:absolute;z-index:-1;width:180px;height:180px;right:12%;bottom:-145px;border:1px solid #ffffff20;border-radius:50%}
+body.exam-mode-highschool #page-home .hero-label{color:#dce7ff}
+body.exam-mode-highschool #page-home .hero-live{color:#c7d6f3}
+body.exam-mode-highschool #page-home .hero-live i{background:#9fc4ff;box-shadow:0 0 0 4px #9fc4ff22}
+body.exam-mode-highschool #page-home .countdown-value{letter-spacing:-2.4px;text-shadow:0 4px 20px #0b193444}
+body.exam-mode-highschool #page-home .countdown-setting input{background:#ffffff12;border-color:#ffffff38;transition:border-color .2s,background .2s,box-shadow .2s}
+body.exam-mode-highschool #page-home .countdown-setting input:focus{border-color:#c7d9ff!important;background:#ffffff20;box-shadow:0 0 0 3px #ffffff20!important}
+body.exam-mode-highschool #page-home .hero-bottom{border-color:#ffffff2b;color:#e1eaff}
+body.exam-mode-highschool #page-home .hero-bottom button{border:1px solid #ffffff42;border-radius:9px;padding:9px 12px;background:#ffffff12;transition:background .2s,transform .2s}
+body.exam-mode-highschool #page-home .hero-bottom button:hover{background:#ffffff25;transform:translateY(-2px)}
+body.exam-mode-highschool #page-home .home-quick-grid button{
+  position:relative;overflow:hidden;border-color:#e3e9f5;border-radius:15px;
+  background:linear-gradient(145deg,#fff,#f9fbff);padding:16px;
+  transition:transform .25s cubic-bezier(.2,.75,.25,1),box-shadow .25s,border-color .25s
+}
+body.exam-mode-highschool #page-home .home-quick-grid button:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#7798dc;transform:scaleY(0);transform-origin:bottom;transition:transform .25s}
+body.exam-mode-highschool #page-home .home-quick-grid button:hover{transform:translateY(-4px);border-color:#cbd9f2;box-shadow:0 13px 28px #536f9b17}
+body.exam-mode-highschool #page-home .home-quick-grid button:hover:before{transform:scaleY(1)}
+body.exam-mode-highschool #page-home .home-quick-grid button>span{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#edf3ff;color:#5d7fc3}
+body.exam-mode-highschool #page-home .home-quick-grid b{font-size:12px;color:#292e39}
+body.exam-mode-highschool #page-home .home-quick-grid small{color:#7b8290}
+body.exam-mode-highschool #page-home .home-stat{border:1px solid #e4e9f2;border-radius:15px;background:#fff;box-shadow:0 7px 22px #263c5d08;transition:transform .22s,box-shadow .22s}
+body.exam-mode-highschool #page-home .home-stat:hover{transform:translateY(-3px);box-shadow:0 13px 28px #263c5d12}
+body.exam-mode-highschool #page-home .home-section-head h2{letter-spacing:-.5px}
+@keyframes homeHeroEnter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:800px){
+ body.exam-mode-highschool #page-home .home-hero{padding:21px 18px;border-radius:18px}
+ body.exam-mode-highschool #page-home .home-countdown{gap:12px;padding:20px 0 16px}
+ body.exam-mode-highschool #page-home .countdown-setting{width:42%}
+ body.exam-mode-highschool #page-home .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.exam-mode-highschool #page-home .home-quick-grid button{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){body.exam-mode-highschool #page-home .home-hero{animation:none}}
