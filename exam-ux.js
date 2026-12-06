@@ -840,3 +840,9 @@
     }
   `;
    document.head.appendChild(recoveryStyle);
+
+/* Modern interaction surfaces */
+:root{--ink:#171d29;--muted:#737e90;--line:#e5e9f0;--paper:#f5f7fa;--white:#fff;--accent:#3459e6;--soft:#edf1ff;--radius:12px}
+.topbar{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #e5e9f0!important}.sidebar{background:#fff!important;border-right:1px solid #e7ebf2!important}
+.nav button.active{background:#edf1ff!important;color:#3459e6!important}.btn{background:#3459e6!important;border-color:#3459e6!important;color:#fff!important;border-radius:8px!important}
+.command-modal,.mobile-more-panel,.app-dialog{background:#fff!important;color:#171d29!important;border:1px solid #e5e9f0!important;border-radius:14px!important}
