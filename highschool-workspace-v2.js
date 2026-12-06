@@ -1,0 +1,152 @@
+/* folio.exam — High School Workspace v2
+ * Rebuilds the high-school navigation shell while preserving existing page DOM,
+ * local data, search logic, and feature handlers.
+ */
+(() => {
+  'use strict';
+  if (window.__folioHighschoolWorkspaceV2) return;
+  window.__folioHighschoolWorkspaceV2 = true;
+
+  const groups = [
+    {label:'OVERVIEW',items:[['home','⌂','ホーム']]},
+    {label:'SCHOOL',items:[['schools','⌕','高校を探す'],['compare','⇄','志望校比較'],['admission','∑','入試シミュレーター']]},
+    {label:'ACADEMICS',items:[['grades','▧','内申・成績'],['mocks','◫','模試記録'],['analysis','⌁','学力分析'],['papers','▤','過去問分析'],['tasks','✓','学習タスク']]},
+    {label:'ADMISSIONS',items:[['applications','▣','出願管理'],['simulator','▤','オンライン出願練習'],['documents','☑','書類チェック'],['schedule','▦','受験カレンダー'],['interview','✎','面接・作文']]},
+    {label:'MANAGEMENT',items:[['sources','◎','公式情報・出典'],['data','≡','データ管理']]}
+  ];
+  const allItems = groups.flatMap(g => g.items);
+  const mobileMain = ['home','schools','compare','tasks'];
+  const iconFor = key => allItems.find(x => x[0] === key)?.[1] || '•';
+  const labelFor = key => allItems.find(x => x[0] === key)?.[2] || key;
+
+  function button(key, mobile = false) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = mobile ? 'fh-mobile-link' : 'fh-nav-link';
+    b.dataset.fhPage = key;
+    b.innerHTML = '<b class="' + (mobile ? '' : 'fh-nav-icon') + '" aria-hidden="true">' +
+      iconFor(key) + '</b><span>' + labelFor(key) + '</span>';
+    b.addEventListener('click', () => navigate(key));
+    return b;
+  }
+
+  function navigate(key) {
+    if (!document.getElementById('page-' + key)) return;
+    if (typeof window.showPage === 'function') {
+      try { window.showPage(key); } catch (error) { console.error('folio.exam navigation:', error); }
+    }
+    syncActive(key);
+    closeMore();
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+  }
+
+  function syncActive(key) {
+    const active = key || document.querySelector('.page.active')?.id.replace('page-','') || 'home';
+    document.querySelectorAll('[data-fh-page]').forEach(el => {
+      const on = el.dataset.fhPage === active;
+      el.classList.toggle('active', on);
+      if (on) el.setAttribute('aria-current','page');
+      else el.removeAttribute('aria-current');
+    });
+  }
+
+  function closeMore() {
+    document.getElementById('fhMorePanel')?.classList.remove('open');
+    document.getElementById('fhMoreBackdrop')?.classList.remove('open');
+    document.getElementById('fhMoreButton')?.setAttribute('aria-expanded','false');
+  }
+
+  function init() {
+    if (document.getElementById('fhHeader')) return;
+    const app = document.querySelector('body.exam-mode-highschool .app');
+    const layout = app?.querySelector('.layout');
+    const main = layout?.querySelector('.main');
+    if (!app || !layout || !main) return;
+
+    const header = document.createElement('header');
+    header.id = 'fhHeader';
+    header.className = 'fh-header';
+    header.innerHTML =
+      '<a class="fh-brand" href="#" aria-label="folio.exam ホーム">' +
+      '<span class="fh-brand-mark">f.</span><span class="fh-brand-name">folio<span>.exam</span></span></a>' +
+      '<div class="fh-header-center"><span class="fh-header-caption">HIGH SCHOOL WORKSPACE</span></div>' +
+      '<div class="fh-header-actions">' +
+      '<button class="fh-header-button" id="fhCommand" type="button">⌕ 機能検索</button>' +
+      '<button class="fh-header-button primary" id="fhSchoolSearch" type="button">高校を探す ↗</button></div>';
+    header.querySelector('.fh-brand').addEventListener('click', e => {e.preventDefault();navigate('home');});
+    header.querySelector('#fhCommand').addEventListener('click', () => {
+      if (typeof window.openCommand === 'function') window.openCommand();
+      else navigate('schools');
+    });
+    header.querySelector('#fhSchoolSearch').addEventListener('click', () => navigate('schools'));
+    app.insertBefore(header, layout);
+
+    const sidebar = document.createElement('aside');
+    sidebar.className = 'fh-sidebar';
+    sidebar.setAttribute('aria-label','高校モード ナビゲーション');
+    groups.forEach(group => {
+      const section = document.createElement('section');
+      section.className = 'fh-nav-group';
+      const title = document.createElement('div');
+      title.className = 'fh-nav-label';
+      title.textContent = group.label;
+      section.appendChild(title);
+      group.items.forEach(item => section.appendChild(button(item[0])));
+      sidebar.appendChild(section);
+    });
+    const note = document.createElement('div');
+    note.className = 'fh-sidebar-note';
+    note.textContent = '記録はこのブラウザ内に保存されます。入試制度・募集要項は必ず学校や自治体の公式情報で確認してください。';
+    sidebar.appendChild(note);
+    layout.insertBefore(sidebar, main);
+
+    const mobile = document.createElement('nav');
+    mobile.className = 'fh-mobile-nav';
+    mobile.setAttribute('aria-label','主要メニュー');
+    mobileMain.forEach(key => mobile.appendChild(button(key,true)));
+    const more = document.createElement('button');
+    more.type = 'button';more.id = 'fhMoreButton';more.className = 'fh-mobile-link';
+    more.innerHTML = '<b aria-hidden="true">···</b><span>その他</span>';
+    more.setAttribute('aria-expanded','false');
+    more.addEventListener('click', () => {
+      const panel = document.getElementById('fhMorePanel');
+      const open = !panel.classList.contains('open');
+      panel.classList.toggle('open',open);
+      document.getElementById('fhMoreBackdrop').classList.toggle('open',open);
+      more.setAttribute('aria-expanded',String(open));
+    });
+    mobile.appendChild(more);
+    document.body.appendChild(mobile);
+
+    const backdrop = document.createElement('div');
+    backdrop.id='fhMoreBackdrop';backdrop.className='fh-more-backdrop';
+    backdrop.addEventListener('click',closeMore);
+    document.body.appendChild(backdrop);
+    const panel = document.createElement('section');
+    panel.id='fhMorePanel';panel.className='fh-more-panel';panel.setAttribute('aria-label','その他の機能');
+    const title=document.createElement('h2');title.className='fh-more-title';title.textContent='すべての機能';
+    const grid=document.createElement('div');grid.className='fh-more-grid';
+    allItems.filter(item=>!mobileMain.includes(item[0])).forEach(item=>grid.appendChild(button(item[0],true)));
+    panel.append(title,grid);document.body.appendChild(panel);
+
+    const observer = new MutationObserver(() => {
+      const active = document.querySelector('.page.active')?.id.replace('page-','');
+      syncActive(active);
+    });
+    document.querySelectorAll('.page').forEach(page => observer.observe(page,{attributes:true,attributeFilter:['class']}));
+    syncActive('home');
+    window.FolioHighschoolWorkspace = {navigate, sync:syncActive, closeMore};
+  }
+
+  function boot() {
+    if (document.body.classList.contains('exam-mode-highschool')) init();
+    const observer = new MutationObserver(() => {
+      if (document.body.classList.contains('exam-mode-highschool')) init();
+    });
+    observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('DOMContentLoaded',() => {
+      if (document.body.classList.contains('exam-mode-highschool')) init();
+    },{once:true});
+  }
+  boot();
+})();
