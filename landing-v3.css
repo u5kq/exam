@@ -1,0 +1,51 @@
+/* folio.exam public landing — new top-screen system */
+#examAuthGate .landing{background:#f7f8fa;color:#172033}
+#examAuthGate .public-nav{height:76px;padding:0 clamp(20px,6vw,92px);background:rgba(250,251,253,.94);border-bottom:1px solid #e5e9f0}
+#examAuthGate .brand{gap:11px;font-size:20px;letter-spacing:-.9px;color:#172033}
+#examAuthGate .brand-mark{width:37px;height:37px;border-radius:11px;background:#244bd8;font-size:17px}
+#examAuthGate .brand small{color:#8992a3;font-size:8px;letter-spacing:1.25px}
+#examAuthGate .nav-actions{gap:17px}
+#examAuthGate .nav-link{font-size:12px;color:#667085}
+#examAuthGate .nav-link:hover{color:#244bd8}
+#examAuthGate .nav-actions .primary{background:#244bd8;border-color:#244bd8;border-radius:9px;min-height:42px;box-shadow:0 5px 14px #244bd822}
+#examAuthGate .landing-main{width:min(1240px,calc(100% - 64px))}
+#examAuthGate .hero.landing-v3{grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);gap:clamp(36px,6vw,88px);padding:clamp(68px,8vw,112px) 0 86px;min-height:640px}
+#examAuthGate .hero-story{position:relative;z-index:1}
+#examAuthGate .hero-kicker{display:flex;align-items:center;gap:10px;color:#7c879a;font-size:9px;font-weight:850;letter-spacing:1.45px}
+#examAuthGate .hero-kicker-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#244bd8;color:white;font-size:13px}
+#examAuthGate .hero-kicker i{width:22px;height:1px;background:#c8cfdb}
+#examAuthGate .hero-overline{margin-top:43px;color:#244bd8;font-size:10px;font-weight:850;letter-spacing:2.2px}
+#examAuthGate .hero.landing-v3 h1{margin:17px 0 22px;font-size:clamp(43px,5.2vw,68px);line-height:1.28;letter-spacing:-.065em;font-weight:820;color:#172033}
+#examAuthGate .hero.landing-v3 h1 span{color:#244bd8!important}
+#examAuthGate .hero.landing-v3 .hero-copy{font-size:13px;line-height:2.1;color:#667085;letter-spacing:.015em}
+#examAuthGate .hero.landing-v3 .hero-actions{gap:10px;margin-top:30px}
+#examAuthGate .hero.landing-v3 .hero-actions button{min-height:49px;padding:0 19px;border-radius:9px;font-size:12px}
+#examAuthGate .hero.landing-v3 .hero-actions .primary{background:#244bd8;border-color:#244bd8;box-shadow:0 7px 18px #244bd826}
+#examAuthGate .hero.landing-v3 .hero-actions .secondary{background:transparent;border-color:#d7deea;color:#344054}
+#examAuthGate .landing-current{display:flex;align-items:center;gap:9px;margin-top:31px;font-size:10px;color:#7b8494}
+#examAuthGate .landing-current-dot{width:7px;height:7px;border-radius:50%;background:#2f9b78;box-shadow:0 0 0 4px #2f9b7818}
+#examAuthGate .landing-current b{padding:5px 9px;border-radius:6px;background:#eaf0ff;color:#244bd8;font-size:10px}
+#examAuthGate .hero.landing-v3 .micro-note{margin-top:11px;color:#929aaa;font-size:9px}
+#examAuthGate .landing-composition{position:relative;isolation:isolate;overflow:hidden;min-height:470px;padding:25px 25px 20px;border:1px solid #dfe5ef;border-radius:18px;background:#eef2f8;box-shadow:0 24px 70px #24365316}
+#examAuthGate .landing-composition:before{content:"";position:absolute;z-index:-1;width:430px;height:430px;right:-220px;top:-240px;border:1px solid #cbd6e8;border-radius:50%;box-shadow:0 0 0 38px #ffffff55,0 0 0 78px #ffffff35}
+#examAuthGate .landing-composition:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;left:-130px;bottom:-150px;border:1px solid #cbd6e8;border-radius:50%}
+#examAuthGate .composition-top,#examAuthGate .composition-foot{display:flex;justify-content:space-between;align-items:center;color:#8792a5;font-size:8px;font-weight:850;letter-spacing:1.45px}
+#examAuthGate .composition-title{margin:39px 0 24px;color:#172033;font-size:clamp(23px,2.8vw,34px);line-height:1.45;font-weight:800;letter-spacing:-1.25px}
+#examAuthGate .composition-title em{font-style:normal;color:#244bd8}
+#examAuthGate .composition-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#examAuthGate .composition-card{position:relative;display:flex;flex-direction:column;min-height:154px;padding:15px;border:1px solid #e0e6ef;border-radius:12px;background:#fff;box-shadow:0 6px 20px #23334c08;transition:transform .22s,border-color .22s,box-shadow .22s}
+#examAuthGate .composition-card:hover{transform:translateY(-4px);border-color:#aebfe4;box-shadow:0 12px 26px #23334c12}
+#examAuthGate .composition-card-main{grid-row:span 2;min-height:319px;background:#244bd8;border-color:#244bd8;color:#fff}
+#examAuthGate .composition-index{font-size:8px;letter-spacing:1.3px;font-weight:850;color:#8994a8}
+#examAuthGate .composition-card-main .composition-index{color:#cbd8ff}
+#examAuthGate .composition-symbol{display:grid;place-items:center;width:39px;height:39px;margin:27px 0 17px;border-radius:10px;background:#edf2ff;color:#244bd8;font-size:22px}
+#examAuthGate .composition-card-main .composition-symbol{background:#ffffff1c;color:#fff}
+#examAuthGate .composition-card b{font-size:14px;letter-spacing:-.3px}
+#examAuthGate .composition-card small{margin-top:8px;color:#7a8495;font-size:9px;line-height:1.8}
+#examAuthGate .composition-card-main small{color:#dce5ff}
+#examAuthGate .composition-arrow{position:absolute;right:14px;bottom:13px;color:#8d98aa;font-size:15px}
+#examAuthGate .composition-card-main .composition-arrow{color:#fff}
+#examAuthGate .composition-foot{margin-top:22px;padding-top:15px;border-top:1px solid #dce3ed}
+@media(max-width:900px){#examAuthGate .landing-main{width:min(100% - 40px,760px)}#examAuthGate .hero.landing-v3{grid-template-columns:1fr;gap:38px;padding:54px 0 62px;min-height:0}#examAuthGate .hero-overline{margin-top:28px}#examAuthGate .landing-composition{max-width:620px;width:100%;margin:0 auto}}
+@media(max-width:620px){#examAuthGate .public-nav{height:62px;padding:0 15px}#examAuthGate .brand{font-size:18px}#examAuthGate .brand-mark{width:33px;height:33px}#examAuthGate .nav-actions{gap:4px}#examAuthGate .nav-actions .nav-link{display:none}#examAuthGate .nav-actions .primary{min-height:38px;padding:0 12px;font-size:10px}#examAuthGate .landing-main{width:calc(100% - 30px)}#examAuthGate .hero.landing-v3{padding:38px 0 44px;gap:29px}#examAuthGate .hero-overline{margin-top:24px;font-size:9px}#examAuthGate .hero.landing-v3 h1{font-size:clamp(38px,10.5vw,49px);line-height:1.3;letter-spacing:-.06em;margin:14px 0 16px}#examAuthGate .hero.landing-v3 .hero-copy{font-size:11px;line-height:1.95}#examAuthGate .hero.landing-v3 .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:21px}#examAuthGate .hero.landing-v3 .hero-actions button{min-height:47px;padding:0 8px;font-size:10px}#examAuthGate .landing-current{margin-top:23px;flex-wrap:wrap}#examAuthGate .hero.landing-v3 .micro-note{font-size:8px;line-height:1.7}#examAuthGate .landing-composition{min-height:0;padding:17px 14px 15px;border-radius:14px}#examAuthGate .composition-title{font-size:24px;margin:26px 0 17px}#examAuthGate .composition-grid{gap:8px}#examAuthGate .composition-card{min-height:132px;padding:12px}#examAuthGate .composition-card-main{min-height:272px}#examAuthGate .composition-symbol{width:34px;height:34px;margin:22px 0 14px}#examAuthGate .composition-card b{font-size:12px}#examAuthGate .composition-card small{font-size:8px}#examAuthGate .composition-foot{margin-top:15px;padding-top:12px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){#examAuthGate .composition-card{transition:none}}
