@@ -58,7 +58,7 @@
 
   function init() {
     if (document.getElementById('fhHeader')) return;
-    const app = document.querySelector('body.exam-mode-highschool .app');
+    // The legacy mobile bar duplicates the rebuilt five-item navigation.\n    // Remove only that obsolete navigation node; page content and handlers remain intact.\n    document.getElementById('bottomNav')?.remove();\n    const app = document.querySelector('body.exam-mode-highschool .app');
     const layout = app?.querySelector('.layout');
     const main = layout?.querySelector('.main');
     if (!app || !layout || !main) return;
