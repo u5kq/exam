@@ -8,16 +8,16 @@
   window.__folioHighschoolWorkspaceV2 = true;
 
   const groups = [
-    {label:'OVERVIEW',items:[['home','⌂','ホーム']]},
-    {label:'SCHOOL',items:[['schools','⌕','高校を探す'],['compare','⇄','志望校比較'],['admission','∑','入試シミュレーター']]},
-    {label:'ACADEMICS',items:[['grades','▧','内申・成績'],['mocks','◫','模試記録'],['analysis','⌁','学力分析'],['papers','▤','過去問分析'],['tasks','✓','学習タスク']]},
-    {label:'ADMISSIONS',items:[['applications','▣','出願管理'],['simulator','▤','オンライン出願練習'],['documents','☑','書類チェック'],['schedule','▦','受験カレンダー'],['interview','✎','面接・作文']]},
-    {label:'MANAGEMENT',items:[['sources','◎','公式情報・出典'],['data','≡','データ管理']]}
+    {label:'基本',items:[['home','⌂','ホーム']]},
+    {label:'学校選び',items:[['schools','⌕','高校を探す'],['compare','⇄','志望校を比較'],['admission','∑','入試シミュレーター']]},
+    {label:'学力・学習',items:[['grades','▧','内申・成績'],['mocks','◫','模試記録'],['analysis','⌁','学力分析'],['papers','▤','過去問分析'],['tasks','✓','学習タスク']]},
+    {label:'出願・受験準備',items:[['applications','▣','出願管理'],['simulator','▤','出願練習'],['documents','☑','書類チェック'],['schedule','▦','受験カレンダー'],['interview','✎','面接・作文']]},
+    {label:'情報・設定',items:[['sources','◎','公式情報・出典'],['data','≡','データ管理']]}
   ];
   const allItems = groups.flatMap(g => g.items);
-  const mobileMain = ['home','schools','compare','tasks'];
+  const mobileMain = ['home','schools','compare','grades'];
   const iconFor = key => allItems.find(x => x[0] === key)?.[1] || '•';
-  const labelFor = key => allItems.find(x => x[0] === key)?.[2] || key;
+  const labelFor = key => key === 'grades' ? '成績' : (allItems.find(x => x[0] === key)?.[2] || key);
 
   function button(key, mobile = false) {
     const b = document.createElement('button');
@@ -48,6 +48,13 @@
       if (on) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
     });
+    const moreButton = document.getElementById('fhMoreButton');
+    if (moreButton) {
+      const inMore = !mobileMain.includes(active);
+      moreButton.classList.toggle('active', inMore);
+      if (inMore) moreButton.setAttribute('aria-current','page');
+      else moreButton.removeAttribute('aria-current');
+    }
   }
 
   function closeMore() {
@@ -122,6 +129,9 @@
       document.getElementById('fhMoreBackdrop').classList.toggle('open',open);
       more.setAttribute('aria-expanded',String(open));
     });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMore();
+    });
     mobile.appendChild(more);
     document.body.appendChild(mobile);
 
@@ -132,9 +142,10 @@
     const panel = document.createElement('section');
     panel.id='fhMorePanel';panel.className='fh-more-panel';panel.setAttribute('aria-label','その他の機能');
     const title=document.createElement('h2');title.className='fh-more-title';title.textContent='すべての機能';
+    const hint=document.createElement('p');hint.className='fh-more-hint';hint.textContent='目的に合わせて機能を選べます';
     const grid=document.createElement('div');grid.className='fh-more-grid';
     allItems.filter(item=>!mobileMain.includes(item[0])).forEach(item=>grid.appendChild(button(item[0],true)));
-    panel.append(title,grid);document.body.appendChild(panel);
+    panel.append(title,hint,grid);document.body.appendChild(panel);
 
     const observer = new MutationObserver(() => {
       const active = document.querySelector('.page.active')?.id.replace('page-','');
