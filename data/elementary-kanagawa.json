@@ -33,7 +33,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-02",
@@ -43,13 +50,21 @@
       "ownership": "私立",
       "gender": "共学",
       "type": "小学校受験対象候補",
-      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
-      "verification": "aggregated-list",
+      "admissions_status": "2027年度募集要項を学校公式サイトで確認済み",
+      "verification": "official",
       "source_refs": [
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": "https://caritas.or.jp/es/exam/requirment/",
+      "verified_at": "2026-12-06",
+      "admissions_year": 2027,
+      "recruitment": "第1学年108名（男女・内部進学者含む）",
+      "application_period": "2026年8月25日 9:00〜9月28日 12:00",
+      "exam_date": "面接：2026年10月16日または17日／適性検査：10月23日",
+      "selection_method": "本人・父母面接、適性検査",
+      "exam_fee": "25,000円",
+      "tuition_url": "https://caritas.or.jp/es/admission/expense/"
     },
     {
       "record_key": "kanagawa-03",
@@ -57,7 +72,7 @@
       "prefecture": "神奈川県",
       "city": "横須賀市",
       "ownership": "私立",
-      "gender": "共学",
+      "gender": "非公表",
       "type": "小学校受験対象候補",
       "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
       "verification": "aggregated-list",
@@ -65,7 +80,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-04",
@@ -81,7 +103,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-05",
@@ -97,7 +126,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-06",
@@ -113,7 +149,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-07",
@@ -129,7 +172,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-08",
@@ -137,7 +187,7 @@
       "prefecture": "神奈川県",
       "city": "横浜市金沢区",
       "ownership": "私立",
-      "gender": "共学",
+      "gender": "非公表",
       "type": "小学校受験対象候補",
       "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
       "verification": "aggregated-list",
@@ -145,7 +195,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-09",
@@ -161,7 +218,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-10",
@@ -177,7 +241,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-11",
@@ -193,7 +264,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-12",
@@ -201,7 +279,7 @@
       "prefecture": "神奈川県",
       "city": "藤沢市",
       "ownership": "私立",
-      "gender": "共学",
+      "gender": "非公表",
       "type": "小学校受験対象候補",
       "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
       "verification": "aggregated-list",
@@ -209,7 +287,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-13",
@@ -219,13 +304,20 @@
       "ownership": "私立",
       "gender": "女子",
       "type": "小学校受験対象候補",
-      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
-      "verification": "aggregated-list",
+      "admissions_status": "2027年度募集要項を学校公式サイトで確認済み",
+      "verification": "official",
       "source_refs": [
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": "https://syougakkou.shonan-shirayuri.ac.jp/exam",
+      "verified_at": "2026-12-06",
+      "admissions_year": 2027,
+      "recruitment": "A日程約60名、B日程約10名、C日程若干名",
+      "application_period": "C日程：2026年11月18日 9:00〜12月11日 16:00（A・B日程は終了）",
+      "exam_date": "A：2026年10月20日、B：10月21日、C：12月19日",
+      "selection_method": "女子。出願書類・面接・考査",
+      "exam_fee": "25,000円"
     },
     {
       "record_key": "kanagawa-14",
@@ -241,7 +333,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-15",
@@ -257,7 +356,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-16",
@@ -273,7 +379,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-17",
@@ -281,7 +394,7 @@
       "prefecture": "神奈川県",
       "city": "大和市",
       "ownership": "私立",
-      "gender": "共学",
+      "gender": "非公表",
       "type": "小学校受験対象候補",
       "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
       "verification": "aggregated-list",
@@ -289,7 +402,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-18",
@@ -305,7 +425,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-19",
@@ -321,7 +448,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-20",
@@ -331,13 +465,21 @@
       "ownership": "私立",
       "gender": "共学",
       "type": "小学校受験対象候補",
-      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
-      "verification": "aggregated-list",
+      "admissions_status": "2027年度募集要項を学校公式サイトで確認済み",
+      "verification": "official",
       "source_refs": [
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": "https://www.senzoku.ed.jp/admissions/requirements/",
+      "verified_at": "2026-12-06",
+      "admissions_year": 2027,
+      "recruitment": "第1学年男女約80名（内部入試進学者を含む）",
+      "application_period": "2026年9月2日 9:00〜9月25日 23:59（終了）",
+      "exam_date": "1次：2026年10月20日〜22日（生年月日別）",
+      "selection_method": "学力検査、運動機能検査、行動観察",
+      "exam_fee": "28,000円",
+      "tuition": "授業料年額660,000円。入学金400,000円・施設費240,000円"
     },
     {
       "record_key": "kanagawa-21",
@@ -353,7 +495,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-22",
@@ -369,7 +518,14 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     },
     {
       "record_key": "kanagawa-23",
@@ -385,7 +541,16 @@
         "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
         "https://ojuken-susume.com/area/kanagawa/"
       ],
-      "official_url": null
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     }
-  ]
+  ],
+  "verified_count": 3,
+  "data_note": "公式確認済みは3校。その他の学校は受験情報サイト掲載を初期収録根拠とし、学校公式募集要項の年度別照合を継続中。"
 }
