@@ -520,3 +520,76 @@ body.exam-mode-highschool .fh-header-button.logout:hover{
  body.exam-mode-highschool .fh-header-button{white-space:nowrap}
  body.exam-mode-highschool .fh-header-button.logout{padding:0 7px;font-size:9px}
 }
+
+
+/* Navigation information architecture refinement */
+body.exam-mode-highschool .fh-sidebar{
+  padding:22px 12px 30px;
+}
+body.exam-mode-highschool .fh-nav-group{
+  margin:0 0 17px;
+}
+body.exam-mode-highschool .fh-nav-label{
+  padding:0 11px;
+  margin:0 0 6px;
+  color:#969aa1;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+body.exam-mode-highschool .fh-nav-link{
+  min-height:41px;
+  margin:2px 0;
+  padding:0 11px;
+  gap:10px;
+  font-size:12px;
+  border-radius:9px;
+}
+body.exam-mode-highschool .fh-nav-link.active{
+  background:#f0f1f2;
+  border-color:#e4e5e7;
+  color:#17191d;
+}
+body.exam-mode-highschool .fh-nav-link.active:before{
+  left:0;
+  width:3px;
+  border-radius:0 3px 3px 0;
+}
+body.exam-mode-highschool .fh-mobile-link{
+  min-height:50px;
+  gap:4px;
+  font-size:10px;
+}
+body.exam-mode-highschool .fh-mobile-link b{
+  font-size:18px;
+}
+body.exam-mode-highschool .fh-mobile-link.active{
+  background:#222429;
+  color:#fff;
+}
+body.exam-mode-highschool .fh-more-hint{
+  margin:-5px 0 12px;
+  color:#858991;
+  font-size:10px;
+  line-height:1.6;
+}
+body.exam-mode-highschool .fh-more-grid .fh-mobile-link{
+  min-height:46px;
+  border-radius:9px;
+  font-size:11px;
+}
+@media(max-width:680px){
+  body.exam-mode-highschool .fh-mobile-nav{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    min-height:65px;
+    padding:5px;
+  }
+  body.exam-mode-highschool .fh-more-panel{
+    padding:17px;
+    max-height:min(72dvh,620px);
+  }
+  body.exam-mode-highschool .fh-more-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+}
