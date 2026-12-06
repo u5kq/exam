@@ -465,67 +465,29 @@
           <button class="primary" type="button" data-open-login>Folio IDでログイン <span aria-hidden="true">↗</span></button>
         </div>
       </header>
-      <main class="landing-main">
-        <section class="hero hero-reimagined landing-v3">
-          <div class="hero-story">
-            <div class="hero-kicker"><span class="hero-kicker-mark">f.</span><span>FOLIO.EXAM</span><i></i><span>EXAMINATION PLATFORM</span></div>
-            <div class="hero-overline">YOUR NEXT STEP, MADE CLEAR.</div>
-            <h1>進路も、学びも。<br><span>ここから整える。</span></h1>
-            <p class="hero-copy">学校を見つける。候補を比べる。学びの記録を残す。<br>受験に必要な情報と準備を、ひとつの場所で。</p>
-            <div class="hero-actions">
-              <button class="primary" type="button" data-open-login>folio IDでログイン <span aria-hidden="true">↗</span></button>
-              <button class="secondary" type="button" data-demo>デモを体験する</button>
-            </div>
-            <div class="landing-current"><span class="landing-current-dot"></span><span>現在利用できるモード</span><b>高校受験</b></div>
-            <p class="micro-note">中学受験・大学受験などのモードは、順次公開に向けて準備しています。</p>
+      <main class="landing-main clean-main">
+        <section class="clean-hero" aria-labelledby="landingTitle">
+          <p class="clean-eyebrow">folio.exam</p>
+          <h1 id="landingTitle">受験の準備を、<br>ひとつずつ。</h1>
+          <p class="clean-lead">学校選びから、日々の学習まで。<br class="clean-mobile-break">必要な情報と記録を、ひとつの場所に。</p>
+          <div class="clean-actions">
+            <button class="clean-primary" type="button" data-open-login>利用をはじめる <span aria-hidden="true">→</span></button>
           </div>
-          <div class="hero-art landing-composition" aria-label="folio.examの機能紹介">
-            <div class="composition-top"><span>folio.exam / YOUR SPACE</span><span>01 — 03</span></div>
-            <div class="composition-title">受験準備を、<br><em>ひとつの流れに。</em></div>
-            <div class="composition-grid">
-              <article class="composition-card composition-card-main"><span class="composition-index">01 / DISCOVER</span><span class="composition-symbol">⌕</span><b>学校を探す</b><small>地域や学校名から、進路の候補を見つける。</small><span class="composition-arrow">↗</span></article>
-              <article class="composition-card"><span class="composition-index">02 / RECORD</span><span class="composition-symbol">▤</span><b>記録を重ねる</b><small>成績や模試の結果を整理する。</small><span class="composition-arrow">↗</span></article>
-              <article class="composition-card"><span class="composition-index">03 / PLAN</span><span class="composition-symbol">⌁</span><b>次の一歩を決める</b><small>予定とタスクを見通しよく管理する。</small><span class="composition-arrow">↗</span></article>
-            </div>
-            <div class="composition-foot"><span>FIND YOUR WAY.</span><span>folio. PRODUCT</span></div>
-          </div>
+          <p class="clean-availability"><span aria-hidden="true"></span> 高校受験モードを先行提供中</p>
         </section>
-        <section class="section" id="features">
-          <div class="section-head"><div><div class="eyebrow">ONE WORKSPACE</div><h2>受験の準備を、ひとつにつなぐ。</h2></div><p>学校選び、学習、成績の振り返り、入試日程。受験の段階に合わせて必要な情報を整理できる場所を目指します。</p></div>
-          <div class="feature-grid">
-            <article class="feature"><div class="feature-icon">⌕</div><h3>学校・進路データベース</h3><p>学校や大学・学部の情報を探し、自分に合った進路を考える。</p><small class="feature-detail">学校検索 · 学部検索 · 条件整理</small></article>
-            <article class="feature"><div class="feature-icon">⇄</div><h3>志望校・候補校の比較</h3><p>候補となる学校や大学・学部を並べ、条件や特色の違いを整理。</p><small class="feature-detail">候補校 · 比較表 · お気に入り</small></article>
-            <article class="feature"><div class="feature-icon">∑</div><h3>入試情報・条件整理</h3><p>入試方式や選考条件を整理し、自分に必要な準備を確認。</p><small class="feature-detail">得点入力 · 比率確認 · 条件別試算</small></article>
-            <article class="feature"><div class="feature-icon">▤</div><h3>成績・学習記録</h3><p>教科ごとの成績や学習の記録を残し、これまでの変化を振り返る。</p><small class="feature-detail">教科別記録 · 推移 · 振り返り</small></article>
-            <article class="feature"><div class="feature-icon">◫</div><h3>模試・学力分析</h3><p>模試結果を蓄積し、得点や分野ごとの課題を見つける。</p><small class="feature-detail">模試履歴 · 分析 · 弱点の整理</small></article>
-            <article class="feature"><div class="feature-icon">✓</div><h3>学習タスク・計画</h3><p>やることや期限をまとめ、今日取り組む内容を明確に。</p><small class="feature-detail">タスク · 優先度 · スケジュール</small></article>
-            <article class="feature"><div class="feature-icon">▣</div><h3>出願・書類管理</h3><p>出願準備や必要書類、面接対策などを一か所に整理。</p><small class="feature-detail">出願管理 · 書類 · 面接準備</small></article>
-            <article class="feature"><div class="feature-icon">⌘</div><h3>演習・クイック操作</h3><p>演習の記録や機能検索を使って、必要な作業へスムーズに移動。</p><small class="feature-detail">過去問分析 · 検索 · ページ操作</small></article>
-          </div>
-        </section>
-        <section class="section" aria-labelledby="workflowTitle">
-          <div class="section-head"><div><div class="eyebrow">FROM INFORMATION TO ACTION</div><h2 id="workflowTitle">情報を集めて、比べて、次の一歩へ。</h2></div><p>受験準備の流れを、ひとつのワークスペースでつなげます。</p></div>
-          <div class="workflow" role="img" aria-label="進路を探す、候補を比較する、成績や模試を記録する、入試の目安を確認する、学習と出願の準備を進める流れ">
-            <div class="workflow-track">
-              <div class="workflow-step"><span class="workflow-symbol">⌕</span><b>01 進路を探す</b><small>学校・大学情報・条件検索</small></div>
-              <div class="workflow-step"><span class="workflow-symbol">⇄</span><b>02 比較する</b><small>候補校・違いを整理</small></div>
-              <div class="workflow-step"><span class="workflow-symbol">▤</span><b>03 記録する</b><small>成績・模試・学習</small></div>
-              <div class="workflow-step"><span class="workflow-symbol">∑</span><b>04 見通しを立てる</b><small>入試方式・条件の確認</small></div>
-              <div class="workflow-step"><span class="workflow-symbol">✓</span><b>05 準備を進める</b><small>タスク・出願・書類</small></div>
-            </div>
-            <p class="workflow-caption">入力した内容をもとに、自分の状況を整理。合格を保証するものではなく、学校・入試の最新情報は公式資料で確認してください。</p>
-          </div>
-        </section>
-        <section class="section" id="how">
-          <div class="section-head"><div><div class="eyebrow">SIMPLE FLOW</div><h2>使い方は、シンプル。</h2></div></div>
-          <div class="steps">
-            <div class="step"><small>01 / ORGANIZE</small><b>情報をまとめる</b><p>気になる進路や成績、模試の結果を記録。</p></div>
-            <div class="step"><small>02 / UNDERSTAND</small><b>状況を見える化</b><p>比較や分析で、次に確認したいことを整理。</p></div>
-            <div class="step"><small>03 / MOVE FORWARD</small><b>次の行動へ</b><p>タスクや予定を使って、一歩ずつ準備。</p></div>
-          </div>
-        </section>
-        <section class="section">
-          <div class="trust"><div aria-hidden="true">ⓘ</div><div><b>情報とデータについて</b><p>Examは受験準備を支援する非公式ツールです。学校・入試情報は必ず自治体や学校の最新公式資料で確認してください。現在の記録は利用中のブラウザに保存されます。仮ログインはアクセス制御や個人情報保護を保証するものではありません。</p></div></div>
+        <section class="clean-features" id="features" aria-label="主な機能">
+          <article class="clean-feature">
+            <span class="clean-number">01</span>
+            <div><h2>学校を探す</h2><p>学校名や地域から、進路の候補を見つける。</p></div>
+          </article>
+          <article class="clean-feature">
+            <span class="clean-number">02</span>
+            <div><h2>候補を比べる</h2><p>気になる学校の情報を並べて整理する。</p></div>
+          </article>
+          <article class="clean-feature">
+            <span class="clean-number">03</span>
+            <div><h2>記録を残す</h2><p>成績や学習の記録を、あとから振り返る。</p></div>
+          </article>
         </section>
       </main>
       <footer class="public-footer"><span class="footer-brand">folio.exam · EXAMINATION WORKSPACE</span><div class="footer-links"><button type="button" data-policy="privacy">プライバシー</button><button type="button" data-policy="terms">利用ポリシー</button><button type="button" data-policy="safety">安全・免責事項</button></div></footer>
@@ -861,121 +823,8 @@ style.textContent += `
 `;
 
 })();
-
-/* Mode identities: a restrained accent per exam track. */
-style.textContent += `
-  #examAuthGate .mode-card{--mode-accent:#315fce;--mode-soft:#edf3ff}
-  #examAuthGate .mode-card[data-mode="highschool"]{--mode-accent:#315fce;--mode-soft:#edf3ff}
-  #examAuthGate .mode-card[data-mode="junior"]{--mode-accent:#16836f;--mode-soft:#eaf7f3}
-  #examAuthGate .mode-card[data-mode="university"]{--mode-accent:#7256c8;--mode-soft:#f2effb}
-  #examAuthGate .mode-card[data-mode="elementary"]{--mode-accent:#b8753b;--mode-soft:#fbf0e5}
-  #examAuthGate .mode-view[data-mode="elementary"] .renewal-mark{background:#b8753b;color:#fff}
-  #examAuthGate .mode-view[data-mode="elementary"] .renewal-label{background:#fbf0e5;color:#925a2b}
-  #examAuthGate .mode-view[data-mode="elementary"] .renewal-detail{border-left:3px solid #b8753b}
-  #examAuthGate .mode-card[data-mode="elementary"] .mode-icon{background:#fbf0e5;color:#b8753b}
-  #examAuthGate .mode-icon{background:var(--mode-soft)!important;color:var(--mode-accent)!important;border:1px solid color-mix(in srgb,var(--mode-accent) 17%,white)}
-  #examAuthGate .mode-card:hover{border-color:color-mix(in srgb,var(--mode-accent) 45%,white)}
-  #examAuthGate .mode-status:not(.renewal){color:var(--mode-accent)}
-  #examAuthGate .mode-status:not(.renewal):before{background:var(--mode-accent)}
-  #examAuthGate .mode-card[data-mode="highschool"]:after{background:#315fce}
-  #examAuthGate .mode-view[data-mode="junior"] .renewal-mark{background:#16836f;color:#fff}
-  #examAuthGate .mode-view[data-mode="university"] .renewal-mark{background:#7256c8;color:#fff}
-  #examAuthGate .mode-view[data-mode="junior"] .renewal-label{background:#eaf7f3;color:#126b5b}
-  #examAuthGate .mode-view[data-mode="university"] .renewal-label{background:#f2effb;color:#6247b5}
-  #examAuthGate .renewal-detail{border-left:3px solid #dfe1e6}
-  #examAuthGate .mode-view[data-mode="junior"] .renewal-detail{border-left-color:#16836f}
-  #examAuthGate .mode-view[data-mode="university"] .renewal-detail{border-left-color:#7256c8}
-`;
-
-
-/* Landing hero refresh: clear three-mode visual and consistent order. */
-style.textContent += `
-  #examAuthGate .hero{gap:clamp(30px,5vw,68px);padding-top:clamp(48px,7vw,82px);padding-bottom:66px}
-  #examAuthGate .hero h1{font-size:clamp(38px,5.1vw,62px);line-height:1.22;letter-spacing:-2.5px}
-  #examAuthGate .hero h1 span{color:#315fce!important}
-  #examAuthGate .landing-status{border-color:#dce6ff;background:#f4f7ff;color:#315fce}
-  #examAuthGate .landing-status-dot{background:#315fce;box-shadow:0 0 0 3px #e3ebff}
-  #examAuthGate .preview.mode-preview{transform:none;padding:17px;border-radius:24px;box-shadow:0 22px 64px rgba(24,36,65,.09);border-color:#e1e5ed}
-  #examAuthGate .mode-preview-head{padding:21px 19px 18px;background:linear-gradient(135deg,#172033,#263b63);border-radius:16px;color:#fff}
-  #examAuthGate .mode-preview-head>span{display:block;color:#c8d5f2;font-size:8px;font-weight:850;letter-spacing:1.5px}
-  #examAuthGate .mode-preview-head strong{display:block;font-size:clamp(16px,2vw,21px);letter-spacing:-.6px;margin:12px 0 6px}
-  #examAuthGate .mode-preview-head small{display:block;color:#d5dced;font-size:9px;line-height:1.7}
-  #examAuthGate .mode-preview-list{display:grid;gap:8px;margin-top:11px}
-  #examAuthGate .mode-preview-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px;border:1px solid #e8e9ed;border-radius:13px;background:#fff}
-  #examAuthGate .mode-preview-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:15px;font-weight:850}
-  #examAuthGate .mode-preview-item b{display:block;font-size:11px;color:#20232b}
-  #examAuthGate .mode-preview-item small{display:block;margin-top:3px;font-size:7px;letter-spacing:1px;color:#858a94}
-  #examAuthGate .mode-preview-item em{font-style:normal;font-size:8px;font-weight:800;color:#777b84;background:#f3f4f6;border-radius:99px;padding:6px 8px}
-  #examAuthGate .mode-preview-item.elementary{border-left:3px solid #b8753b;background:#fffcf8}
-  #examAuthGate .mode-preview-item.elementary .mode-preview-icon{background:#fbf0e5;color:#b8753b}
-  #examAuthGate .mode-preview-item.junior .mode-preview-icon{background:#eaf7f3;color:#16836f}
-  #examAuthGate .mode-preview-item.highschool{border-color:#dce6ff;background:#f8faff}
-  #examAuthGate .mode-preview-item.highschool .mode-preview-icon{background:#edf3ff;color:#315fce}
-  #examAuthGate .mode-preview-item.highschool em{background:#e8efff;color:#315fce}
-  #examAuthGate .mode-preview-item.university .mode-preview-icon{background:#f2effb;color:#7256c8}
-  #examAuthGate .mode-preview-foot{display:flex;justify-content:space-between;align-items:center;margin:13px 3px 0;color:#9296a0;font-size:8px;font-weight:800;letter-spacing:1px}
-  #examAuthGate .mode-preview-foot b{color:#315fce;font-size:14px;margin-left:5px}
-  #examAuthGate .mode-card[data-mode="elementary"]{order:0}
-  #examAuthGate .mode-card[data-mode="junior"]{order:1}
-  #examAuthGate .mode-card[data-mode="highschool"]{order:2}
-  #examAuthGate .mode-card[data-mode="university"]{order:3}
-  #examAuthGate .mode-card[data-mode="highschool"]:after{content:"先行対応";background:#315fce}
-  @media(max-width:760px){
-    #examAuthGate .hero{grid-template-columns:1fr;padding-top:38px;gap:28px}
-    #examAuthGate .hero h1{font-size:clamp(35px,9vw,48px);letter-spacing:-1.8px}
-    #examAuthGate .preview.mode-preview{max-width:520px;width:100%;margin:0 auto}
-  }
-  @media(max-width:420px){
-    #examAuthGate .mode-preview-item{grid-template-columns:34px minmax(0,1fr) auto;padding:9px;gap:8px}
-    #examAuthGate .mode-preview-icon{width:33px;height:33px}
-    #examAuthGate .mode-preview-item em{font-size:7px;padding:5px 7px}
-  }
-`;
-
-
-/* Richer preview of planned junior and university exam workspaces. */
-style.textContent += `
-  #examAuthGate .mode-card[data-mode="junior"] .mode-icon{background:#eaf7f3;color:#16836f}
-  #examAuthGate .mode-card[data-mode="university"] .mode-icon{background:#f2effb;color:#7256c8}
-  #examAuthGate .mode-view[data-mode="junior"] .renewal-mark{background:#16836f}
-  #examAuthGate .mode-view[data-mode="university"] .renewal-mark{background:#7256c8}
-  #examAuthGate .mode-view[data-mode="junior"] .renewal-label{background:#eaf7f3;color:#16836f}
-  #examAuthGate .mode-view[data-mode="university"] .renewal-label{background:#f2effb;color:#7256c8}
-  #examAuthGate .renewal-card{max-width:720px;text-align:left}
-  #examAuthGate .renewal-card .renewal-mark{margin-left:0}
-  #examAuthGate .renewal-card .renewal-label{margin-bottom:4px}
-  #examAuthGate .renewal-card h2{margin:13px 0 10px}
-  #examAuthGate .renewal-card>p:not(.renewal-foot){font-size:12px;line-height:2.05;max-width:630px}
-  #examAuthGate .renewal-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
-  #examAuthGate .renewal-detail{padding:15px;min-height:94px;background:#fff}
-  #examAuthGate .renewal-detail b{font-size:12px}
-  #examAuthGate .renewal-detail span{font-size:10px;line-height:1.8}
-  #examAuthGate .mode-view[data-mode="junior"] .renewal-detail{border-left:3px solid #16836f}
-  #examAuthGate .mode-view[data-mode="university"] .renewal-detail{border-left:3px solid #7256c8}
-  #examAuthGate .renewal-foot{padding:12px 14px;background:#f6f6f7;border-radius:11px}
-  @media(max-width:680px){#examAuthGate .renewal-details{grid-template-columns:1fr}#examAuthGate .renewal-detail{min-height:0}#examAuthGate .renewal-card{padding:23px 18px}}
-`;
-
-
-/* Brand-level landing refresh: present folio.exam as a three-path platform. */
-style.textContent += `
-  #examAuthGate .hero{grid-template-columns:minmax(0,1.02fr) minmax(330px,.98fr);align-items:center;gap:clamp(32px,5vw,70px);padding-top:clamp(54px,8vw,92px);padding-bottom:76px}
-  #examAuthGate .hero h1{font-size:clamp(39px,5.2vw,64px);line-height:1.28;letter-spacing:-2.6px}
-  #examAuthGate .hero h1 span{color:#263b63!important}
-  #examAuthGate .hero-copy{max-width:560px;font-size:13px;line-height:2.15;color:#666b76}
-  #examAuthGate .landing-status{width:fit-content;max-width:100%;border:1px solid #e4e7ed;background:#f7f8fa;color:#596170}
-  #examAuthGate .landing-status-dot{background:#66758f;box-shadow:0 0 0 3px #edf0f5}
-  #examAuthGate .mode-preview-head{background:linear-gradient(135deg,#172033 0%,#263b63 58%,#344d78 100%)}
-  #examAuthGate .mode-preview-item{transition:transform .18s ease,border-color .18s ease}
-  #examAuthGate .mode-preview-item.junior{border-left:3px solid #16836f}
-  #examAuthGate .mode-preview-item.highschool{border-left:3px solid #315fce}
-  #examAuthGate .mode-preview-item.university{border-left:3px solid #7256c8}
-  #examAuthGate .mode-preview-foot{padding-top:9px;border-top:1px solid #eff0f2}
-  #examAuthGate .section-head p{max-width:360px}
-  @media(max-width:760px){
-    #examAuthGate .hero{grid-template-columns:1fr;padding-top:38px;padding-bottom:48px;gap:30px}
-    #examAuthGate .hero h1{font-size:clamp(36px,9vw,49px);letter-spacing:-1.8px}
-    #examAuthGate .hero-copy{font-size:12px;line-height:2}
-    #examAuthGate .preview.mode-preview{max-width:520px;width:100%;margin:0 auto}
-  }
-`;
+/* Clean landing layout is deliberately applied after the legacy auth styles. */
+const folioExamCleanLanding = document.createElement('style');
+folioExamCleanLanding.id = 'folioExamCleanLanding';
+folioExamCleanLanding.textContent = "\n#examAuthGate{background:#fff!important;color:#191919!important;font-family:-apple-system,BlinkMacSystemFont,\"Hiragino Sans\",\"Noto Sans JP\",Meiryo,sans-serif!important}\n#examAuthGate .landing{min-height:100vh;background:#fff!important;color:#191919!important}\n#examAuthGate .clean-nav{height:68px;padding:0 max(24px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ededed;background:#fff}\n#examAuthGate .clean-brand{display:flex;align-items:center;gap:10px;color:#191919;font-size:18px;font-weight:750;letter-spacing:-.7px}\n#examAuthGate .clean-brand-mark{font-size:21px;font-weight:850;letter-spacing:-1.8px}\n#examAuthGate .clean-nav-login{border:0;background:transparent;color:#242424;padding:10px 0;font-size:12px;font-weight:650}\n#examAuthGate .clean-nav-login:hover{color:#777}\n#examAuthGate .clean-main{width:min(1080px,calc(100% - 48px));margin:0 auto}\n#examAuthGate .clean-hero{min-height:510px;padding:100px 20px 86px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}\n#examAuthGate .clean-eyebrow{margin:0 0 22px;color:#777;font-size:12px;font-weight:700;letter-spacing:.08em}\n#examAuthGate .clean-hero h1{margin:0;color:#171717;font-size:clamp(42px,6vw,64px);font-weight:780;line-height:1.42;letter-spacing:-.065em}\n#examAuthGate .clean-lead{margin:23px 0 0;color:#686868;font-size:14px;line-height:2.05;font-weight:400}\n#examAuthGate .clean-actions{display:flex;justify-content:center;margin-top:31px}\n#examAuthGate .clean-primary{display:inline-flex;align-items:center;justify-content:center;gap:25px;min-width:210px;height:52px;padding:0 22px;border:1px solid #191919;border-radius:7px;background:#191919;color:#fff;font-size:13px;font-weight:700;transition:background .18s,border-color .18s}\n#examAuthGate .clean-primary:hover{background:#383838;border-color:#383838}\n#examAuthGate .clean-primary:active{transform:translateY(1px)}\n#examAuthGate .clean-availability{display:flex;align-items:center;gap:8px;margin:23px 0 0;color:#777;font-size:11px}\n#examAuthGate .clean-availability span{width:6px;height:6px;border-radius:50%;background:#777}\n#examAuthGate .clean-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #e8e8e8;padding:29px 0 50px;gap:32px}\n#examAuthGate .clean-feature{display:grid;grid-template-columns:28px minmax(0,1fr);gap:13px;align-items:start}\n#examAuthGate .clean-number{padding-top:2px;color:#999;font-size:10px;font-weight:650;font-variant-numeric:tabular-nums}\n#examAuthGate .clean-feature h2{margin:0;color:#222;font-size:14px;font-weight:720;letter-spacing:-.02em}\n#examAuthGate .clean-feature p{margin:8px 0 0;color:#777;font-size:11px;line-height:1.85}\n#examAuthGate .clean-mobile-break{display:none}\n#examAuthGate .public-footer{padding:22px max(24px,calc((100vw - 1080px)/2));border-top:1px solid #ededed;background:#fff;color:#858585;font-size:10px}\n#examAuthGate .footer-brand{color:#555;font-weight:650;letter-spacing:.01em}\n#examAuthGate .footer-links{gap:18px}\n#examAuthGate .footer-links button{padding:6px 0;color:#777;font-size:10px}\n#examAuthGate .footer-links button:hover{color:#191919}\n#examAuthGate .auth-mobile-cta{display:none!important}\n#examAuthGate .clean-nav button:focus-visible,#examAuthGate .clean-primary:focus-visible,#examAuthGate .footer-links button:focus-visible{outline:2px solid #555!important;outline-offset:4px!important}\n@media(max-width:700px){\n #examAuthGate .clean-nav{height:60px;padding:0 20px}\n #examAuthGate .clean-brand{font-size:17px}\n #examAuthGate .clean-brand-mark{font-size:20px}\n #examAuthGate .clean-main{width:calc(100% - 40px)}\n #examAuthGate .clean-hero{min-height:0;padding:92px 0 78px}\n #examAuthGate .clean-eyebrow{margin-bottom:19px;font-size:11px}\n #examAuthGate .clean-hero h1{font-size:clamp(39px,10vw,48px);line-height:1.48}\n #examAuthGate .clean-lead{margin-top:18px;font-size:12px;line-height:2}\n #examAuthGate .clean-mobile-break{display:block}\n #examAuthGate .clean-actions{width:100%;margin-top:27px}\n #examAuthGate .clean-primary{width:min(100%,320px);height:50px}\n #examAuthGate .clean-availability{margin-top:19px;font-size:10px}\n #examAuthGate .clean-features{grid-template-columns:1fr;gap:0;padding:8px 0 30px}\n #examAuthGate .clean-feature{grid-template-columns:30px minmax(0,1fr);padding:18px 0;border-bottom:1px solid #ededed}\n #examAuthGate .clean-feature:last-child{border-bottom:0}\n #examAuthGate .clean-feature h2{font-size:13px}\n #examAuthGate .clean-feature p{margin-top:5px;font-size:10px}\n #examAuthGate .public-footer{padding:19px 20px;align-items:flex-start;flex-direction:column;gap:13px}\n #examAuthGate .footer-links{gap:16px}\n}\n@media(prefers-reduced-motion:reduce){#examAuthGate .clean-primary{transition:none}}\n";
+document.head.appendChild(folioExamCleanLanding);
