@@ -87,7 +87,7 @@ async function ensureSchoolCatalog(prefecture=''){
  const requested=prefecture?[prefecture]:Object.keys(schoolCatalogShardFiles);
  const unsupported=requested.filter(name=>!schoolCatalogShardFiles[name]);
  if(unsupported.length)throw new Error('この都道府県の高校データはまだ準備中です: '+unsupported.join('、'));
- await Promise.all(requested.map(async name=>{
+ const loadOne=async name=>{
   if(schoolCatalogLoadedPrefectures.has(name))return;
   if(!schoolCatalogLoadPromises.has(name)){
    const promise=(async()=>{
@@ -101,7 +101,18 @@ async function ensureSchoolCatalog(prefecture=''){
    schoolCatalogLoadPromises.set(name,promise);
   }
   await schoolCatalogLoadPromises.get(name);
- }));
+ };
+ // A nationwide search can involve 47 JSON shards. Load them in small batches
+ // instead of opening 47 simultaneous requests on mobile networks.
+ const batchSize=prefecture?1:4;
+ for(let offset=0;offset<requested.length;offset+=batchSize){
+  const batch=requested.slice(offset,offset+batchSize);
+  await Promise.all(batch.map(loadOne));
+  if(!prefecture){
+   const progress=document.getElementById('schoolCount');
+   if(progress)progress.textContent='全国の高校データを読み込み中… '+Math.min(offset+batch.length,requested.length)+' / '+requested.length+' 都道府県';
+  }
+ }
  // Keep synchronous storage writes out of the first-render critical path.
  if(catalogChanged&&!schoolCatalogSaveScheduled){
   schoolCatalogSaveScheduled=true;
@@ -175,7 +186,6 @@ function showPage(name){
   if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
   try{
    if(name==='compare'){const selected=schools.filter(s=>compareIds.some(id=>String(id)===String(s.id)));await ensureSchoolCatalogForSchools(selected)}
-   if(name==='simulator')await ensureSchoolCatalog('');
    if(name==='schedule'){const selected=schools.filter(s=>s.firstChoice||s.role);await ensureSchoolCatalogForSchools(selected)}
    if(name==='schools')renderSchools();
    else if(name==='analysis')renderAnalysis();
@@ -248,9 +258,11 @@ function resetSchoolFilters(){
  clearTimeout(schoolSearchTimer);
  window.__folioSchoolSearchToken=(window.__folioSchoolSearchToken||0)+1;
  schoolResultLimit=24;
+ // Keep the current prefecture so resetting filters never unexpectedly starts a 47-prefecture download.
+ const currentPrefecture=document.getElementById('prefectureFilter')?.value||'神奈川県';
  ['schoolSearch','prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].forEach(id=>{
   const el=document.getElementById(id);
-  if(el)el.value=id==='clubFinderType'?'all':id==='schoolSort'?'name':'';
+  if(el)el.value=id==='clubFinderType'?'all':id==='schoolSort'?'name':id==='prefectureFilter'?currentPrefecture:'';
  });
  const input=document.getElementById('schoolSearch');
  if(input)input.value='';
