@@ -250,7 +250,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://www.tokoes.ed.jp/about/images/symbol.png",
+      "crest_source_url": "https://www.tokoes.ed.jp/about/symbol.html"
     },
     {
       "record_key": "kanagawa-11",
@@ -390,7 +392,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://www.seika-net.ed.jp/school/img/motto/img_motto_04.jpg",
+      "crest_source_url": "https://www.seika-net.ed.jp/school/motto.html"
     },
     {
       "record_key": "kanagawa-17",
@@ -556,7 +560,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://fujisawa.es.nihon-u.ac.jp/wp/wp-content/themes/fujisawa/assets/imgs/about/schoolbadge/img1.webp",
+      "crest_source_url": "https://fujisawa.es.nihon-u.ac.jp/about/schoolbadge"
     }
   ],
   "verified_count": 4,
