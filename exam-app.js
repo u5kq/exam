@@ -2382,7 +2382,7 @@ function compareResearchGroupsFor(s){
  groups.forEach(g=>{const matched=items.filter(x=>classify(String(x[0]||''))===g.name);if(matched.length)result[g.name]=matched.map(x=>'【'+String(x[0])+'】 '+String(x[1])).join('\n')});
  return result;
 }function renderSchoolDatabaseDetails(code,name){
- const school=schools.find(item=>(code&&String(item.schoolCode||'')===String(code))||(!code&&item.name===name));
+ const school=schools.find(item=>code&&(String(item.schoolCode||'')===String(code)||String(item.id)===String(code)))||(!code?schools.find(item=>item.name===name):null);
  if(!school)return '<p class="school-db-no-detail">学校データを確認できませんでした。</p>';
  const basicLabels=['所在地','郵便番号','学校区分','偏差値','男女区分','アクセス','電話番号'];
  const facts=basicLabels.map(label=>({label,value:compareValue(school,label)})).filter(item=>item.value);
