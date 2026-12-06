@@ -284,19 +284,19 @@
       <main class="landing-main">
         <section class="hero">
           <div>
-            <div class="landing-status"><span class="landing-status-dot"></span> HIGH SCHOOL MODE · FIRST</div>
-            <div class="eyebrow">A CLEARER WAY TO PREPARE</div>
-            <h1>受験のすべてを、<span>ひとつの場所に。</span></h1>
-            <p class="hero-copy">高校探し、成績管理、模試の分析、学習計画、出願準備まで。必要な情報と次の一歩を、すっきり整理する受験生のためのワークスペース。</p>
+            <div class="landing-status"><span class="landing-status-dot"></span> JUNIOR · HIGH SCHOOL · UNIVERSITY</div>
+            <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+            <h1>その挑戦に、<span>確かな道しるべを。</span></h1>
+            <p class="hero-copy">中学・高校・大学、それぞれの受験に必要な情報と準備をひとつに。学校選びから学習の記録、入試に向けたスケジュールまで、あなたの次の一歩を支える総合受験プラットフォーム。</p>
             <div class="hero-actions">
               <button class="primary" type="button" data-open-login>Folio IDでログイン <span aria-hidden="true">→</span></button>
               <button class="secondary" type="button" data-demo>デモで試してみる</button>
             </div>
-            <p class="micro-note">ログイン前に機能を確認できます。現在のアカウント機能は動作確認用のデモです。</p>
+            <p class="micro-note">3つの受験モードから、自分に合ったサポートを選べます。高校受験モードを先行公開中です。</p>
           </div>
           <div class="preview mode-preview" aria-label="中学受験・高校受験・大学受験の3つのモード">
             <div class="preview-top"><span>FOLIO.EXAM / THREE MODES</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
-            <div class="mode-preview-head"><span>ONE PLATFORM, THREE PATHS</span><strong>進路に合わせた、受験サポート。</strong><small>必要な情報も、準備の進め方も。それぞれの受験に。</small></div>
+            <div class="mode-preview-head"><span>ONE PLATFORM, THREE PATHS</span><strong>中学・高校・大学の受験を、ひとつの場所から。</strong><small>それぞれの目標に合わせた、情報整理と受験準備を。</small></div>
             <div class="mode-preview-list">
               <div class="mode-preview-item junior"><span class="mode-preview-icon">中</span><span><b>中学受験</b><small>JUNIOR HIGH SCHOOL</small></span><em>リニューアル中</em></div>
               <div class="mode-preview-item highschool"><span class="mode-preview-icon">高</span><span><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行対応</em></div>
@@ -306,9 +306,9 @@
           </div>
         </section>
         <section class="section" id="features">
-          <div class="section-head"><div><div class="eyebrow">ONE WORKSPACE</div><h2>受験に必要な機能を、まとめて。</h2></div><p>情報を探す場所と、記録する場所を分けずに。日々の準備から学校選びまで一続きで管理できます。</p></div>
+          <div class="section-head"><div><div class="eyebrow">ONE WORKSPACE</div><h2>受験の準備を、ひとつにつなぐ。</h2></div><p>学校選び、学習、成績の振り返り、入試日程。受験の段階に合わせて必要な情報を整理できる場所を目指します。</p></div>
           <div class="feature-grid">
-            <article class="feature"><div class="feature-icon">⌕</div><h3>高校データベース</h3><p>地域・学校名・条件から高校を探し、学校ごとの情報を確認。</p><small class="feature-detail">学校検索 · 詳細情報 · 条件絞り込み</small></article>
+            <article class="feature"><div class="feature-icon">⌕</div><h3>学校・進路データベース</h3><p>学校や大学・学部の情報を探し、自分に合った進路を考える。</p><small class="feature-detail">学校検索 · 学部検索 · 条件整理</small></article>
             <article class="feature"><div class="feature-icon">⇄</div><h3>志望校比較</h3><p>気になる学校を並べて、通学や学費などの違いを整理。</p><small class="feature-detail">候補校 · 比較表 · お気に入り</small></article>
             <article class="feature"><div class="feature-icon">∑</div><h3>入試シミュレーター</h3><p>内申や学力検査の条件を入力して、選考の目安を確認。</p><small class="feature-detail">得点入力 · 比率確認 · 条件別試算</small></article>
             <article class="feature"><div class="feature-icon">▤</div><h3>内申・成績管理</h3><p>教科ごとの成績を記録し、学期ごとの変化を把握。</p><small class="feature-detail">教科別記録 · 推移 · 振り返り</small></article>
@@ -541,4 +541,28 @@ style.textContent += `
   #examAuthGate .mode-view[data-mode="university"] .renewal-detail{border-left:3px solid #7256c8}
   #examAuthGate .renewal-foot{padding:12px 14px;background:#f6f6f7;border-radius:11px}
   @media(max-width:680px){#examAuthGate .renewal-details{grid-template-columns:1fr}#examAuthGate .renewal-detail{min-height:0}#examAuthGate .renewal-card{padding:23px 18px}}
+`;
+
+
+/* Brand-level landing refresh: present folio.exam as a three-path platform. */
+style.textContent += `
+  #examAuthGate .hero{grid-template-columns:minmax(0,1.02fr) minmax(330px,.98fr);align-items:center;gap:clamp(32px,5vw,70px);padding-top:clamp(54px,8vw,92px);padding-bottom:76px}
+  #examAuthGate .hero h1{font-size:clamp(39px,5.2vw,64px);line-height:1.28;letter-spacing:-2.6px}
+  #examAuthGate .hero h1 span{color:#263b63!important}
+  #examAuthGate .hero-copy{max-width:560px;font-size:13px;line-height:2.15;color:#666b76}
+  #examAuthGate .landing-status{width:fit-content;max-width:100%;border:1px solid #e4e7ed;background:#f7f8fa;color:#596170}
+  #examAuthGate .landing-status-dot{background:#66758f;box-shadow:0 0 0 3px #edf0f5}
+  #examAuthGate .mode-preview-head{background:linear-gradient(135deg,#172033 0%,#263b63 58%,#344d78 100%)}
+  #examAuthGate .mode-preview-item{transition:transform .18s ease,border-color .18s ease}
+  #examAuthGate .mode-preview-item.junior{border-left:3px solid #16836f}
+  #examAuthGate .mode-preview-item.highschool{border-left:3px solid #315fce}
+  #examAuthGate .mode-preview-item.university{border-left:3px solid #7256c8}
+  #examAuthGate .mode-preview-foot{padding-top:9px;border-top:1px solid #eff0f2}
+  #examAuthGate .section-head p{max-width:360px}
+  @media(max-width:760px){
+    #examAuthGate .hero{grid-template-columns:1fr;padding-top:38px;padding-bottom:48px;gap:30px}
+    #examAuthGate .hero h1{font-size:clamp(36px,9vw,49px);letter-spacing:-1.8px}
+    #examAuthGate .hero-copy{font-size:12px;line-height:2}
+    #examAuthGate .preview.mode-preview{max-width:520px;width:100%;margin:0 auto}
+  }
 `;
