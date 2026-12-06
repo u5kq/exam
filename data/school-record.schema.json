@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "folio.exam school shard record (legacy-compatible)",
+  "description": "A row in school-data/{prefecture}.json. Preserve this 7-column tuple until the app's loader is migrated.",
+  "type": "array",
+  "prefixItems": [
+    {
+      "type": "string",
+      "minLength": 1,
+      "description": "学校名"
+    },
+    {
+      "type": "string",
+      "minLength": 1,
+      "description": "都道府県・市区町村の表示用地域"
+    },
+    {
+      "type": "string",
+      "enum": [
+        "公立",
+        "私立",
+        "国立",
+        "区分未確認"
+      ],
+      "description": "設置者区分"
+    },
+    {
+      "type": "string",
+      "pattern": "^D1[A-Z0-9]+$",
+      "description": "文部科学省 学校コード"
+    },
+    {
+      "type": "string",
+      "minLength": 1,
+      "description": "所在地"
+    },
+    {
+      "const": "D1",
+      "description": "学校種コード：高校"
+    },
+    {
+      "type": "string",
+      "pattern": "^$|^[0-9]{7}$",
+      "description": "郵便番号（ハイフンなし）"
+    }
+  ],
+  "items": false,
+  "minItems": 7,
+  "maxItems": 7
+}
