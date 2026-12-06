@@ -9,7 +9,8 @@ body.exam-mode-highschool{
 body.exam-mode-highschool .app{min-height:100vh;background:var(--fh-paper)!important}
 body.exam-mode-highschool .topbar,
 body.exam-mode-highschool .layout>.sidebar,
-body.exam-mode-highschool #bottomNav,\nbody.exam-mode-highschool .bottomnav,
+body.exam-mode-highschool #bottomNav,
+body.exam-mode-highschool .bottomnav,
 body.exam-mode-highschool #mobileMoreBackdrop,
 body.exam-mode-highschool #mobileMorePanel{display:none!important}
 body.exam-mode-highschool .layout{
@@ -504,4 +505,18 @@ body.exam-mode-highschool .logout-button:hover{
   min-height:34px;padding:0 9px;font-size:10px;
  }
  body.exam-mode-highschool .topbar-actions{gap:6px}
+}
+
+
+/* High school workspace global consistency pass */
+body.exam-mode-highschool .fh-header-button.logout{
+  border-color:#e4e5e7;background:#fff;color:#666a71;
+}
+body.exam-mode-highschool .fh-header-button.logout:hover{
+  border-color:#cfd2d6;background:#f7f7f6;color:#24262b;
+}
+@media(max-width:680px){
+ body.exam-mode-highschool .fh-header-actions{gap:5px}
+ body.exam-mode-highschool .fh-header-button{white-space:nowrap}
+ body.exam-mode-highschool .fh-header-button.logout{padding:0 7px;font-size:9px}
 }
