@@ -438,14 +438,8 @@ async function renderSchoolsAsync(){
   const clubHtml=visibleClubs.length?'<div class="unified-result-clubs">'+visibleClubs.slice(0,12).map(club=>'<span class="unified-result-club">'+esc(club.category)+'：'+esc(club.name)+'</span>').join('')+(visibleClubs.length>12?'<span class="unified-result-club">ほか '+(visibleClubs.length-12)+' 件</span>':'')+'</div>':'';
   const researchMeta=(research.items||[]).length?'個別調査 '+research.items.length+'項目 ・ 出典 '+(research.links||[]).length+'件'+(research.checkedAt?' ・ 確認 '+research.checkedAt:''):'個別調査情報は未登録';
   const official=p.official||(s.url&&/^https:/.test(s.url)?s.url:'');
-  // Reuse the exact per-school data resolver already used by the comparison view.
-  const basicLabels=['所在地','郵便番号','学校区分','偏差値','男女区分','アクセス','電話番号'];
-  const databaseFacts=basicLabels.map(label=>({label,value:compareValue(s,label)})).filter(item=>item.value);
-  const researchGroups=compareResearchGroupsFor(s);
-  const groupOrder=['学科・コース・学び','入試・募集','学費・支援制度','部活動','学校生活・行事','学校の特色・その他'];
-  const researchDetails=groupOrder.filter(group=>researchGroups[group]).map(group=>'<section class="school-db-detail-group"><h4>'+esc(group)+'</h4><p>'+esc(researchGroups[group])+'</p></section>').join('');
-  const basicDetails=databaseFacts.length?'<section class="school-db-detail-group"><h4>基本情報</h4><dl>'+databaseFacts.map(item=>'<div><dt>'+esc(item.label)+'</dt><dd>'+esc(String(item.value))+'</dd></div>').join('')+'</dl></section>':'';
-  const extraDetails=basicDetails||researchDetails?'<details class="school-db-expanded"><summary>学校ごとの登録データを見る <span>'+databaseFacts.length+'項目・'+Object.keys(researchGroups).length+'分野</span></summary><div class="school-db-expanded-body">'+basicDetails+researchDetails+'</div></details>':'<div class="school-db-no-detail">個別データは未登録です。基本情報を確認できます。</div>';
+  // Defer comparison-data extraction until a user expands this school's details.
+  const extraDetails='<details class="school-db-expanded" ontoggle="loadSchoolDatabaseDetails(this,\''+esc(s.schoolCode||'')+'\',\''+esc(s.name||'').replace(/'/g,'&#39;')+'\')"><summary>比較データを使って学校情報を表示 <span>開いて確認</span></summary><div class="school-db-expanded-body"><p class="school-db-no-detail">必要な情報だけ読み込みます。</p></div></details>';
   return '<article class="unified-result-card"><div class="unified-result-top"><label class="school-print-select"><input type="checkbox" data-school-select data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'"> 印刷</label><div class="unified-result-title">'+esc(s.name)+'</div><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+extraDetails+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" data-print-school-code="'+esc(s.schoolCode||'')+'" data-print-school-name="'+esc(s.name||'')+'" onclick="printSchoolSheet(this.dataset.printSchoolCode,this.dataset.printSchoolName)">1校PDF・印刷</button><button class="btn light" type="button" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" onclick="openSchoolDetailByCode(this.dataset.schoolCode,this.dataset.schoolName)">学校詳細を見る</button></div></article>';
  }).join('');
  const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
@@ -2387,7 +2381,25 @@ function compareResearchGroupsFor(s){
  const classify=label=>groups.slice(0,-1).find(g=>g.test.test(label))?.name||groups[groups.length-1].name;
  groups.forEach(g=>{const matched=items.filter(x=>classify(String(x[0]||''))===g.name);if(matched.length)result[g.name]=matched.map(x=>'【'+String(x[0])+'】 '+String(x[1])).join('\n')});
  return result;
-}let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
+}function renderSchoolDatabaseDetails(code,name){
+ const school=schools.find(item=>(code&&String(item.schoolCode||'')===String(code))||(!code&&item.name===name));
+ if(!school)return '<p class="school-db-no-detail">学校データを確認できませんでした。</p>';
+ const basicLabels=['所在地','郵便番号','学校区分','偏差値','男女区分','アクセス','電話番号'];
+ const facts=basicLabels.map(label=>({label,value:compareValue(school,label)})).filter(item=>item.value);
+ const groups=compareResearchGroupsFor(school);
+ const order=['学科・コース・学び','入試・募集','学費・支援制度','部活動','学校生活・行事','学校の特色・その他'];
+ const basic=facts.length?'<section class="school-db-detail-group"><h4>基本情報</h4><dl>'+facts.map(item=>'<div><dt>'+esc(item.label)+'</dt><dd>'+esc(String(item.value))+'</dd></div>').join('')+'</dl></section>':'';
+ const research=order.filter(group=>groups[group]).map(group=>'<section class="school-db-detail-group"><h4>'+esc(group)+'</h4><p>'+esc(groups[group])+'</p></section>').join('');
+ return basic||research?basic+research:'<p class="school-db-no-detail">この学校の個別登録データはまだありません。学校基本情報や公式サイトも確認してください。</p>';
+}
+function loadSchoolDatabaseDetails(details,code,name){
+ if(!details||!details.open||details.dataset.loaded==='true')return;
+ const body=details.querySelector('.school-db-expanded-body');
+ if(!body)return;
+ body.innerHTML=renderSchoolDatabaseDetails(code,name);
+ details.dataset.loaded='true';
+}
+let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
 function getCompareDirectoryIndex(){
  if(compareDirectoryCache&&compareDirectoryCache.schools===schools&&compareDirectoryCache.details===schoolDetails&&compareDirectoryCache.length===schools.length)return compareDirectoryCache.rows;
  const collator=new Intl.Collator('ja');
