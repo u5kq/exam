@@ -12,7 +12,7 @@
     if (!page || page.dataset.fhHomeV3 === 'ready') return;
     if (!document.body.classList.contains('exam-mode-highschool')) return;
 
-    const heading = page.querySelector(':scope > .heading');
+    const eyebrow = page.querySelector(':scope > .eyebrow');\n    const heading = page.querySelector(':scope > .heading');
     const hero = page.querySelector(':scope > .home-hero');
     const launch = page.querySelector(':scope > .home-launch');
     const stats = page.querySelector(':scope > .home-stat-grid');
@@ -45,7 +45,7 @@
     daily.appendChild(dailySummary);
 
     // Move the original nodes; no duplicate IDs and no event handlers are lost.
-    top.append(heading, hero);
+    if (eyebrow) top.appendChild(eyebrow);\n    top.append(heading, hero);
     quick.appendChild(launch);
     metrics.appendChild(stats);
     focus.append(priorityHead, columns[0]);
