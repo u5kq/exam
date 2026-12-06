@@ -4,7 +4,7 @@
 const API='./data/elementary-kanagawa.json';
 const PREFS=[['北海道','hokkaido'],['青森県','aomori'],['岩手県','iwate'],['宮城県','miyagi'],['秋田県','akita'],['山形県','yamagata'],['福島県','fukushima'],['茨城県','ibaraki'],['栃木県','tochigi'],['群馬県','gunma'],['埼玉県','saitama'],['千葉県','chiba'],['東京都','tokyo'],['神奈川県','kanagawa'],['新潟県','niigata'],['富山県','toyama'],['石川県','ishikawa'],['福井県','fukui'],['山梨県','yamanashi'],['長野県','nagano'],['岐阜県','gifu'],['静岡県','shizuoka'],['愛知県','aichi'],['三重県','mie'],['滋賀県','shiga'],['京都府','kyoto'],['大阪府','osaka'],['兵庫県','hyogo'],['奈良県','nara'],['和歌山県','wakayama'],['鳥取県','tottori'],['島根県','shimane'],['岡山県','okayama'],['広島県','hiroshima'],['山口県','yamaguchi'],['徳島県','tokushima'],['香川県','kagawa'],['愛媛県','ehime'],['高知県','kochi'],['福岡県','fukuoka'],['佐賀県','saga'],['長崎県','nagasaki'],['熊本県','kumamoto'],['大分県','oita'],['宮崎県','miyazaki'],['鹿児島県','kagoshima'],['沖縄県','okinawa']];
 const FAV_KEY='folio.exam.elementary.favorites.v1';
-let root=null,meta=null,schools=[],currentPref='',query='',ownership='all',favoritesOnly=false,page=0,activeSchool=null;
+let root=null,meta=null,schools=[],currentPref='',query='',ownership='all',gender='all',admissionsYear='2027',favoritesOnly=false,page=0,activeSchool=null;
 const pageSize=24;
 const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const favs=()=>{try{return new Set(JSON.parse(localStorage.getItem(FAV_KEY)||'[]'));}catch(e){return new Set();}};
@@ -32,7 +32,7 @@ function openPortal(){
  '<header class="elementary-topbar"><button type="button" class="elementary-back" data-elementary-back>← モード選択へ</button><span class="elementary-brand">folio<span>.</span>exam <i>ELEMENTARY</i></span></header>',
  '<main class="elementary-main"><section class="elementary-hero"><p class="elementary-kicker">ELEMENTARY SCHOOL ENTRANCE EXAM</p><h1>小学校受験ができる、<br>学校を探す。</h1><p>小学校受験の募集・選考対象校に絞った学校検索です。まずは神奈川県から掲載を開始します。</p><div class="elementary-hero-meta"><span>神奈川県から公開</span><span>国立・私立</span><span>受験対象校のみ</span></div></section>',
  '<section class="elementary-search-panel"><div class="elementary-section-head"><div><span class="elementary-overline">SCHOOL SEARCH</span><h2>学校を検索</h2></div><span class="elementary-step">01 / FIND</span></div>',
- '<div class="elementary-controls"><label class="elementary-field"><span>都道府県</span><select id="elementaryPrefecture"><option value="">都道府県を選択</option></select></label><label class="elementary-field"><span>学校名・市区町村</span><input id="elementaryQuery" type="search" placeholder="例：横浜市、○○小学校" autocomplete="off"></label><label class="elementary-field"><span>設置者</span><select id="elementaryOwnership"><option value="all">すべて</option><option value="公立">公立</option><option value="私立">私立</option><option value="国立">国立</option></select></label></div>',
+ '<div class="elementary-controls"><label class="elementary-field"><span>都道府県</span><select id="elementaryPrefecture"><option value="">都道府県を選択</option></select></label><label class="elementary-field"><span>学校名・市区町村</span><input id="elementaryQuery" type="search" placeholder="例：横浜市、○○小学校" autocomplete="off"></label><label class="elementary-field"><span>設置者</span><select id="elementaryOwnership"><option value="all">すべて</option><option value="私立">私立</option><option value="国立">国立</option></select></label><label class="elementary-field"><span>共学区分</span><select id="elementaryGender"><option value="all">すべて</option><option value="共学">共学</option><option value="男子">男子校</option><option value="女子">女子校</option><option value="非公表">非公表</option></select></label><label class="elementary-field"><span>入試年度</span><select id="elementaryYear"><option value="2027">2027年度</option></select></label></div>',
  '<div class="elementary-filter-row"><label class="elementary-fav-filter"><input id="elementaryFavoritesOnly" type="checkbox"><span>お気に入りのみ</span></label><span id="elementaryResultCount" class="elementary-result-count">都道府県を選択すると学校一覧を表示します。</span></div>',
  '<div id="elementaryStatus" class="elementary-status" role="status">都道府県を選択してください。選択した地域のデータだけを読み込みます。</div><div id="elementaryResults" class="elementary-results" aria-live="polite"></div><div class="elementary-pagination" id="elementaryPagination"></div></section>',
  '<section class="elementary-data-note"><div class="elementary-note-mark">DATA / SCOPE</div><h2>掲載対象と確認状況</h2><p>小学校受験の対象校として掲載されている学校を収録しています。一般の公立小学校は検索結果に含めません。</p><p>初期リストは受験情報サイトの2027年度掲載情報を基に整理しています。学校ごとの公式募集要項との照合が完了するまでは「公式確認済み」とは表示しません。出願前には必ず学校公式サイトの最新募集要項をご確認ください。</p><p class="elementary-attribution">掲載数は初期整理段階の23校です。募集方式・募集有無は年度により変更される場合があります。</p><a href="https://sakupass.ojyuken-helper.com/schools/kanagawa/" target="_blank" rel="noopener noreferrer">神奈川県の小学校受験日程一覧 ↗</a><a href="https://ojuken-susume.com/area/kanagawa/" target="_blank" rel="noopener noreferrer">神奈川県の受験校・出願情報 ↗</a><a href="https://www.inter-edu.com/special/ps-list/" target="_blank" rel="noopener noreferrer">私立小学校一覧 ↗</a></section></main>',
@@ -44,6 +44,8 @@ function openPortal(){
  pref.addEventListener('change',()=>loadPref(pref.value));
  root.querySelector('#elementaryQuery').addEventListener('input',e=>{query=e.target.value;page=0;render();});
  root.querySelector('#elementaryOwnership').addEventListener('change',e=>{ownership=e.target.value;page=0;render();});
+ root.querySelector('#elementaryGender').addEventListener('change',e=>{gender=e.target.value;page=0;render();});
+ root.querySelector('#elementaryYear').addEventListener('change',e=>{admissionsYear=e.target.value;page=0;render();});
  root.querySelector('#elementaryFavoritesOnly').addEventListener('change',e=>{favoritesOnly=e.target.checked;page=0;render();});
  root.addEventListener('click',handleClick);
  pref.value='kanagawa';
@@ -53,7 +55,7 @@ function openPortal(){
 function status(message,state){const n=root&&root.querySelector('#elementaryStatus');if(n){n.textContent=message;n.dataset.state=state||'ready';}}
 async function loadMeta(){
  meta={school_count:23,prefecture:'神奈川県',generated_at:'2026-12-06'};
- root.querySelector('.elementary-hero-meta').innerHTML='<span>神奈川県 23校</span><span>国立・私立</span><span>公式情報照合中</span>';
+ root.querySelector('.elementary-hero-meta').innerHTML='<span>神奈川県 23校</span><span>公式確認済み 3校</span><span>2027年度</span>';
  status('神奈川県の小学校受験対象校を掲載しています。','ready');
 }
 async function loadPref(slug){
@@ -77,6 +79,8 @@ function filtered(){
  const favorites=favs(),needle=norm(query.trim());
  return schools.filter(s=>{
   if(ownership!=='all'&&s.ownership!==ownership)return false;
+  if(gender!=='all'&&s.gender!==gender)return false;
+  if(admissionsYear&&String(s.admissions_year||'')!==admissionsYear)return false;
   if(favoritesOnly&&!favorites.has(s.record_key))return false;
   return !needle||[s.name,s.prefecture,s.city,s.address,s.school_code].some(v=>norm(v).includes(needle));
  });
@@ -94,9 +98,10 @@ function render(){
   head.append(node('h3','',s.name||'名称未登録'),node('span','elementary-owner',s.ownership||'設置者区分未確認'));
   const loc=node('p','elementary-school-location',[s.prefecture,s.city,s.gender].filter(Boolean).join(' · ')||'所在地情報なし');
   const addr=node('p','elementary-school-address',s.admissions_status||'募集情報は公式確認中');
+  const verification=node('span','elementary-verification',s.verification==='official'?'公式確認済み':'公式確認中');
   const actions=node('div','elementary-card-actions'),detail=node('button','elementary-card-detail','基本情報を見る'),favorite=node('button','elementary-card-favorite',favs().has(s.record_key)?'★ 保存済み':'☆ お気に入り');
   detail.type='button';detail.dataset.schoolKey=s.record_key;favorite.type='button';favorite.dataset.favoriteKey=s.record_key;
-  actions.append(detail,favorite);card.append(head,loc,addr,actions);list.append(card);
+  actions.append(detail,favorite);card.append(head,loc,verification,addr,actions);list.append(card);
  });
  if(max>0){
   const prev=node('button','elementary-page-button','前へ'),label=node('span','elementary-page-label',(page+1)+' / '+(max+1)),next=node('button','elementary-page-button','次へ');
@@ -106,9 +111,10 @@ function render(){
 function showDetail(s){
  activeSchool=s;const back=root.querySelector('#elementaryDetailBackdrop'),title=root.querySelector('#elementaryDetailTitle'),body=root.querySelector('#elementaryDetailBody');
  title.textContent=s.name||'名称未登録';body.replaceChildren();
- const rows=[['都道府県',s.prefecture||'未確認'],['所在地',s.city||'未確認'],['設置者',s.ownership||'未確認'],['校種',s.type||'小学校受験対象校'],['校風区分',s.gender||'未確認'],['募集情報',s.admissions_status||'公式確認中'],['確認状態',s.verification==='official'?'学校公式情報で確認済み':'公式募集要項との照合が必要']];
+ const rows=[['入試年度',s.admissions_year?s.admissions_year+'年度':'未確認'],['都道府県',s.prefecture||'未確認'],['所在地',s.city||'未確認'],['設置者',s.ownership||'未確認'],['共学区分',s.gender||'未確認'],['募集人数',s.recruitment||'未確認'],['出願期間',s.application_period||'未確認'],['考査日',s.exam_date||'未確認'],['選考方法',s.selection_method||'未確認'],['検定料',s.exam_fee||'未確認'],['学費',s.tuition||'公式情報を確認中'],['募集情報',s.admissions_status||'公式確認中'],['確認状態',s.verification==='official'?'学校公式情報で確認済み':'公式募集要項との照合が必要'],['最終確認日',s.verified_at||'未確認']];
  rows.forEach(pair=>{const row=node('div','elementary-detail-row');row.append(node('span','',pair[0]),node('strong','',pair[1]));body.append(row);});
  body.append(node('p','elementary-detail-note','この学校は受験情報の掲載対象校として収録しています。募集学年・募集有無・出願資格・試験日程は年度ごとに変わるため、必ず学校公式サイトの最新募集要項で確認してください。'));
+ if(s.official_url){const official=node('a','elementary-map-link','学校公式サイト・募集要項を確認 ↗');official.href=s.official_url;official.target='_blank';official.rel='noopener noreferrer';body.append(official);}
  if(s.city){const map=node('a','elementary-map-link','所在地を地図で確認 ↗');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.city+' 神奈川県');map.target='_blank';map.rel='noopener noreferrer';body.append(map);}
  const f=node('button','elementary-detail-favorite',favs().has(s.record_key)?'★ お気に入りから削除':'☆ お気に入りに追加');f.type='button';f.dataset.favoriteKey=s.record_key;body.append(f);back.hidden=false;
 }
