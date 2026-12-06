@@ -1428,3 +1428,144 @@ td,th{padding:12px 13px!important;border-color:#e2e3e6!important}
  .small,.muted,.sub,.notice,.field label{color:#333!important}
  .panel,.card,.field input,.field select{border-color:#aaa!important}
 }
+
+
+/* PHASE 6 — consistent type, readable contrast and calmer layout */
+:root{
+  --ink:#191a1d!important;
+  --muted:#555a63!important;
+  --line:#dedfe3!important;
+  --paper:#f7f7f8!important;
+  --white:#fff!important;
+  --accent:#202124!important;
+  --soft:#eeeeef!important;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif!important;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,button,input,select,textarea{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif!important;
+}
+body{
+  background:#f7f7f8!important;
+  color:#202124!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+  -webkit-font-smoothing:antialiased;
+}
+.page{min-width:0;color:#202124}
+.page>.heading{gap:14px;margin:8px 0 22px}
+.page>.heading h1{font-size:clamp(25px,2.7vw,34px)!important;line-height:1.35!important;letter-spacing:-.035em!important}
+.page>.heading .sub{max-width:58em;font-size:13px!important;line-height:1.85!important;color:#555a63!important}
+.eyebrow{font-size:11px!important;line-height:1.6!important;letter-spacing:1.15px!important;color:#555a63!important}
+.section-title{font-size:16px!important;line-height:1.55!important;color:#202124!important}
+.panel,.card{
+  border-color:#dedfe3!important;
+  box-shadow:0 2px 10px rgba(20,22,28,.035)!important;
+}
+.panel{border-radius:16px!important}
+.card{border-radius:14px!important}
+.small,.muted,.metric-hint{
+  color:#555a63!important;
+  font-size:13px!important;
+  line-height:1.8!important;
+}
+.metric-label{font-size:13px!important;line-height:1.6!important;color:#555a63!important}
+.metric{color:#17191d!important;line-height:1.25!important}
+.item{font-size:13px!important;line-height:1.75!important;border-color:#e4e5e8!important}
+.tag{color:#41464e!important;background:#ededee!important;font-size:11px!important;line-height:1.5!important}
+.notice{color:#484d55!important;background:#f2f2f3!important;border-color:#dedfe3!important;font-size:12px!important;line-height:1.85!important}
+.fieldrow{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important;
+  align-items:end!important;
+  gap:12px!important;
+}
+.field{min-width:0!important;gap:7px!important}
+.field label{
+  display:block!important;
+  color:#41464e!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:1.55!important;
+}
+.field input,.field select,.field textarea{
+  width:100%!important;
+  min-width:0!important;
+  min-height:46px!important;
+  padding:11px 12px!important;
+  border:1px solid #cfd2d7!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#202124!important;
+  font-size:15px!important;
+  line-height:1.5!important;
+}
+input::placeholder,textarea::placeholder{color:#747982!important;opacity:1!important}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:3px solid #e3e5e8!important;
+  outline-offset:1px!important;
+  border-color:#676c75!important;
+}
+.btn,button{
+  line-height:1.45!important;
+}
+.btn{min-height:44px!important;border-radius:10px!important;font-size:13px!important}
+button:disabled{opacity:.68!important;cursor:not-allowed!important}
+table{font-size:13px!important;line-height:1.7!important}
+th{color:#41464e!important;background:#f0f0f1!important;font-size:12px!important}
+td,th{padding:12px 13px!important;border-color:#e1e2e5!important}
+.empty{font-size:13px!important;line-height:1.85!important;color:#555a63!important}
+.navlabel{font-size:10px!important;letter-spacing:1.2px!important;color:#666b74!important}
+.nav button{font-size:13px!important;line-height:1.55!important;min-height:44px!important;color:#41464e!important}
+.nav button.active{color:#17191d!important;background:#ededee!important}
+.topnote{font-size:12px!important;color:#555a63!important}
+.brand{color:#17191d!important}
+:focus-visible{outline:3px solid #5c626c!important;outline-offset:3px!important}
+#bottomNav button,.bottomnav button{font-size:11px!important}
+#examAuthGate .mode-heading p,
+#examAuthGate .mode-card .mode-desc{color:#50555e!important;font-size:13px!important;line-height:1.85!important}
+#examAuthGate .mode-card .mode-en{color:#5d626b!important;font-size:11px!important}
+#examAuthGate .mode-card .mode-name{color:#17191d!important;font-size:20px!important}
+#examAuthGate .mode-card .mode-status{color:#343840!important;font-size:12px!important}
+#examAuthGate .mode-card .mode-status.renewal{color:#555a63!important}
+/* White text remains white on the intentionally dark dashboard/detail cards. */
+#page-home .home-hero .small,
+#page-home .home-hero .muted,
+#page-home .home-hero .metric-hint,
+#page-home .mission-focus .small,
+#page-home .mission-focus .muted,
+#page-home .mission-focus .metric-hint,
+#page-school-detail .school-detail-hero .small,
+#page-school-detail .school-detail-hero .muted,
+.hero-panel .small,.hero-panel .muted{
+  color:#e2e3e6!important;
+}
+#page-home .home-hero .hero-caption{color:#d0d1d5!important}
+#page-home .mission-focus{color:#fff!important}
+#page-home .mission-focus .focus-caption,
+#page-home .mission-focus .focus-today{color:#e2e3e6!important}
+@media(max-width:760px){
+  body{font-size:14px!important}
+  .page>.heading{margin:5px 0 17px}
+  .page>.heading h1{font-size:24px!important;line-height:1.4!important}
+  .page>.heading .sub{font-size:13px!important}
+  .fieldrow{grid-template-columns:1fr!important;gap:10px!important}
+  .field label{font-size:13px!important}
+  .field input,.field select,.field textarea{font-size:16px!important;min-height:48px!important}
+  .panel{padding:15px!important;border-radius:14px!important}
+  .card{padding:14px!important;border-radius:13px!important}
+  .section-title{font-size:15px!important}
+  .small,.muted,.metric-hint{font-size:12px!important}
+  table{font-size:12px!important}
+  th{font-size:11px!important}
+  td,th{padding:10px!important}
+}
+@media(max-width:420px){
+  #page-home .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page-home .home-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .school-card h3{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
