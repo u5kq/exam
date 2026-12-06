@@ -350,14 +350,14 @@
       <div class="mode-shell">
         <button class="mode-back" type="button" data-mode-back="landing">← 紹介ページへ戻る</button>
         <div id="examModeChooser">
-          <div class="mode-heading"><div class="eyebrow">CHOOSE YOUR EXAM MODE</div><h2 id="examModeTitle">受験モードを選択</h2><p>目指す進路に合わせて、利用する受験サポートを選択してください。</p><div class="mode-intro"><span>高校受験：先行対応</span><span>中学・大学受験：リニューアル中</span></div></div>
+          <div class="mode-heading"><div class="eyebrow">CHOOSE YOUR EXAM MODE</div><h2 id="examModeTitle">受験モードを選択</h2><p>目指す進路に合わせて、利用する受験サポートを選択してください。</p><div class="mode-intro"><span>中学受験</span><span>高校受験：先行対応</span><span>大学受験</span></div></div>
           <div class="mode-grid">
-            <button class="mode-card" type="button" data-mode="junior"><span class="mode-icon">中</span><span class="mode-en">JUNIOR HIGH SCHOOL</span><span class="mode-name">中学受験</span><span class="mode-desc">中学校選びから入試準備までをサポートするサービス。</span><span class="mode-status renewal">リニューアル中</span></button>
+            <button class="mode-card" type="button" data-mode="junior"><span class="mode-icon">中</span><span class="mode-en">JUNIOR HIGH SCHOOL</span><span class="mode-name">中学受験</span><span class="mode-desc">志望校探し・学校比較・入試日程・学習計画・受験準備を一つに。小学生とご家族の学校選びを支える構想です。</span><span class="mode-status renewal">リニューアル中</span></button>
             <button class="mode-card" type="button" data-mode="highschool"><span class="mode-icon">高</span><span class="mode-en">HIGH SCHOOL</span><span class="mode-name">高校受験</span><span class="mode-desc">高校検索・成績分析・過去問・学習管理・志望校対策。</span><span class="mode-status">メインサービス</span></button>
-            <button class="mode-card" type="button" data-mode="university"><span class="mode-icon">大</span><span class="mode-en">UNIVERSITY</span><span class="mode-name">大学受験</span><span class="mode-desc">大学・学部選びから模試・出願準備までをサポート。</span><span class="mode-status renewal">リニューアル中</span></button>
+            <button class="mode-card" type="button" data-mode="university"><span class="mode-icon">大</span><span class="mode-en">UNIVERSITY</span><span class="mode-name">大学受験</span><span class="mode-desc">大学・学部・入試方式の比較から、模試分析・科目別学習・出願スケジュールまで。高校生の進路選択を支える構想です。</span><span class="mode-status renewal">リニューアル中</span></button>
           </div>
         </div>
-        <div class="renewal-card" id="examRenewalView" hidden><div class="renewal-mark">E</div><span class="renewal-label">RENEWAL IN PROGRESS</span><h2 id="examRenewalTitle">現在リニューアル中です。</h2><p id="examRenewalCopy">より充実した受験支援サービスを提供するため、現在準備を進めています。</p><div class="renewal-details" id="examRenewalDetails"></div><p class="renewal-foot">このモードは現在ご利用いただけません。掲載内容は今後の構想であり、提供開始時期や機能は確定していません。</p><button class="primary" type="button" data-mode-back="chooser">受験モード選択へ戻る</button></div>
+        <div class="renewal-card" id="examRenewalView" hidden><div class="renewal-mark">E</div><span class="renewal-label">RENEWAL IN PROGRESS</span><h2 id="examRenewalTitle">現在リニューアル中です。</h2><p id="examRenewalCopy">より充実した受験支援サービスを提供するため、現在準備を進めています。</p><div class="renewal-details" id="examRenewalDetails"></div><p class="renewal-foot">上記は開発に向けた構想・予定機能です。現在は利用できず、掲載機能・データ範囲・提供開始時期は確定していません。</p><button class="primary" type="button" data-mode-back="chooser">受験モード選択へ戻る</button></div>
       </div>
     </section>
     <section class="login-view" id="examLoginView" aria-labelledby="examLoginTitle">
@@ -392,7 +392,7 @@
   const showModeChooser=()=>{landing.hidden=true;modeView.hidden=false;modeView.dataset.mode='';modeChooser.hidden=false;renewalView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true};
   const showLogin=()=>{landing.hidden=true;modeView.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true;setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),40)};
   const showLanding=()=>{landing.hidden=false;modeView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examAuthError').textContent=''};
-  const showRenewal=(mode)=>{modeView.dataset.mode=mode;modeChooser.hidden=true;renewalView.hidden=false;const junior=mode==='junior';const label=junior?'中学受験':'大学受験';gate.querySelector('#examRenewalTitle').textContent=label+'モードはリニューアル中です。';gate.querySelector('#examRenewalCopy').textContent=junior?'中学校情報の検索から、入試準備・学習管理までを一つにつなぐサービスを構想しています。':'大学・学部選びから、模試分析・学習計画・出願準備までを支えるサービスを構想しています。';const items=junior?[['学校情報','中学校の特色・募集情報を整理'],['入試準備','入試日程・出願準備の管理'],['学習サポート','教科別の学習記録・計画'],['学校比較','候補校の条件や情報を比較']]:[['大学・学部検索','大学・学部・入試方式の情報整理'],['模試・成績管理','模試結果や教科別の推移を記録'],['学習計画','目標に合わせた学習タスク管理'],['出願準備','入試日程・必要書類のチェック']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
+  const showRenewal=(mode)=>{modeView.dataset.mode=mode;modeChooser.hidden=true;renewalView.hidden=false;const junior=mode==='junior';const label=junior?'中学受験':'大学受験';gate.querySelector('#examRenewalTitle').textContent=junior?'学校選びから、受験当日まで。':'大学選びから、合格後の進路まで。';gate.querySelector('#examRenewalCopy').textContent=junior?'中学受験に向けた情報収集は、学校ごとの違いや入試方式、学習の進み具合など、考えることがたくさんあります。学校選びと日々の準備を一つの場所で整理し、ご本人とご家族が落ち着いて次の一歩を考えられるサービスを目指します。':'大学受験では、大学・学部・学科・入試方式の組み合わせが多く、情報の整理と長期的な計画が重要です。志望校の比較から模試の振り返り、科目別の学習、出願までをつなぎ、自分に合った進路を考え続けられるサービスを目指します。';const items=junior?[['学校データベース','国立・公立・私立の中学校を地域や学校名、特色などから探す'],['学校プロフィール','教育方針、校風、通学、募集要項、説明会などを一校ずつ確認'],['志望校リスト・比較','気になる学校を保存し、入試日程や通学条件、学びの特色を比較'],['入試カレンダー','説明会、文化祭、出願、試験、発表などの予定をまとめて管理'],['学習・成績記録','教科ごとの学習時間やテスト結果、苦手分野、目標を記録'],['受験準備チェック','出願書類、提出期限、当日の持ち物などを段階ごとに整理']]:[['大学・学部データベース','大学・学部・学科を地域、分野、設置区分などから検索'],['入試方式の比較','一般選抜、学校推薦型、総合型などの方式や科目・条件を整理'],['志望校ポートフォリオ','大学・学部ごとの候補、優先度、検討理由、必要条件を一覧化'],['模試・成績分析','模試結果や科目別の推移を記録し、伸ばしたい分野を見える化'],['科目別学習プラン','目標日から逆算して、教科・単元・過去問演習の計画を管理'],['出願・受験カレンダー','出願期間、試験日、合格発表、手続期限をまとめて確認']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
   gate.addEventListener('click',(event)=>{
     const target=event.target.closest('button');
     if(!target)return;
@@ -517,4 +517,28 @@ style.textContent += `
     #examAuthGate .mode-preview-icon{width:33px;height:33px}
     #examAuthGate .mode-preview-item em{font-size:7px;padding:5px 7px}
   }
+`;
+
+
+/* Richer preview of planned junior and university exam workspaces. */
+style.textContent += `
+  #examAuthGate .mode-card[data-mode="junior"] .mode-icon{background:#eaf7f3;color:#16836f}
+  #examAuthGate .mode-card[data-mode="university"] .mode-icon{background:#f2effb;color:#7256c8}
+  #examAuthGate .mode-view[data-mode="junior"] .renewal-mark{background:#16836f}
+  #examAuthGate .mode-view[data-mode="university"] .renewal-mark{background:#7256c8}
+  #examAuthGate .mode-view[data-mode="junior"] .renewal-label{background:#eaf7f3;color:#16836f}
+  #examAuthGate .mode-view[data-mode="university"] .renewal-label{background:#f2effb;color:#7256c8}
+  #examAuthGate .renewal-card{max-width:720px;text-align:left}
+  #examAuthGate .renewal-card .renewal-mark{margin-left:0}
+  #examAuthGate .renewal-card .renewal-label{margin-bottom:4px}
+  #examAuthGate .renewal-card h2{margin:13px 0 10px}
+  #examAuthGate .renewal-card>p:not(.renewal-foot){font-size:12px;line-height:2.05;max-width:630px}
+  #examAuthGate .renewal-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+  #examAuthGate .renewal-detail{padding:15px;min-height:94px;background:#fff}
+  #examAuthGate .renewal-detail b{font-size:12px}
+  #examAuthGate .renewal-detail span{font-size:10px;line-height:1.8}
+  #examAuthGate .mode-view[data-mode="junior"] .renewal-detail{border-left:3px solid #16836f}
+  #examAuthGate .mode-view[data-mode="university"] .renewal-detail{border-left:3px solid #7256c8}
+  #examAuthGate .renewal-foot{padding:12px 14px;background:#f6f6f7;border-radius:11px}
+  @media(max-width:680px){#examAuthGate .renewal-details{grid-template-columns:1fr}#examAuthGate .renewal-detail{min-height:0}#examAuthGate .renewal-card{padding:23px 18px}}
 `;
