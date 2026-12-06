@@ -1,0 +1,19 @@
+{
+  "title": "folio.exam 小学校基礎データソース",
+  "source": "Manabi Map 小学校 基本情報データセット",
+  "source_url": "https://school.manabi-map.app/data/",
+  "metadata_url": "https://school.manabi-map.app/api/v1/primary/dataset.json",
+  "prefecture_data_url_template": "https://school.manabi-map.app/api/v1/primary/schools/{prefecture}.json",
+  "generated_at": "2026-11-07T02:47:47Z",
+  "school_count": 18683,
+  "prefecture_count": 47,
+  "license": "CC BY 4.0",
+  "source_attribution": "文部科学省 学校コード一覧（令和8年5月1日時点・暫定版）、国土交通省国土数値情報 学校データ（2023年度）を加工して作成（Manabi Map・https://school.manabi-map.app/data/）。",
+  "scope_note": "小学校および義務教育学校等を含む基礎データ。小学校受験の募集対象校だけを示すものではない。",
+  "limitations": [
+    "教育方針・募集要項・入試日程・公式サイトはデータセットに含まれない。",
+    "所在地の位置情報は国土数値情報2023年度の地点であり、現在の校地・入口を保証しない。",
+    "学校名・住所等は各学校・自治体の公式情報で確認する。"
+  ],
+  "loading_strategy": "都道府県ごとに必要なJSONだけを取得し、全国18,683件を一括ダウンロードしない。"
+}
