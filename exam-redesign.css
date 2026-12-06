@@ -791,3 +791,13 @@ body.exam-mode-highschool #page-home .home-privacy{font-size:11px;line-height:1.
  body.exam-mode-highschool #page-home .home-stat,
  body.exam-mode-highschool #page-home .home-quick-grid button{transition:none!important}
 }
+
+/* Correct direct-child targeting for dashboard grid placement */
+body.exam-mode-highschool #page-home>.home-section-head{grid-area:nexthead}
+body.exam-mode-highschool #page-home>.home-columns:nth-child(7){grid-area:tasks}
+body.exam-mode-highschool #page-home>.home-columns:nth-child(8){grid-area:insights}
+@media(max-width:700px){
+ body.exam-mode-highschool #page-home>.home-section-head{order:5}
+ body.exam-mode-highschool #page-home>.home-columns:nth-child(7){order:6}
+ body.exam-mode-highschool #page-home>.home-columns:nth-child(8){order:7}
+}
