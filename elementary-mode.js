@@ -1,7 +1,7 @@
 /* folio.exam elementary school directory — region-sharded public search */
 (() => {
 'use strict';
-const API='https://school.manabi-map.app/api/v1/primary';
+const API='./data/elementary-kanagawa.json';
 const PREFS=[['北海道','hokkaido'],['青森県','aomori'],['岩手県','iwate'],['宮城県','miyagi'],['秋田県','akita'],['山形県','yamagata'],['福島県','fukushima'],['茨城県','ibaraki'],['栃木県','tochigi'],['群馬県','gunma'],['埼玉県','saitama'],['千葉県','chiba'],['東京都','tokyo'],['神奈川県','kanagawa'],['新潟県','niigata'],['富山県','toyama'],['石川県','ishikawa'],['福井県','fukui'],['山梨県','yamanashi'],['長野県','nagano'],['岐阜県','gifu'],['静岡県','shizuoka'],['愛知県','aichi'],['三重県','mie'],['滋賀県','shiga'],['京都府','kyoto'],['大阪府','osaka'],['兵庫県','hyogo'],['奈良県','nara'],['和歌山県','wakayama'],['鳥取県','tottori'],['島根県','shimane'],['岡山県','okayama'],['広島県','hiroshima'],['山口県','yamaguchi'],['徳島県','tokushima'],['香川県','kagawa'],['愛媛県','ehime'],['高知県','kochi'],['福岡県','fukuoka'],['佐賀県','saga'],['長崎県','nagasaki'],['熊本県','kumamoto'],['大分県','oita'],['宮崎県','miyazaki'],['鹿児島県','kagoshima'],['沖縄県','okinawa']];
 const FAV_KEY='folio.exam.elementary.favorites.v1';
 let root=null,meta=null,schools=[],currentPref='',query='',ownership='all',favoritesOnly=false,page=0,activeSchool=null;
@@ -30,12 +30,12 @@ function openPortal(){
  root=node('section','elementary-portal');root.id='elementaryDirectoryPortal';root.setAttribute('aria-label','小学校検索');
  root.innerHTML=[
  '<header class="elementary-topbar"><button type="button" class="elementary-back" data-elementary-back>← モード選択へ</button><span class="elementary-brand">folio<span>.</span>exam <i>ELEMENTARY</i></span></header>',
- '<main class="elementary-main"><section class="elementary-hero"><p class="elementary-kicker">ELEMENTARY SCHOOL DIRECTORY</p><h1>小学校を、<br>地域から探す。</h1><p>全国の小学校の基本情報を検索できます。まず都道府県を選択してください。</p><div class="elementary-hero-meta"><span>47都道府県</span><span>地域別に読み込み</span><span>基本情報検索</span></div></section>',
+ '<main class="elementary-main"><section class="elementary-hero"><p class="elementary-kicker">ELEMENTARY SCHOOL ENTRANCE EXAM</p><h1>小学校受験ができる、<br>学校を探す。</h1><p>小学校受験の募集・選考対象校に絞った学校検索です。まずは神奈川県から掲載を開始します。</p><div class="elementary-hero-meta"><span>神奈川県から公開</span><span>国立・私立</span><span>受験対象校のみ</span></div></section>',
  '<section class="elementary-search-panel"><div class="elementary-section-head"><div><span class="elementary-overline">SCHOOL SEARCH</span><h2>学校を検索</h2></div><span class="elementary-step">01 / FIND</span></div>',
  '<div class="elementary-controls"><label class="elementary-field"><span>都道府県</span><select id="elementaryPrefecture"><option value="">都道府県を選択</option></select></label><label class="elementary-field"><span>学校名・市区町村</span><input id="elementaryQuery" type="search" placeholder="例：横浜市、○○小学校" autocomplete="off"></label><label class="elementary-field"><span>設置者</span><select id="elementaryOwnership"><option value="all">すべて</option><option value="公立">公立</option><option value="私立">私立</option><option value="国立">国立</option></select></label></div>',
  '<div class="elementary-filter-row"><label class="elementary-fav-filter"><input id="elementaryFavoritesOnly" type="checkbox"><span>お気に入りのみ</span></label><span id="elementaryResultCount" class="elementary-result-count">都道府県を選択すると学校一覧を表示します。</span></div>',
  '<div id="elementaryStatus" class="elementary-status" role="status">都道府県を選択してください。選択した地域のデータだけを読み込みます。</div><div id="elementaryResults" class="elementary-results" aria-live="polite"></div><div class="elementary-pagination" id="elementaryPagination"></div></section>',
- '<section class="elementary-data-note"><div class="elementary-note-mark">DATA / SOURCE</div><h2>掲載データについて</h2><p>学校名・所在地などの基礎情報を掲載しています。全国の小学校に加え、義務教育学校などを含むデータセットです。小学校受験の募集対象校だけを示す一覧ではありません。</p><p>教育方針・募集要項・入試日程・公式サイトなどは、現在このデータに含まれていません。学校ごとの公式資料を確認できた情報から順次追加します。</p><p class="elementary-attribution">出典：文部科学省「学校コード一覧」（2026年5月1日時点・暫定版）、国土交通省「国土数値情報 学校データ」（2023年度）。データ加工：Manabi Map。ライセンス：CC BY 4.0。</p><a href="https://school.manabi-map.app/data/" target="_blank" rel="noopener noreferrer">データセット・ライセンス・更新情報 ↗</a><a href="https://www.mext.go.jp/b_menu/toukei/mext_01087.html" target="_blank" rel="noopener noreferrer">文部科学省：学校コード一覧 ↗</a></section></main>',
+ '<section class="elementary-data-note"><div class="elementary-note-mark">DATA / SCOPE</div><h2>掲載対象と確認状況</h2><p>小学校受験の対象校として掲載されている学校を収録しています。一般の公立小学校は検索結果に含めません。</p><p>初期リストは受験情報サイトの2027年度掲載情報を基に整理しています。学校ごとの公式募集要項との照合が完了するまでは「公式確認済み」とは表示しません。出願前には必ず学校公式サイトの最新募集要項をご確認ください。</p><p class="elementary-attribution">掲載数は初期整理段階の23校です。募集方式・募集有無は年度により変更される場合があります。</p><a href="https://sakupass.ojyuken-helper.com/schools/kanagawa/" target="_blank" rel="noopener noreferrer">神奈川県の小学校受験日程一覧 ↗</a><a href="https://ojuken-susume.com/area/kanagawa/" target="_blank" rel="noopener noreferrer">神奈川県の受験校・出願情報 ↗</a><a href="https://www.inter-edu.com/special/ps-list/" target="_blank" rel="noopener noreferrer">私立小学校一覧 ↗</a></section></main>',
  '<div class="elementary-detail-backdrop" id="elementaryDetailBackdrop" hidden><section class="elementary-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="elementaryDetailTitle"><button type="button" class="elementary-detail-close" data-close-detail aria-label="閉じる">×</button><span class="elementary-overline">SCHOOL PROFILE / BASIC DATA</span><h2 id="elementaryDetailTitle"></h2><div id="elementaryDetailBody"></div></section></div>'
  ].join('');
  gate.append(root);
@@ -50,27 +50,23 @@ function openPortal(){
 }
 function status(message,state){const n=root&&root.querySelector('#elementaryStatus');if(n){n.textContent=message;n.dataset.state=state||'ready';}}
 async function loadMeta(){
- status('全国データの情報を確認しています…','loading');
- try{
-  const r=await fetch(API+'/dataset.json',{cache:'no-cache'});if(!r.ok)throw Error('metadata');
-  meta=await r.json();
-  const count=Number(meta.school_count||0).toLocaleString('ja-JP');
-  root.querySelector('.elementary-hero-meta').innerHTML='<span>全国 '+count+' 校</span><span>47都道府県</span><span>地域別に読み込み</span>';
-  status('都道府県を選択すると、その地域のデータだけを読み込みます。','ready');
- }catch(e){status('全国データの概要を取得できませんでした。都道府県を選んで再試行してください。','error');}
+ meta={school_count:23,prefecture:'神奈川県',generated_at:'2026-12-06'};
+ root.querySelector('.elementary-hero-meta').innerHTML='<span>神奈川県 23校</span><span>国立・私立</span><span>公式情報照合中</span>';
+ status('神奈川県の小学校受験対象校を掲載しています。','ready');
 }
 async function loadPref(slug){
  currentPref=slug;schools=[];page=0;
  root.querySelector('#elementaryResults').replaceChildren();root.querySelector('#elementaryPagination').replaceChildren();
  root.querySelector('#elementaryResultCount').textContent=slug?'読み込み中':'検索対象の地域を選択してください';
- if(!slug){status('都道府県を選択してください。選択した地域のデータだけを読み込みます。','ready');return;}
- status(prefName(slug)+'の学校データを読み込んでいます…','loading');
+ if(!slug){status('神奈川県を選択してください。現在は神奈川県の受験対象校から掲載しています。','ready');return;}
+ if(slug!=='kanagawa'){status('現在は神奈川県版を先行公開しています。他都道府県は対象校の確認後に追加します。','ready');root.querySelector('#elementaryResultCount').textContent='掲載準備中';return;}
+ status('神奈川県の受験対象校を読み込んでいます…','loading');
  try{
-  const r=await fetch(API+'/schools/'+encodeURIComponent(slug)+'.json',{cache:'force-cache'});if(!r.ok)throw Error('schools');
+  const r=await fetch(API,{cache:'no-cache'});if(!r.ok)throw Error('schools');
   const payload=await r.json();if(!Array.isArray(payload.schools))throw Error('invalid data');
-  schools=payload.schools;status(prefName(slug)+'のデータを読み込みました。学校名や市区町村で検索できます。','ready');render();
+  meta=payload;schools=payload.schools;status('神奈川県の受験対象校 '+schools.length+' 校を表示しています。','ready');render();
  }catch(e){
-  status(prefName(slug)+'のデータを読み込めませんでした。通信状況を確認して、もう一度お試しください。','error');
+  status('学校データを読み込めませんでした。通信状況を確認して、もう一度お試しください。','error');
   root.querySelector('#elementaryResultCount').textContent='読み込みに失敗しました';
   const retry=node('button','elementary-retry','再読み込み');retry.type='button';retry.dataset.retryElementary='true';root.querySelector('#elementaryResults').append(retry);
  }
@@ -94,8 +90,8 @@ function render(){
  items.slice(page*pageSize,(page+1)*pageSize).forEach(s=>{
   const card=node('article','elementary-school-card'),head=node('div','elementary-school-card-head');
   head.append(node('h3','',s.name||'名称未登録'),node('span','elementary-owner',s.ownership||'設置者区分未確認'));
-  const loc=node('p','elementary-school-location',[s.prefecture,s.city].filter(Boolean).join(' · ')||'所在地情報なし');
-  const addr=node('p','elementary-school-address',s.address||'');
+  const loc=node('p','elementary-school-location',[s.prefecture,s.city,s.gender].filter(Boolean).join(' · ')||'所在地情報なし');
+  const addr=node('p','elementary-school-address',s.admissions_status||'募集情報は公式確認中');
   const actions=node('div','elementary-card-actions'),detail=node('button','elementary-card-detail','基本情報を見る'),favorite=node('button','elementary-card-favorite',favs().has(s.record_key)?'★ 保存済み':'☆ お気に入り');
   detail.type='button';detail.dataset.schoolKey=s.record_key;favorite.type='button';favorite.dataset.favoriteKey=s.record_key;
   actions.append(detail,favorite);card.append(head,loc,addr,actions);list.append(card);
@@ -108,10 +104,10 @@ function render(){
 function showDetail(s){
  activeSchool=s;const back=root.querySelector('#elementaryDetailBackdrop'),title=root.querySelector('#elementaryDetailTitle'),body=root.querySelector('#elementaryDetailBody');
  title.textContent=s.name||'名称未登録';body.replaceChildren();
- const rows=[['都道府県',s.prefecture||'未確認'],['市区町村',s.city||'未確認'],['所在地',s.address||'未確認'],['設置者',s.ownership||'未確認'],['学校種',s.type||'小学校'],['学校コード',s.school_code||'未確認'],['データ更新',meta&&meta.generated_at?new Date(meta.generated_at).toLocaleDateString('ja-JP'):'未確認']];
+ const rows=[['都道府県',s.prefecture||'未確認'],['所在地',s.city||'未確認'],['設置者',s.ownership||'未確認'],['校種',s.type||'小学校受験対象校'],['校風区分',s.gender||'未確認'],['募集情報',s.admissions_status||'公式確認中'],['確認状態',s.verification==='official'?'学校公式情報で確認済み':'公式募集要項との照合が必要']];
  rows.forEach(pair=>{const row=node('div','elementary-detail-row');row.append(node('span','',pair[0]),node('strong','',pair[1]));body.append(row);});
- body.append(node('p','elementary-detail-note','基礎情報の確認用ページです。教育方針・募集要項・入試日程・公式サイトは、学校の最新公式資料で確認してください。'));
- if(s.address){const map=node('a','elementary-map-link','地図で所在地を確認 ↗');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address);map.target='_blank';map.rel='noopener noreferrer';body.append(map);}
+ body.append(node('p','elementary-detail-note','この学校は受験情報の掲載対象校として収録しています。募集学年・募集有無・出願資格・試験日程は年度ごとに変わるため、必ず学校公式サイトの最新募集要項で確認してください。'));
+ if(s.city){const map=node('a','elementary-map-link','所在地を地図で確認 ↗');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.city+' 神奈川県');map.target='_blank';map.rel='noopener noreferrer';body.append(map);}
  const f=node('button','elementary-detail-favorite',favs().has(s.record_key)?'★ お気に入りから削除':'☆ お気に入りに追加');f.type='button';f.dataset.favoriteKey=s.record_key;body.append(f);back.hidden=false;
 }
 function toggleFav(key){
