@@ -64,7 +64,9 @@
       "exam_date": "面接：2026年10月16日または17日／適性検査：10月23日",
       "selection_method": "本人・父母面接、適性検査",
       "exam_fee": "25,000円",
-      "tuition_url": "https://caritas.or.jp/es/admission/expense/"
+      "tuition_url": "https://caritas.or.jp/es/admission/expense/",
+      "image_url": "https://caritas.or.jp/es/wp-content/themes/caritas_es2026/assets/images/schoollife/schoollife06-image01.webp",
+      "image_source_url": "https://caritas.or.jp/es/school-life/facilities/"
     },
     {
       "record_key": "kanagawa-03",
@@ -317,7 +319,9 @@
       "application_period": "C日程：2026年11月18日 9:00〜12月11日 16:00（A・B日程は終了）",
       "exam_date": "A：2026年10月20日、B：10月21日、C：12月19日",
       "selection_method": "女子。出願書類・面接・考査",
-      "exam_fee": "25,000円"
+      "exam_fee": "25,000円",
+      "image_url": "https://syougakkou.shonan-shirayuri.ac.jp/img/intro/history/panel_3.jpg?1615426081=",
+      "image_source_url": "https://syougakkou.shonan-shirayuri.ac.jp/intro/history"
     },
     {
       "record_key": "kanagawa-14",
@@ -481,7 +485,9 @@
       "exam_date": "1次：2026年10月20日〜22日（生年月日別）",
       "selection_method": "学力検査、運動機能検査、行動観察",
       "exam_fee": "28,000円",
-      "tuition": "授業料年額660,000円。入学金400,000円・施設費240,000円"
+      "tuition": "授業料年額660,000円。入学金400,000円・施設費240,000円",
+      "image_url": "https://www.senzoku.ed.jp/wp-content/uploads/2026/03/facilities_01-750x503.jpg",
+      "image_source_url": "https://www.senzoku.ed.jp/landscape-of-learning/facilities/"
     },
     {
       "record_key": "kanagawa-21",
