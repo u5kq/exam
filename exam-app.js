@@ -25,7 +25,10 @@ schools.forEach(x=>{
  else if(x.name){const k=catalogNormalize(x.name)+'|'+catalogNormalize(x.place);if(!legacySchoolsByNamePlace.has(k))legacySchoolsByNamePlace.set(k,x)}
 });
 function mergeSchoolCatalogRows(rows){
-(Array.isArray(rows)?rows:[]).forEach((s,i)=>{
+(Array.isArray(rows)?rows:[]).forEach((raw,i)=>{
+ // Current prefecture shards use the compact 7-column format; the national source uses 9 columns.
+ const s=Array.isArray(raw)&&raw.length===7?[...raw,'本校','高校']:raw;
+ if(!Array.isArray(s)||s.length!==9){console.warn('folio.exam: invalid school catalog row',i);return;}
  const code=String(s[3]||''),nameKey=catalogNormalize(s[0])+'|'+catalogNormalize(s[1]);
  const meta=code?{schoolCode:code,address:s[4]||'',schoolKind:s[5]||'D1',schoolSubKind:s[8]||'',postal:s[6]||'',branchType:s[7]||'本校',dataSource:'文部科学省 学校コード一覧（令和8年5月1日時点・暫定版）',sourceUrl:'https://www.mext.go.jp/b_menu/toukei/mext_01087.html',verification:'文部科学省学校コード掲載'}:null;
  const existing=(code?existingSchoolsByCode.get(code):null)||legacySchoolsByNamePlace.get(nameKey);
