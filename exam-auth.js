@@ -366,23 +366,23 @@
       <main class="landing-main">
         <section class="hero">
           <div>
-            <div class="landing-status"><span class="landing-status-dot"></span> ELEMENTARY · JUNIOR · HIGH SCHOOL · UNIVERSITY</div>
-            <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
-            <h1>その挑戦に、<span>確かな道しるべを。</span></h1>
-            <p class="hero-copy">小学校・中学校・高校・大学、それぞれの進路選択と受験準備を支える総合プラットフォーム。学校検索から学習の記録、入試に向けた準備まで、次の一歩をひとつの場所に。</p>
+            <div class="landing-status"><span class="landing-status-dot"></span> FOUR PATHS · ONE EXAM WORKSPACE</div>
+            <div class="eyebrow">YOUR FUTURE, ONE STEP AT A TIME</div>
+            <h1>進路選びから、合格への準備まで。<span>次の一歩を、ここから。</span></h1>
+            <p class="hero-copy">folio.examは、学校を探す・候補を比べる・成績や模試を記録するなど、受験に必要な情報と準備を整理するためのワークスペースです。目指す進路に合わせて、自分の状況を見える形にし、今日やることへつなげます。</p>
             <div class="hero-actions">
               <button class="primary" type="button" data-open-login>Folio IDでログイン <span aria-hidden="true">→</span></button>
               <button class="secondary" type="button" data-demo>デモで試してみる</button>
             </div>
-            <p class="micro-note">4つの受験モードを用意。高校受験モードを先行対応し、小学校受験は学校検索を中心に準備します。</p>
+            <p class="micro-note">現在は高校受験モードを先行提供中。小学校受験は学校検索を中心に準備し、中学・大学受験モードは順次リニューアルします。</p>
           </div>
           <div class="preview mode-preview" aria-label="小学校受験・中学受験・高校受験・大学受験の4つのモード">
             <div class="preview-top"><span>FOLIO.EXAM / FOUR MODES</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
-            <div class="mode-preview-head"><span>ONE PLATFORM, FOUR PATHS</span><strong>小学校から大学まで、進路選択をひとつの場所から。</strong><small>それぞれの段階に合わせた学校情報と受験準備を。</small></div>
+            <div class="mode-preview-head"><span>A CLEARER WAY TO PREPARE</span><strong>受験準備を、ひとつの場所で。</strong><small>情報を整理し、次にすることを見つけよう。</small></div>
             <div class="mode-preview-list">
-              <div class="mode-preview-item elementary"><span class="mode-preview-icon">小</span><span><b>小学校受験</b><small>ELEMENTARY SCHOOL</small></span><em>学校検索を準備</em></div>
+              <div class="mode-preview-item elementary"><span class="mode-preview-icon">小</span><span><b>小学校受験</b><small>ELEMENTARY SCHOOL</small></span><em>学校検索を準備中</em></div>
               <div class="mode-preview-item junior"><span class="mode-preview-icon">中</span><span><b>中学受験</b><small>JUNIOR HIGH SCHOOL</small></span><em>リニューアル中</em></div>
-              <div class="mode-preview-item highschool"><span class="mode-preview-icon">高</span><span><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行対応</em></div>
+              <div class="mode-preview-item highschool"><span class="mode-preview-icon">高</span><span><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行提供中</em></div>
               <div class="mode-preview-item university"><span class="mode-preview-icon">大</span><span><b>大学受験</b><small>UNIVERSITY</small></span><em>リニューアル中</em></div>
             </div>
             <div class="mode-preview-foot"><span>01 — 04</span><span>FIND YOUR NEXT STEP <b>↗</b></span></div>
@@ -510,6 +510,53 @@
     @media(prefers-reduced-motion:reduce){
       #examAuthGate *,#examAuthGate *:before,#examAuthGate *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
     }
+  `;
+
+  /* Landing hero: clearer message, stronger hierarchy, accessible contrast */
+  style.textContent += `
+    #examAuthGate .hero{align-items:center;gap:clamp(28px,4vw,60px);padding:clamp(34px,5vw,58px) clamp(24px,4vw,52px);margin:30px 0 16px;border:1px solid #e4e7ed;border-radius:28px;background:radial-gradient(ellipse at 87% 8%,#e6edfc 0,transparent 38%),radial-gradient(ellipse at 2% 100%,#f8eee5 0,transparent 34%),linear-gradient(135deg,#fff 0%,#fafbfe 62%,#f5f7fc 100%);box-shadow:0 18px 55px #24334c0b}
+    #examAuthGate .hero h1{font-size:clamp(34px,4.2vw,55px);line-height:1.27;letter-spacing:-2px;margin:19px 0 18px;color:#202633}
+    #examAuthGate .hero h1 span{color:#5776b1!important}
+    #examAuthGate .eyebrow{font-size:9px;letter-spacing:1.45px;color:#5d6d88}
+    #examAuthGate .landing-status{font-size:8px;letter-spacing:1.1px;background:#fff;border-color:#e4e8ef;color:#657187}
+    #examAuthGate .hero-copy{max-width:540px;color:#4f5969;font-size:13px;line-height:2.05}
+    #examAuthGate .hero-actions{margin-top:24px}
+    #examAuthGate .hero-actions .primary{background:#273c61;border-color:#273c61;box-shadow:0 8px 20px #273c6128}
+    #examAuthGate .hero-actions .primary:hover{background:#344f7d;transform:translateY(-2px)}
+    #examAuthGate .hero-actions .secondary{border-color:#d8dfeb;background:#fff;color:#33435f}
+    #examAuthGate .micro-note{max-width:520px;padding-left:11px;border-left:2px solid #9aafd5;color:#606b7d;font-size:10px;line-height:1.85}
+    #examAuthGate .preview.mode-preview{transform:none;padding:15px;border-radius:21px;border-color:#e0e5ee;background:#fff;box-shadow:0 22px 55px #273c6118}
+    #examAuthGate .mode-preview-head{padding:17px 16px 18px;background:linear-gradient(125deg,#edf3ff,#f5f7fb 65%,#f8f2ed);border:1px solid #e8edf6}
+    #examAuthGate .mode-preview-head>span{color:#5b75a5;font-size:8px;letter-spacing:1.3px}
+    #examAuthGate .mode-preview-head strong{font-size:clamp(16px,1.7vw,20px);line-height:1.5;color:#202b40;margin:10px 0 6px}
+    #examAuthGate .mode-preview-head small{font-size:10px;line-height:1.7;color:#586579}
+    #examAuthGate .mode-preview-list{gap:8px;margin-top:12px}
+    #examAuthGate .mode-preview-item{min-height:60px;border:1px solid #edf0f4;background:#fff;padding:9px 11px;transition:transform .22s,border-color .22s,box-shadow .22s}
+    #examAuthGate .mode-preview-item:hover{transform:translateX(3px);border-color:#d6dfed;box-shadow:0 5px 15px #253c6010}
+    #examAuthGate .mode-preview-item em{font-style:normal;font-weight:750;color:#65738a;white-space:nowrap}
+    #examAuthGate .mode-preview-item.highschool{border-color:#d7e2f7;background:#f7f9ff}
+    #examAuthGate .mode-preview-item.highschool em{color:#4e70b2}
+    #examAuthGate .mode-preview-foot{font-size:8px;color:#6d7890;letter-spacing:.8px}
+    #examAuthGate .section-head p{max-width:510px;color:#606979;line-height:1.9}
+    @media(max-width:900px){
+      #examAuthGate .hero{grid-template-columns:1fr;gap:25px;padding:35px 28px}
+      #examAuthGate .hero-copy{max-width:unset}
+      #examAuthGate .preview.mode-preview{max-width:600px;width:100%;margin:0 auto}
+    }
+    @media(max-width:620px){
+      #examAuthGate .hero{padding:26px 17px 18px;margin:14px 0 8px;gap:19px;border-radius:21px}
+      #examAuthGate .hero h1{font-size:clamp(30px,8.2vw,39px);line-height:1.35;letter-spacing:-1.4px;margin:15px 0 13px}
+      #examAuthGate .hero-copy{font-size:11px;line-height:1.95}
+      #examAuthGate .hero-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:18px}
+      #examAuthGate .hero-actions button{min-height:45px;width:100%}
+      #examAuthGate .micro-note{font-size:9px;margin-top:12px}
+      #examAuthGate .preview.mode-preview{padding:10px;border-radius:16px}
+      #examAuthGate .mode-preview-head{padding:13px 12px}
+      #examAuthGate .mode-preview-head strong{font-size:15px}
+      #examAuthGate .mode-preview-item{min-height:54px;padding:7px 8px}
+      #examAuthGate .mode-preview-item em{font-size:7px}
+    }
+    @media(prefers-reduced-motion:reduce){#examAuthGate .mode-preview-item:hover{transform:none}}
   `;
   document.body.appendChild(gate);
 
