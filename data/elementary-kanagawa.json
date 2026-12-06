@@ -1,0 +1,391 @@
+{
+  "prefecture": "神奈川県",
+  "scope": "小学校受験の募集・選考対象として受験情報サイトに掲載されている学校の初期リスト。公立一般校は含めない。",
+  "school_count": 23,
+  "updated_at": "2026-12-06",
+  "verification_policy": "学校公式の当該年度募集要項で入学者選考の実施を確認してから「公式確認済み」に変更する。集約サイト掲載のみの場合は確認中と表示する。",
+  "sources": [
+    {
+      "name": "サクパス 神奈川県の小学校受験日程一覧（2027年度）",
+      "url": "https://sakupass.ojyuken-helper.com/schools/kanagawa/"
+    },
+    {
+      "name": "お受験のすすめ 神奈川県の小学校受験（2027年度）",
+      "url": "https://ojuken-susume.com/area/kanagawa/"
+    },
+    {
+      "name": "インターエデュ 2027年度一都三県私立小学校一覧",
+      "url": "https://www.inter-edu.com/special/ps-list/"
+    }
+  ],
+  "schools": [
+    {
+      "record_key": "kanagawa-01",
+      "name": "LCA国際小学校",
+      "prefecture": "神奈川県",
+      "city": "相模原市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-02",
+      "name": "カリタス小学校",
+      "prefecture": "神奈川県",
+      "city": "川崎市多摩区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-03",
+      "name": "横須賀学院小学校",
+      "prefecture": "神奈川県",
+      "city": "横須賀市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-04",
+      "name": "横浜国立大学教育学部附属横浜小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市中区",
+      "ownership": "国立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-05",
+      "name": "横浜雙葉小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市中区",
+      "ownership": "私立",
+      "gender": "女子",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-06",
+      "name": "鎌倉女子大学初等部",
+      "prefecture": "神奈川県",
+      "city": "鎌倉市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-07",
+      "name": "関東学院小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市南区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-08",
+      "name": "関東学院六浦小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市金沢区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-09",
+      "name": "桐蔭学園小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市青葉区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-10",
+      "name": "桐光学園小学校",
+      "prefecture": "神奈川県",
+      "city": "川崎市麻生区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-11",
+      "name": "慶應義塾横浜初等部",
+      "prefecture": "神奈川県",
+      "city": "横浜市青葉区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-12",
+      "name": "湘南学園小学校",
+      "prefecture": "神奈川県",
+      "city": "藤沢市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-13",
+      "name": "湘南白百合学園小学校",
+      "prefecture": "神奈川県",
+      "city": "藤沢市",
+      "ownership": "私立",
+      "gender": "女子",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-14",
+      "name": "森村学園初等部",
+      "prefecture": "神奈川県",
+      "city": "横浜市緑区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-15",
+      "name": "清泉小学校",
+      "prefecture": "神奈川県",
+      "city": "鎌倉市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-16",
+      "name": "精華小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市神奈川区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-17",
+      "name": "聖セシリア小学校",
+      "prefecture": "神奈川県",
+      "city": "大和市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-18",
+      "name": "聖ヨゼフ学園小学校（開智横浜国際小学校）",
+      "prefecture": "神奈川県",
+      "city": "横浜市鶴見区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-19",
+      "name": "青山学院横浜英和小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市南区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-20",
+      "name": "洗足学園小学校",
+      "prefecture": "神奈川県",
+      "city": "川崎市高津区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-21",
+      "name": "捜真小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市神奈川区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-22",
+      "name": "相模女子大学小学部",
+      "prefecture": "神奈川県",
+      "city": "相模原市南区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    },
+    {
+      "record_key": "kanagawa-23",
+      "name": "日本大学藤沢小学校",
+      "prefecture": "神奈川県",
+      "city": "藤沢市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "2027年度掲載情報あり・学校公式募集要項の年度別照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://sakupass.ojyuken-helper.com/schools/kanagawa/",
+        "https://ojuken-susume.com/area/kanagawa/"
+      ],
+      "official_url": null
+    }
+  ]
+}
