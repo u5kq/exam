@@ -9,7 +9,7 @@ body.exam-mode-highschool{
 body.exam-mode-highschool .app{min-height:100vh;background:var(--fh-paper)!important}
 body.exam-mode-highschool .topbar,
 body.exam-mode-highschool .layout>.sidebar,
-body.exam-mode-highschool #bottomNav,
+body.exam-mode-highschool #bottomNav,\nbody.exam-mode-highschool .bottomnav,
 body.exam-mode-highschool #mobileMoreBackdrop,
 body.exam-mode-highschool #mobileMorePanel{display:none!important}
 body.exam-mode-highschool .layout{
