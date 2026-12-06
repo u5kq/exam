@@ -67,3 +67,122 @@ body.exam-mode-highschool .progress i,
 body.exam-mode-highschool .bar i{background:var(--mode-accent)}
 body.exam-mode-highschool .btn:not(.light),
 body.exam-mode-highschool .primary-btn{background:#17191f}
+
+
+/* folio.exam — four distinct pastel design languages */
+:root{
+  --mode-accent:#7397df;
+  --mode-soft:#edf3ff;
+  --mode-wash:#f7f9ff;
+  --mode-border:#dce6fb;
+}
+body.exam-mode-highschool{
+  --mode-accent:#6f91d8;
+  --mode-soft:#edf3ff;
+  --mode-wash:#f7f9ff;
+  --mode-border:#dce6fb;
+  --accent:#6f91d8;
+  --soft:#edf3ff;
+}
+body.exam-mode-highschool .eyebrow,
+body.exam-mode-highschool .nav button.active,
+body.exam-mode-highschool .bottomnav button.active{color:var(--mode-accent)}
+body.exam-mode-highschool .nav button.active,
+body.exam-mode-highschool .nav button:hover{background:var(--mode-soft)}
+body.exam-mode-highschool .progress i,
+body.exam-mode-highschool .bar i{background:var(--mode-accent)}
+body.exam-mode-highschool input:focus,
+body.exam-mode-highschool select:focus,
+body.exam-mode-highschool textarea:focus{border-color:#9bb2e7!important;box-shadow:0 0 0 3px rgba(111,145,216,.15)!important}
+
+/* Mode chooser cards: each path has its own pastel identity */
+#examAuthGate .mode-card{
+  position:relative;overflow:hidden;
+  border-color:var(--card-border,#e8e9ed);
+  background:linear-gradient(145deg,#fff 0%,var(--card-wash,#fbfbfc) 100%);
+  box-shadow:0 8px 24px rgba(38,43,56,.045);
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s,background .28s;
+}
+#examAuthGate .mode-card:before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:var(--card-accent,#b8becb);opacity:.9;
+}
+#examAuthGate .mode-card:after{transition:transform .28s,opacity .28s}
+#examAuthGate .mode-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--card-border,#d9dce3);
+  box-shadow:0 18px 38px rgba(38,43,56,.10);
+}
+#examAuthGate .mode-card:hover .mode-icon{transform:translateY(-2px) rotate(-3deg)}
+#examAuthGate .mode-icon{
+  background:var(--card-soft,#f1f2f5)!important;color:var(--card-accent,#555)!important;
+  border:1px solid var(--card-border,#e8e9ed);
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),background .28s;
+}
+#examAuthGate .mode-name{color:#272a32}
+#examAuthGate .mode-status.renewal{background:var(--card-soft,#f3f3f4);color:var(--card-deep,#626773)}
+#examAuthGate .mode-card[data-mode="elementary"]{
+  --card-accent:#c58c61;--card-deep:#94623e;--card-soft:#fff1e5;--card-wash:#fffbf6;--card-border:#f0ddca;
+}
+#examAuthGate .mode-card[data-mode="junior"]{
+  --card-accent:#62a58f;--card-deep:#347a65;--card-soft:#e9f6f0;--card-wash:#f7fcf9;--card-border:#d5eadf;
+}
+#examAuthGate .mode-card[data-mode="highschool"]{
+  --card-accent:#7798dc;--card-deep:#4f70b6;--card-soft:#edf3ff;--card-wash:#f7f9ff;--card-border:#dce6fb;
+}
+#examAuthGate .mode-card[data-mode="university"]{
+  --card-accent:#9a88cf;--card-deep:#705ca9;--card-soft:#f1edfb;--card-wash:#fbf9ff;--card-border:#e5def5;
+}
+#examAuthGate .mode-card[data-mode="highschool"]:after{
+  background:#7798dc;color:#fff;box-shadow:0 4px 12px rgba(119,152,220,.22);
+}
+#examAuthGate .mode-preview-item{transition:transform .22s,background .22s,border-color .22s}
+#examAuthGate .mode-preview-item:hover{transform:translateX(4px)}
+#examAuthGate .mode-preview-item.elementary{background:#fffbf6;border-color:#f0ddca}
+#examAuthGate .mode-preview-item.elementary .mode-preview-icon{background:#fff1e5;color:#94623e}
+#examAuthGate .mode-preview-item.junior{background:#f7fcf9;border-color:#d5eadf}
+#examAuthGate .mode-preview-item.junior .mode-preview-icon{background:#e9f6f0;color:#347a65}
+#examAuthGate .mode-preview-item.highschool{background:#f7f9ff;border-color:#dce6fb}
+#examAuthGate .mode-preview-item.highschool .mode-preview-icon{background:#edf3ff;color:#4f70b6}
+#examAuthGate .mode-preview-item.university{background:#fbf9ff;border-color:#e5def5}
+#examAuthGate .mode-preview-item.university .mode-preview-icon{background:#f1edfb;color:#705ca9}
+
+/* Renewal detail view inherits the selected mode's visual language */
+#examAuthGate .mode-view{--view-accent:#7798dc;--view-soft:#edf3ff;--view-wash:#f7f9ff;--view-border:#dce6fb;transition:background .3s}
+#examAuthGate .mode-view[data-mode="elementary"]{--view-accent:#c58c61;--view-soft:#fff1e5;--view-wash:#fffbf6;--view-border:#f0ddca;background:radial-gradient(ellipse at 50% 0%,#fff0e2 0,transparent 58%),#fffcf8}
+#examAuthGate .mode-view[data-mode="junior"]{--view-accent:#62a58f;--view-soft:#e9f6f0;--view-wash:#f7fcf9;--view-border:#d5eadf;background:radial-gradient(ellipse at 50% 0%,#e8f6ef 0,transparent 58%),#fbfdfb}
+#examAuthGate .mode-view[data-mode="highschool"]{--view-accent:#7798dc;--view-soft:#edf3ff;--view-wash:#f7f9ff;--view-border:#dce6fb;background:radial-gradient(ellipse at 50% 0%,#eaf1ff 0,transparent 58%),#fbfcff}
+#examAuthGate .mode-view[data-mode="university"]{--view-accent:#9a88cf;--view-soft:#f1edfb;--view-wash:#fbf9ff;--view-border:#e5def5;background:radial-gradient(ellipse at 50% 0%,#f0ebfb 0,transparent 58%),#fdfcff}
+#examAuthGate .mode-view .renewal-card{border-color:var(--view-border);box-shadow:0 24px 70px rgba(55,49,75,.09)}
+#examAuthGate .mode-view .renewal-mark{background:var(--view-accent);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--view-accent) 25%,transparent)}
+#examAuthGate .mode-view .renewal-label{background:var(--view-soft);color:var(--view-accent)}
+#examAuthGate .mode-view .renewal-detail{background:var(--view-wash);border-color:var(--view-border);transition:transform .2s,box-shadow .2s}
+#examAuthGate .mode-view .renewal-detail:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(40,45,60,.06)}
+#examAuthGate .mode-view .renewal-detail b{color:#30313a}
+#examAuthGate .mode-view .primary{background:var(--view-accent);border-color:var(--view-accent);box-shadow:0 7px 18px color-mix(in srgb,var(--view-accent) 22%,transparent)}
+#examAuthGate .mode-view .mode-back:hover{background:var(--view-soft);color:var(--view-accent)}
+
+/* Calm, purposeful motion: entrance, hover and page feedback */
+@keyframes folioRiseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes folioSoftFade{from{opacity:0}to{opacity:1}}
+#examAuthGate .mode-heading{animation:folioRiseIn .55s cubic-bezier(.2,.7,.2,1) both}
+#examAuthGate .mode-card{animation:folioRiseIn .55s cubic-bezier(.2,.7,.2,1) both}
+#examAuthGate .mode-card:nth-child(2){animation-delay:.06s}
+#examAuthGate .mode-card:nth-child(3){animation-delay:.12s}
+#examAuthGate .mode-card:nth-child(4){animation-delay:.18s}
+#examAuthGate .renewal-card{animation:folioRiseIn .42s cubic-bezier(.2,.7,.2,1) both}
+#examAuthGate .primary,#examAuthGate .secondary{transition:transform .2s,box-shadow .2s,background .2s}
+#examAuthGate .primary:hover,#examAuthGate .secondary:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(30,34,45,.12)}
+.app .panel,.app .stat-card,.app .metric-card,.app .home-card,.app .dashboard-card,.app .school-card,.app .feature-card{
+  transition:box-shadow .24s,border-color .24s,transform .24s;
+}
+.app .panel:hover,.app .school-card:hover{box-shadow:0 14px 32px rgba(25,30,42,.07)}
+@media(max-width:680px){
+  #examAuthGate .mode-card{min-height:0}
+  #examAuthGate .mode-card:before{height:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  #examAuthGate .mode-heading,#examAuthGate .mode-card,#examAuthGate .renewal-card{animation:none!important}
+  #examAuthGate .mode-card,#examAuthGate .mode-icon,#examAuthGate .mode-preview-item,
+  #examAuthGate .renewal-detail,.app .panel,.app .school-card{transition:none!important}
+}
