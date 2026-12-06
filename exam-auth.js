@@ -433,6 +433,7 @@
       <div class="mode-shell">
         <button class="mode-back" type="button" data-mode-back="landing">← 紹介ページへ戻る</button>
         <div id="examModeChooser">
+          <div class="flow-stepper" aria-label="利用の流れ"><span class="flow-step current"><i>01</i><b>モード選択</b></span><span class="flow-connector"></span><span class="flow-step"><i>02</i><b>ログイン</b></span><span class="flow-connector"></span><span class="flow-step"><i>03</i><b>利用開始</b></span></div>
           <div class="mode-heading"><div class="eyebrow">CHOOSE YOUR EXAM MODE</div><h2 id="examModeTitle">受験モードを選択</h2><p>目指す進路に合わせて、利用する受験サポートを選択してください。</p><div class="mode-intro"><span>小学校受験：学校検索</span><span>中学受験</span><span>高校受験：先行対応</span><span>大学受験</span></div></div>
           <div class="mode-grid">
             <button class="mode-card" type="button" data-mode="elementary"><span class="mode-icon">小</span><span class="mode-en">ELEMENTARY SCHOOL</span><span class="mode-name">小学校受験</span><span class="mode-desc">国立・公立・私立小学校を、学校名や地域から探す。学校情報の確認とお気に入り保存に特化する構想です。</span><span class="mode-status renewal">学校検索を準備中</span></button>
@@ -447,6 +448,7 @@
     <section class="login-view" id="examLoginView" aria-labelledby="examLoginTitle">
       <div class="login-card">
         <button class="login-back" type="button" data-back>← 受験モード選択へ戻る</button>
+        <div class="flow-stepper login-stepper" aria-label="利用の流れ"><span class="flow-step done"><i>01</i><b>モード選択</b></span><span class="flow-connector active"></span><span class="flow-step current"><i>02</i><b>ログイン</b></span><span class="flow-connector"></span><span class="flow-step"><i>03</i><b>利用開始</b></span></div>
         <div class="login-mode-banner"><span class="login-mode-dot"></span><span><b class="login-mode-name">高校受験</b><small class="login-mode-en">HIGH SCHOOL</small></span><span class="login-mode-tag">SELECTED MODE</span></div>
         <div class="brand"><span class="brand-mark">F</span><span>Folio ID<small>ONE ACCOUNT FOR YOUR WORKSPACE</small></span></div>
         <h2 id="examLoginTitle">高校受験にログイン</h2>
@@ -557,6 +559,37 @@
       #examAuthGate .mode-preview-item em{font-size:7px}
     }
     @media(prefers-reduced-motion:reduce){#examAuthGate .mode-preview-item:hover{transform:none}}
+  `;
+
+  style.textContent += `
+    /* One consistent journey: mode selection → login → workspace */
+    #examAuthGate .flow-stepper{width:min(100%,540px);display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 27px;padding:13px 17px;border:1px solid #e6e9ef;border-radius:15px;background:#ffffffc9;box-shadow:0 5px 18px #26354c08}
+    #examAuthGate .flow-step{display:flex;align-items:center;gap:7px;color:#a0a5af;white-space:nowrap;transition:color .25s,transform .25s}
+    #examAuthGate .flow-step i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#f0f1f4;color:#7d8490;font-size:9px;font-style:normal;font-weight:800;transition:background .25s,color .25s,box-shadow .25s}
+    #examAuthGate .flow-step b{font-size:10px;font-weight:750}
+    #examAuthGate .flow-step.current{color:#283c60;transform:translateY(-1px)}
+    #examAuthGate .flow-step.current i,#examAuthGate .flow-step.done i{background:var(--flow-accent,#7798dc);color:#fff;box-shadow:0 3px 9px color-mix(in srgb,var(--flow-accent,#7798dc) 25%,transparent)}
+    #examAuthGate .flow-step.done{color:#66758d}
+    #examAuthGate .flow-connector{height:1px;width:clamp(15px,5vw,42px);background:#e2e5eb;flex:0 1 42px}
+    #examAuthGate .flow-connector.active{background:var(--flow-accent,#7798dc)}
+    #examAuthGate .login-stepper{--flow-accent:var(--login-accent,#7798dc);margin:0 auto 20px;padding:11px 13px}
+    #examAuthGate .mode-view[data-mode="elementary"]{--flow-accent:#c58c61}
+    #examAuthGate .mode-view[data-mode="junior"]{--flow-accent:#62a58f}
+    #examAuthGate .mode-view[data-mode="highschool"]{--flow-accent:#7798dc}
+    #examAuthGate .mode-view[data-mode="university"]{--flow-accent:#9a88cf}
+    #examAuthGate #examRenewalView{animation:folioSubviewEnter .38s cubic-bezier(.2,.75,.25,1) both}
+    @keyframes folioSubviewEnter{from{opacity:0;transform:translateY(12px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+    #examAuthGate .mode-back,#examAuthGate .login-back{transition:color .2s,transform .2s}
+    #examAuthGate .mode-back:hover,#examAuthGate .login-back:hover{color:#263f68;transform:translateX(-3px)}
+    @media(max-width:620px){
+      #examAuthGate .flow-stepper{gap:5px;padding:10px 8px;margin-bottom:21px}
+      #examAuthGate .flow-step{gap:4px}
+      #examAuthGate .flow-step i{width:22px;height:22px;font-size:8px}
+      #examAuthGate .flow-step b{font-size:8px}
+      #examAuthGate .flow-connector{width:12px;flex-basis:12px}
+      #examAuthGate .login-stepper{margin-bottom:17px}
+    }
+    @media(prefers-reduced-motion:reduce){#examAuthGate #examRenewalView{animation:none}#examAuthGate .flow-step,#examAuthGate .flow-step i{transition:none}}
   `;
   document.body.appendChild(gate);
 
