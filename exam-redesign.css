@@ -643,3 +643,151 @@ body.exam-mode-highschool #bottomNav{
  body.exam-mode-highschool #page-home .home-hero,
  body.exam-mode-highschool #page-home .home-quick-grid button{animation:none!important;transition:none!important}
 }
+
+
+/* FOLIO.EXAM — dashboard composition redesign / 2026-12-06 */
+body.exam-mode-highschool #page-home{
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);
+ grid-template-areas:
+  "eyebrow eyebrow"
+  "heading heading"
+  "hero stats"
+  "launch launch"
+  "nexthead nexthead"
+  "tasks tasks"
+  "insights insights"
+  "portfolio portfolio"
+  "mission mission"
+  "privacy privacy";
+ column-gap:22px;row-gap:0;align-content:start;
+ max-width:1320px;margin:0 auto
+}
+body.exam-mode-highschool #page-home>.eyebrow{grid-area:eyebrow}
+body.exam-mode-highschool #page-home>.home-heading{grid-area:heading}
+body.exam-mode-highschool #page-home>.home-hero{grid-area:hero;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;margin:0 0 25px;min-height:290px}
+body.exam-mode-highschool #page-home>.home-stat-grid{grid-area:stats;align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(120px,1fr));gap:12px;margin:0 0 25px}
+body.exam-mode-highschool #page-home>.home-launch{grid-area:launch;margin:0 0 30px}
+body.exam-mode-highschool #page-home>.home-section-head:nth-of-type(1){grid-area:nexthead}
+body.exam-mode-highschool #page-home>.home-columns:nth-of-type(2){grid-area:tasks}
+body.exam-mode-highschool #page-home>.home-columns:nth-of-type(3){grid-area:insights}
+body.exam-mode-highschool #page-home>.portfolio-hub{grid-area:portfolio}
+body.exam-mode-highschool #page-home>.mission-room{grid-area:mission}
+body.exam-mode-highschool #page-home>.home-privacy{grid-area:privacy}
+body.exam-mode-highschool #page-home .home-heading{margin:0 0 25px}
+body.exam-mode-highschool #page-home .home-heading h1{font-size:clamp(31px,4vw,46px);letter-spacing:-1.8px;line-height:1.25}
+body.exam-mode-highschool #page-home .home-heading .sub{font-size:14px;max-width:42em}
+body.exam-mode-highschool #page-home .home-hero{padding:25px 26px;border-radius:24px}
+body.exam-mode-highschool #page-home .home-countdown{grid-template-columns:1fr;gap:20px;padding:25px 0}
+body.exam-mode-highschool #page-home .countdown-value{font-size:clamp(48px,5.2vw,68px)}
+body.exam-mode-highschool #page-home .countdown-setting{max-width:100%;width:100%;display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}
+body.exam-mode-highschool #page-home .countdown-setting label{margin:0}
+body.exam-mode-highschool #page-home .hero-bottom{border-top:1px solid #ffffff26;padding-top:15px}
+body.exam-mode-highschool #page-home .hero-bottom button{
+ border:1px solid #ffffff50;background:#ffffff12;color:#fff;border-radius:10px;
+ min-height:39px;padding:8px 14px;font-size:11px;font-weight:750
+}
+body.exam-mode-highschool #page-home .home-stat{
+ min-height:120px;padding:16px 17px;border-radius:17px;position:relative;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+body.exam-mode-highschool #page-home .home-stat:hover{transform:translateY(-3px);border-color:#cbd8ee!important;box-shadow:0 12px 24px #243b610d}
+body.exam-mode-highschool #page-home .home-stat strong{font-size:34px;margin:10px 0 0}
+body.exam-mode-highschool #page-home .home-launch{padding:23px 24px}
+body.exam-mode-highschool #page-home .home-launch .home-section-head{margin:0 0 17px}
+body.exam-mode-highschool #page-home .home-section-head h2{font-size:21px;letter-spacing:-.6px}
+body.exam-mode-highschool #page-home .home-quick-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px
+}
+body.exam-mode-highschool #page-home .home-quick-grid button{
+ min-height:116px;padding:15px 16px;border:1px solid #e8ebf0!important;
+ background:#fff!important;border-radius:15px;text-align:left;
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+body.exam-mode-highschool #page-home .home-quick-grid button:hover{
+ transform:translateY(-3px);border-color:#bfcfea!important;box-shadow:0 10px 22px #243b610e
+}
+body.exam-mode-highschool #page-home .home-quick-grid button>span{
+ width:30px;height:30px;display:grid;place-items:center;border-radius:9px;
+ background:#edf3ff;color:#587ab9;font-size:17px
+}
+body.exam-mode-highschool #page-home .home-quick-grid button b{font-size:13px;line-height:1.4;color:#27344a}
+body.exam-mode-highschool #page-home .home-quick-grid button small{font-size:10px;line-height:1.45;color:#8993a3}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(1){grid-area:1/1}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(2){grid-area:1/2}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(3){grid-area:1/3}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(4){grid-area:1/4}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(5){grid-area:2/1}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(6){grid-area:2/2}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(7){grid-area:2/3}
+body.exam-mode-highschool #page-home .home-quick-grid button:nth-child(8){grid-area:2/4}
+body.exam-mode-highschool #page-home>.home-section-head:nth-of-type(1){margin:0 0 13px}
+body.exam-mode-highschool #page-home>.home-columns:nth-of-type(2),
+body.exam-mode-highschool #page-home>.home-columns:nth-of-type(3){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+body.exam-mode-highschool #page-home .home-panel{padding:21px;border-radius:18px}
+body.exam-mode-highschool #page-home .home-panel-head h3{font-size:15px}
+body.exam-mode-highschool #page-home .home-panel-head p{font-size:11px}
+body.exam-mode-highschool #page-home .portfolio-hub{margin-top:18px;padding:26px;border-radius:22px}
+body.exam-mode-highschool #page-home .portfolio-heading h2{font-size:23px}
+body.exam-mode-highschool #page-home .mission-room{margin-top:18px}
+body.exam-mode-highschool #page-home .home-privacy{font-size:11px;line-height:1.8}
+@media(max-width:980px){
+ body.exam-mode-highschool #page-home{
+  grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);column-gap:14px
+ }
+ body.exam-mode-highschool #page-home .home-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.exam-mode-highschool #page-home .home-quick-grid button{padding:12px;min-height:108px}
+ body.exam-mode-highschool #page-home .home-quick-grid button b{font-size:11px}
+}
+@media(max-width:700px){
+ body.exam-mode-highschool #page-home{
+  display:flex;flex-direction:column;gap:0;padding:22px 16px 0!important
+ }
+ body.exam-mode-highschool #page-home>.eyebrow{order:0;margin-bottom:8px}
+ body.exam-mode-highschool #page-home>.home-heading{order:1;margin:0 0 17px}
+ body.exam-mode-highschool #page-home>.home-hero{order:2;margin:0 0 14px;min-height:0;padding:19px 18px;border-radius:19px}
+ body.exam-mode-highschool #page-home>.home-stat-grid{order:3;margin:0 0 23px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:8px}
+ body.exam-mode-highschool #page-home>.home-launch{order:4;margin:0 0 25px;padding:17px 14px;border-radius:17px}
+ body.exam-mode-highschool #page-home>.home-section-head:nth-of-type(1){order:5;margin:0 0 12px}
+ body.exam-mode-highschool #page-home>.home-columns:nth-of-type(2){order:6}
+ body.exam-mode-highschool #page-home>.home-columns:nth-of-type(3){order:7}
+ body.exam-mode-highschool #page-home>.portfolio-hub{order:8;margin-top:12px;padding:18px 15px}
+ body.exam-mode-highschool #page-home>.mission-room{order:9;margin-top:14px}
+ body.exam-mode-highschool #page-home>.home-privacy{order:10;margin:15px 0 18px}
+ body.exam-mode-highschool #page-home .home-heading h1{font-size:30px;line-height:1.35;letter-spacing:-1.1px}
+ body.exam-mode-highschool #page-home .home-heading .sub{font-size:12px;line-height:1.8}
+ body.exam-mode-highschool #page-home .home-hero-top{align-items:center}
+ body.exam-mode-highschool #page-home .home-countdown{padding:22px 0 16px;gap:16px}
+ body.exam-mode-highschool #page-home .countdown-value{font-size:clamp(46px,13vw,60px);letter-spacing:-2px}
+ body.exam-mode-highschool #page-home .countdown-setting{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:11px 12px}
+ body.exam-mode-highschool #page-home .countdown-setting label{font-size:11px;line-height:1.5}
+ body.exam-mode-highschool #page-home .countdown-setting input{width:100%;min-height:45px;font-size:16px}
+ body.exam-mode-highschool #page-home .hero-bottom{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding-top:13px}
+ body.exam-mode-highschool #page-home .hero-bottom span{font-size:10px;line-height:1.5}
+ body.exam-mode-highschool #page-home .hero-bottom button{width:auto;min-height:36px;font-size:10px;white-space:nowrap}
+ body.exam-mode-highschool #page-home .home-stat{min-height:105px;padding:12px 13px}
+ body.exam-mode-highschool #page-home .home-stat strong{font-size:28px;margin:7px 0 0}
+ body.exam-mode-highschool #page-home .home-stat .stat-label{font-size:10px}
+ body.exam-mode-highschool #page-home .home-stat .stat-link{font-size:9px;padding-top:7px}
+ body.exam-mode-highschool #page-home .home-launch .home-section-head{margin:0 0 13px}
+ body.exam-mode-highschool #page-home .home-section-head h2{font-size:18px}
+ body.exam-mode-highschool #page-home .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.exam-mode-highschool #page-home .home-quick-grid button{min-height:103px;padding:12px;border-radius:13px;gap:6px}
+ body.exam-mode-highschool #page-home .home-quick-grid button>span{width:27px;height:27px;font-size:15px}
+ body.exam-mode-highschool #page-home .home-quick-grid button b{font-size:11px}
+ body.exam-mode-highschool #page-home .home-quick-grid button small{font-size:9px}
+ body.exam-mode-highschool #page-home>.home-columns:nth-of-type(2),
+ body.exam-mode-highschool #page-home>.home-columns:nth-of-type(3){grid-template-columns:1fr;gap:9px;margin:0 0 10px}
+ body.exam-mode-highschool #page-home .home-panel{padding:16px}
+ body.exam-mode-highschool #page-home .portfolio-heading h2{font-size:19px}
+}
+@media(max-width:390px){
+ body.exam-mode-highschool #page-home{padding-left:13px!important;padding-right:13px!important}
+ body.exam-mode-highschool #page-home .home-heading h1{font-size:27px}
+ body.exam-mode-highschool #page-home .hero-bottom{align-items:flex-start;flex-direction:column}
+ body.exam-mode-highschool #page-home .hero-bottom button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ body.exam-mode-highschool #page-home .home-stat,
+ body.exam-mode-highschool #page-home .home-quick-grid button{transition:none!important}
+}
