@@ -294,11 +294,15 @@
             </div>
             <p class="micro-note">ログイン前に機能を確認できます。現在のアカウント機能は動作確認用のデモです。</p>
           </div>
-          <div class="preview" aria-label="Examの画面イメージ">
-            <div class="preview-top"><span>EXAM / OVERVIEW</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
-            <div class="preview-hero"><div class="preview-kicker">YOUR EXAM TIMELINE</div><strong>受験準備を、ここから。</strong><small>情報と行動を、ひとつの場所で。</small></div>
-            <div class="preview-stats"><div class="preview-stat"><span>志望校</span><b>比較・整理</b></div><div class="preview-stat"><span>学習記録</span><b>見える化</b></div><div class="preview-stat"><span>出願準備</span><b>チェック</b></div></div>
-            <div class="preview-lower"><div class="preview-box"><b>学習の進捗</b><div class="preview-line"><i></i></div><span class="preview-chip">タスク管理</span></div><div class="preview-box"><b>高校データ</b><div class="preview-line"><i style="width:82%"></i></div><span class="preview-chip">検索・比較</span></div></div>
+          <div class="preview mode-preview" aria-label="中学受験・高校受験・大学受験の3つのモード">
+            <div class="preview-top"><span>FOLIO.EXAM / THREE MODES</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
+            <div class="mode-preview-head"><span>ONE PLATFORM, THREE PATHS</span><strong>進路に合わせた、受験サポート。</strong><small>必要な情報も、準備の進め方も。それぞれの受験に。</small></div>
+            <div class="mode-preview-list">
+              <div class="mode-preview-item junior"><span class="mode-preview-icon">中</span><span><b>中学受験</b><small>JUNIOR HIGH SCHOOL</small></span><em>リニューアル中</em></div>
+              <div class="mode-preview-item highschool"><span class="mode-preview-icon">高</span><span><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行対応</em></div>
+              <div class="mode-preview-item university"><span class="mode-preview-icon">大</span><span><b>大学受験</b><small>UNIVERSITY</small></span><em>リニューアル中</em></div>
+            </div>
+            <div class="mode-preview-foot"><span>01 — 03</span><span>FIND YOUR NEXT STEP <b>↗</b></span></div>
           </div>
         </section>
         <section class="section" id="features">
@@ -348,8 +352,8 @@
         <div id="examModeChooser">
           <div class="mode-heading"><div class="eyebrow">CHOOSE YOUR EXAM MODE</div><h2 id="examModeTitle">受験モードを選択</h2><p>目指す進路に合わせて、利用する受験サポートを選択してください。</p><div class="mode-intro"><span>高校受験：先行対応</span><span>中学・大学受験：リニューアル中</span></div></div>
           <div class="mode-grid">
+            <button class="mode-card" type="button" data-mode="junior"><span class="mode-icon">中</span><span class="mode-en">JUNIOR HIGH SCHOOL</span><span class="mode-name">中学受験</span><span class="mode-desc">中学校選びから入試準備までをサポートするサービス。</span><span class="mode-status renewal">リニューアル中</span></button>
             <button class="mode-card" type="button" data-mode="highschool"><span class="mode-icon">高</span><span class="mode-en">HIGH SCHOOL</span><span class="mode-name">高校受験</span><span class="mode-desc">高校検索・成績分析・過去問・学習管理・志望校対策。</span><span class="mode-status">メインサービス</span></button>
-            <button class="mode-card" type="button" data-mode="junior"><span class="mode-icon">中</span><span class="mode-en">JUNIOR HIGH</span><span class="mode-name">中学受験</span><span class="mode-desc">中学校選びから入試準備までをサポートするサービス。</span><span class="mode-status renewal">リニューアル中</span></button>
             <button class="mode-card" type="button" data-mode="university"><span class="mode-icon">大</span><span class="mode-en">UNIVERSITY</span><span class="mode-name">大学受験</span><span class="mode-desc">大学・学部選びから模試・出願準備までをサポート。</span><span class="mode-status renewal">リニューアル中</span></button>
           </div>
         </div>
@@ -471,4 +475,46 @@ style.textContent += `
   #examAuthGate .renewal-detail{border-left:3px solid #dfe1e6}
   #examAuthGate .mode-view[data-mode="junior"] .renewal-detail{border-left-color:#16836f}
   #examAuthGate .mode-view[data-mode="university"] .renewal-detail{border-left-color:#7256c8}
+`;
+
+
+/* Landing hero refresh: clear three-mode visual and consistent order. */
+style.textContent += `
+  #examAuthGate .hero{gap:clamp(30px,5vw,68px);padding-top:clamp(48px,7vw,82px);padding-bottom:66px}
+  #examAuthGate .hero h1{font-size:clamp(38px,5.1vw,62px);line-height:1.22;letter-spacing:-2.5px}
+  #examAuthGate .hero h1 span{color:#315fce!important}
+  #examAuthGate .landing-status{border-color:#dce6ff;background:#f4f7ff;color:#315fce}
+  #examAuthGate .landing-status-dot{background:#315fce;box-shadow:0 0 0 3px #e3ebff}
+  #examAuthGate .preview.mode-preview{transform:none;padding:17px;border-radius:24px;box-shadow:0 22px 64px rgba(24,36,65,.09);border-color:#e1e5ed}
+  #examAuthGate .mode-preview-head{padding:21px 19px 18px;background:linear-gradient(135deg,#172033,#263b63);border-radius:16px;color:#fff}
+  #examAuthGate .mode-preview-head>span{display:block;color:#c8d5f2;font-size:8px;font-weight:850;letter-spacing:1.5px}
+  #examAuthGate .mode-preview-head strong{display:block;font-size:clamp(16px,2vw,21px);letter-spacing:-.6px;margin:12px 0 6px}
+  #examAuthGate .mode-preview-head small{display:block;color:#d5dced;font-size:9px;line-height:1.7}
+  #examAuthGate .mode-preview-list{display:grid;gap:8px;margin-top:11px}
+  #examAuthGate .mode-preview-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px;border:1px solid #e8e9ed;border-radius:13px;background:#fff}
+  #examAuthGate .mode-preview-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:15px;font-weight:850}
+  #examAuthGate .mode-preview-item b{display:block;font-size:11px;color:#20232b}
+  #examAuthGate .mode-preview-item small{display:block;margin-top:3px;font-size:7px;letter-spacing:1px;color:#858a94}
+  #examAuthGate .mode-preview-item em{font-style:normal;font-size:8px;font-weight:800;color:#777b84;background:#f3f4f6;border-radius:99px;padding:6px 8px}
+  #examAuthGate .mode-preview-item.junior .mode-preview-icon{background:#eaf7f3;color:#16836f}
+  #examAuthGate .mode-preview-item.highschool{border-color:#dce6ff;background:#f8faff}
+  #examAuthGate .mode-preview-item.highschool .mode-preview-icon{background:#edf3ff;color:#315fce}
+  #examAuthGate .mode-preview-item.highschool em{background:#e8efff;color:#315fce}
+  #examAuthGate .mode-preview-item.university .mode-preview-icon{background:#f2effb;color:#7256c8}
+  #examAuthGate .mode-preview-foot{display:flex;justify-content:space-between;align-items:center;margin:13px 3px 0;color:#9296a0;font-size:8px;font-weight:800;letter-spacing:1px}
+  #examAuthGate .mode-preview-foot b{color:#315fce;font-size:14px;margin-left:5px}
+  #examAuthGate .mode-card[data-mode="junior"]{order:1}
+  #examAuthGate .mode-card[data-mode="highschool"]{order:2}
+  #examAuthGate .mode-card[data-mode="university"]{order:3}
+  #examAuthGate .mode-card[data-mode="highschool"]:after{content:"先行対応";background:#315fce}
+  @media(max-width:760px){
+    #examAuthGate .hero{grid-template-columns:1fr;padding-top:38px;gap:28px}
+    #examAuthGate .hero h1{font-size:clamp(35px,9vw,48px);letter-spacing:-1.8px}
+    #examAuthGate .preview.mode-preview{max-width:520px;width:100%;margin:0 auto}
+  }
+  @media(max-width:420px){
+    #examAuthGate .mode-preview-item{grid-template-columns:34px minmax(0,1fr) auto;padding:9px;gap:8px}
+    #examAuthGate .mode-preview-icon{width:33px;height:33px}
+    #examAuthGate .mode-preview-item em{font-size:7px;padding:5px 7px}
+  }
 `;
