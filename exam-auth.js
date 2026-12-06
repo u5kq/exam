@@ -352,6 +352,7 @@
   const modeChooser=gate.querySelector('#examModeChooser');
   const renewalView=gate.querySelector('#examRenewalView');
   const loginView=gate.querySelector('#examLoginView');
+  let demoPending=false;
   const showModeChooser=()=>{landing.hidden=true;modeView.hidden=false;modeChooser.hidden=false;renewalView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true};
   const showLogin=()=>{landing.hidden=true;modeView.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true;setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),40)};
   const showLanding=()=>{landing.hidden=false;modeView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examAuthError').textContent=''};
@@ -363,9 +364,9 @@
     if(target.hasAttribute('data-back'))showModeChooser();
     if(target.dataset.modeBack==='landing')showLanding();
     if(target.dataset.modeBack==='chooser'){modeChooser.hidden=false;renewalView.hidden=true}
-    if(target.dataset.mode==='highschool')showLogin();
+    if(target.dataset.mode==='highschool'){showLogin();if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
     if(target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
-    if(target.hasAttribute('data-demo')){showLogin();gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}
+    if(target.hasAttribute('data-demo')){demoPending=true;showModeChooser()}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
     if(target.dataset.policy){
       const copy={
