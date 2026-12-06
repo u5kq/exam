@@ -1,19 +1,27 @@
 {
-  "title": "folio.exam 小学校基礎データソース",
-  "source": "Manabi Map 小学校 基本情報データセット",
-  "source_url": "https://school.manabi-map.app/data/",
-  "metadata_url": "https://school.manabi-map.app/api/v1/primary/dataset.json",
-  "prefecture_data_url_template": "https://school.manabi-map.app/api/v1/primary/schools/{prefecture}.json",
-  "generated_at": "2026-11-07T02:47:47Z",
-  "school_count": 18683,
-  "prefecture_count": 47,
-  "license": "CC BY 4.0",
-  "source_attribution": "文部科学省 学校コード一覧（令和8年5月1日時点・暫定版）、国土交通省国土数値情報 学校データ（2023年度）を加工して作成（Manabi Map・https://school.manabi-map.app/data/）。",
-  "scope_note": "小学校および義務教育学校等を含む基礎データ。小学校受験の募集対象校だけを示すものではない。",
-  "limitations": [
-    "教育方針・募集要項・入試日程・公式サイトはデータセットに含まれない。",
-    "所在地の位置情報は国土数値情報2023年度の地点であり、現在の校地・入口を保証しない。",
-    "学校名・住所等は各学校・自治体の公式情報で確認する。"
+  "title": "folio.exam 神奈川県 小学校受験対象校データ",
+  "prefecture": "神奈川県",
+  "record_count": 23,
+  "updated_at": "2026-12-06",
+  "scope": "小学校受験の対象校として受験情報サイトに掲載されている学校の初期リスト。一般の公立小学校は含めない。",
+  "verification_policy": "集約型の受験情報サイトに掲載されていることを初期収録の根拠とする。各校の当該年度公式募集要項との照合前は「公式確認中」とし、確定情報として表示しない。",
+  "sources": [
+    {
+      "name": "サクパス 神奈川県の小学校受験日程一覧（2027年度）",
+      "url": "https://sakupass.ojyuken-helper.com/schools/kanagawa/"
+    },
+    {
+      "name": "お受験のすすめ 神奈川県の小学校受験（2027年度）",
+      "url": "https://ojuken-susume.com/area/kanagawa/"
+    },
+    {
+      "name": "インターエデュ 2027年度一都三県私立小学校一覧",
+      "url": "https://www.inter-edu.com/special/ps-list/"
+    }
   ],
-  "loading_strategy": "都道府県ごとに必要なJSONだけを取得し、全国18,683件を一括ダウンロードしない。"
+  "limitations": [
+    "掲載校数は掲載元・対象範囲により差がある。初期版23校は確定的な県内全校数を意味しない。",
+    "募集の有無、募集学年、出願資格、日程は年度ごとに変更されるため各校公式募集要項で確認する。",
+    "公式URL・入試日程・募集人数は、学校公式情報との照合が完了したものだけを追加する。"
+  ]
 }
