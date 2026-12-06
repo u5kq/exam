@@ -528,7 +528,7 @@
               <span class="entry-mode-top"><span class="entry-mode-symbol">小</span><span class="entry-mode-en">ELEMENTARY</span></span>
               <span class="entry-mode-name">小学校受験</span>
               <span class="entry-mode-desc">学校検索を中心に、学校選びをサポート。</span>
-              <span class="entry-mode-status is-planned">学校検索を準備中</span><span class="entry-mode-arrow">→</span>
+              <span class="entry-mode-status is-live">学校検索を公開中</span><span class="entry-mode-arrow">→</span>
             </button>
             <button class="entry-mode-card" type="button" data-mode="junior">
               <span class="entry-mode-top"><span class="entry-mode-symbol">中</span><span class="entry-mode-en">JUNIOR HIGH</span></span>
@@ -761,7 +761,7 @@
     if(target.dataset.modeBack==='landing')showLanding();
     if(target.dataset.modeBack==='chooser'){modeChooser.hidden=false;renewalView.hidden=true}
     if(target.dataset.mode==='highschool'){modeView.dataset.mode='highschool';showLogin('highschool');if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
-    if(target.dataset.mode==='elementary'||target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
+    if(target.dataset.mode==='elementary'){if(typeof window.openElementaryDirectory==='function'){window.openElementaryDirectory()}else{showRenewal('elementary')}}\n    if(target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
     if(target.hasAttribute('data-demo')){demoPending=true;showModeChooser()}
     if(target.hasAttribute('data-fill-demo')){gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
