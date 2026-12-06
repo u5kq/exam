@@ -1786,3 +1786,250 @@ td,th{border-color:#e8e3da!important}
 @media(prefers-reduced-motion:reduce){
   #examAuthGate .mode-card{transition:none!important}
 }
+
+
+/* PHASE 8 — one coherent visual system across every workspace */
+:root{
+  color-scheme:light;
+  --folio-paper:#f5f3ee;
+  --folio-card:#fffefa;
+  --folio-ink:#292823;
+  --folio-muted:#716e65;
+  --folio-line:#e5e0d7;
+  --folio-olive:#7a8065;
+  --folio-olive-dark:#34372f;
+  --folio-soft:#eeece4;
+}
+body{background:var(--folio-paper)!important;color:var(--folio-ink)!important}
+.page{
+  width:min(100%,1180px)!important;
+  margin-inline:auto!important;
+  padding-inline:clamp(14px,2.3vw,30px)!important;
+  color:var(--folio-ink)!important;
+}
+.page.active{animation:folio-page-enter .24s ease both}
+@keyframes folio-page-enter{
+  from{opacity:.72;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.page>.heading{
+  padding:0 0 18px!important;
+  border-bottom:1px solid var(--folio-line)!important;
+  margin-bottom:22px!important;
+}
+.page>.heading .eyebrow{margin-bottom:7px!important}
+.page>.heading h1{
+  font-size:clamp(25px,3vw,35px)!important;
+  line-height:1.32!important;
+  letter-spacing:-.045em!important;
+}
+.page>.heading .sub{max-width:66ch!important;margin-top:8px!important}
+.page .section-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:15px!important;
+  font-weight:750!important;
+  letter-spacing:-.01em;
+}
+.page .panel{
+  margin-block:15px!important;
+  padding:clamp(16px,2.2vw,23px)!important;
+  background:var(--folio-card)!important;
+  border:1px solid var(--folio-line)!important;
+  border-radius:13px!important;
+  box-shadow:0 3px 14px rgba(55,48,36,.028)!important;
+}
+.page .panel>.section-title{margin-bottom:15px!important}
+.page .fieldrow{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;
+  gap:13px!important;
+  align-items:end!important;
+}
+.page .grid{gap:13px!important}
+.page .field{gap:7px!important}
+.page .field label{
+  color:#59564d!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:.015em;
+}
+.page .field input,.page .field select,.page .field textarea{
+  min-height:46px!important;
+  border:1px solid #d9d4c9!important;
+  border-radius:8px!important;
+  background:#fffefa!important;
+  color:#292823!important;
+  padding:10px 12px!important;
+  box-shadow:none!important;
+}
+.page .field textarea{min-height:108px!important;resize:vertical}
+.page .field input:focus,.page .field select:focus,.page .field textarea:focus{
+  border-color:#858a70!important;
+  outline:3px solid #e9e8dc!important;
+  outline-offset:1px!important;
+}
+.page .btn{
+  min-height:42px!important;
+  padding:10px 15px!important;
+  border-radius:8px!important;
+  background:#34372f!important;
+  color:#fffefa!important;
+  border:1px solid #34372f!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease!important;
+}
+.page .btn:hover{background:#4a4e40!important;border-color:#4a4e40!important;transform:translateY(-1px)}
+.page .btn.light{
+  background:#fffefa!important;
+  color:#45463c!important;
+  border-color:#dcd7cc!important;
+}
+.page .btn.light:hover{background:#f2f0e9!important;border-color:#c9c4b7!important}
+.page .notice{
+  background:#f0eee7!important;
+  border:1px solid #e4dfd3!important;
+  border-radius:9px!important;
+  color:#5c594f!important;
+  line-height:1.85!important;
+}
+.page .tag{
+  background:#eeede6!important;
+  border:1px solid #e5e2d8!important;
+  border-radius:999px!important;
+  color:#555747!important;
+  font-size:11px!important;
+  font-weight:650!important;
+}
+.page .list{gap:9px!important}
+.page .list .item,.page .item{
+  background:#fffefa!important;
+  border:1px solid #e7e2d9!important;
+  border-radius:9px!important;
+  color:#454239!important;
+  line-height:1.75!important;
+}
+.page .empty{
+  background:#f8f6f0!important;
+  border:1px dashed #dcd7cb!important;
+  border-radius:10px!important;
+  padding:19px!important;
+  color:#716e65!important;
+  line-height:1.85!important;
+}
+.page .tablewrap{
+  border:1px solid #e5e0d7!important;
+  border-radius:10px!important;
+  background:#fffefa!important;
+  overflow:auto!important;
+}
+.page table{border-collapse:separate!important;border-spacing:0!important}
+.page th{
+  background:#f1efe8!important;
+  color:#555247!important;
+  font-weight:750!important;
+  white-space:nowrap;
+}
+.page td{color:#454239!important}
+.page th,.page td{border-color:#e8e3da!important}
+.page .small{color:#716e65!important;line-height:1.8!important}
+.page .progress{background:#eae7df!important;border-radius:999px!important;overflow:hidden}
+.page .progress i{background:#7a8065!important;border-radius:999px!important}
+/* School discovery should feel like a carefully edited directory. */
+#page-schools .school-directory-notice{margin-bottom:17px!important}
+#page-schools .school-directory-panel{background:#fffefa!important}
+#page-schools .school-directory-heading{align-items:center!important}
+#page-schools .directory-mark{color:#7a8065!important}
+#page-schools .school-search-workspace{
+  background:#f7f5ef!important;
+  border:1px solid #e7e2d9!important;
+  border-radius:12px!important;
+  padding:clamp(15px,2.2vw,23px)!important;
+}
+#page-schools .school-search-step{color:#7a8065!important}
+#page-schools .school-search-main{gap:12px!important}
+#page-schools .school-search-field input{min-height:50px!important;font-size:16px!important}
+#page-schools .school-search-submit{background:#34372f!important;border-radius:8px!important}
+#page-schools .school-filter-grid{gap:12px!important}
+#page-schools .school-filter-footer{border-top:1px solid #e5e0d7!important;padding-top:13px!important}
+#page-schools .tiny-note{color:#777267!important;line-height:1.75!important}
+/* School comparison: clear sections and stable horizontal scanning. */
+#page-compare .compare-summary{
+  background:#34372f!important;
+  color:#fffefa!important;
+  border-radius:12px!important;
+}
+#page-compare .compare-select-panel{background:#fffefa!important}
+#page-compare .compare-panel-head{border-bottom:1px solid #e8e3da!important;padding-bottom:12px!important}
+#page-compare .compare-search-row{gap:10px!important}
+#page-compare .compare-selected{gap:8px!important}
+#page-compare .compare-checks{gap:9px!important}
+#page-compare .compare-actions{border-top:1px solid #e8e3da!important;padding-top:13px!important}
+#page-compare .compare-table-wrap{border:1px solid #e5e0d7!important;border-radius:10px!important;overflow:auto!important}
+#page-compare .compare-table{min-width:680px!important}
+#page-compare .compare-table th:first-child{background:#eae8df!important}
+/* Academic records and analysis: emphasize data, not decorative widgets. */
+#page-grades .panel,#page-mocks .panel,#page-analysis .panel{background:#fffefa!important}
+#page-grades .grid,#page-mocks .grid{align-items:start!important}
+#page-analysis .empty{max-width:760px!important;margin:14px 0!important}
+#page-analysis .notice{max-width:900px!important}
+/* Calendar and task surfaces: paper-like organization, restrained state colors. */
+#page-schedule .school-calendar-controls{
+  background:#f7f5ef!important;
+  border:1px solid #e7e2d9!important;
+  border-radius:10px!important;
+  padding:14px!important;
+}
+#page-schedule .school-event-calendar{
+  background:#fffefa!important;
+  border:1px solid #e5e0d7!important;
+  border-radius:11px!important;
+  overflow:hidden!important;
+}
+#page-schedule .source-row{color:#716e65!important}
+#page-tasks .task-template-row{
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;
+}
+#page-tasks .task-filters{
+  display:flex!important;flex-wrap:wrap!important;gap:7px!important;
+}
+#page-tasks .task-summary,#page-tasks .task-stats{
+  background:#f4f2eb!important;
+  border:1px solid #e7e2d9!important;
+  border-radius:10px!important;
+  padding:13px!important;
+}
+#page-applications .list .item,
+#page-interview .list .item,
+#page-papers .list .item,
+#page-documents .list .item,
+#page-sources .list .item{
+  padding:13px 15px!important;
+}
+/* Data, rules and practice screens should read as trustworthy tools. */
+#page-data .notice,#page-admission .notice,#page-simulator .notice{
+  background:#f0eee7!important;
+  border-left:3px solid #8a8d73!important;
+}
+#page-admission .item,#page-simulator .item{padding:12px 14px!important}
+#page-simulator .panel{max-width:900px!important}
+#page-sources .panel{background:#fffefa!important}
+#page-documents .list .item{display:flex;align-items:center;gap:12px}
+@media(max-width:760px){
+  .page{padding-inline:14px!important}
+  .page>.heading{padding-bottom:14px!important;margin-bottom:16px!important}
+  .page>.heading h1{font-size:24px!important}
+  .page .panel{margin-block:11px!important;padding:15px!important}
+  .page .fieldrow{grid-template-columns:1fr!important}
+  .page .btn{min-height:44px!important}
+  #page-compare .compare-summary{padding:14px!important}
+  #page-compare .compare-table{min-width:620px!important}
+  #page-schools .school-search-workspace{padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .page.active{animation:none!important}
+  .page .btn{transition:none!important}
+}
