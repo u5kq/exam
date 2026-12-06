@@ -55,7 +55,7 @@
     if (portfolio) portfolioWrap.appendChild(portfolio);
     if (mission) daily.appendChild(mission);
 
-    shell.append(top, metrics, quick, focus, recent);
+    const metricsHead = document.createElement('div');\n    metricsHead.className = 'fh-home-section-heading';\n    metricsHead.innerHTML = '<div><span>YOUR OVERVIEW</span><h2>受験準備の現在地</h2><p>登録した記録から、いまの状況をひと目で確認できます。</p></div>';\n    metrics.prepend(metricsHead);\n\n    shell.append(top, quick, metrics, focus, recent);
     if (portfolio) shell.appendChild(portfolioWrap);
     if (mission) shell.appendChild(daily);
     if (privacy) shell.appendChild(privacy);
