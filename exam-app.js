@@ -92,13 +92,32 @@ async function ensureSchoolCatalog(prefecture=''){
   if(schoolCatalogLoadedPrefectures.has(name))return {name,ok:true,cached:true};
   if(!schoolCatalogLoadPromises.has(name)){
    const promise=(async()=>{
-    const response=await fetch(schoolCatalogShardFiles[name],{cache:'force-cache'});
-    if(!response.ok)throw new Error(name+'の高校データを取得できませんでした（HTTP '+response.status+'）');
-    const rows=await response.json();
-    if(!Array.isArray(rows))throw new Error(name+'の高校データ形式が正しくありません');
-    mergeSchoolCatalogRows(rows);
-    schoolCatalogLoadedPrefectures.add(name);
-    return {name,ok:true};
+    let lastError=null;
+    for(let attempt=0;attempt<3;attempt++){
+     let controller=null,timer=null;
+     try{
+      if(typeof AbortController!=='undefined')controller=new AbortController();
+      if(controller)timer=setTimeout(()=>controller.abort(),15000);
+      const response=await fetch(schoolCatalogShardFiles[name],{
+       cache:'no-cache',
+       ...(controller?{signal:controller.signal}:{})
+      });
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      const rows=await response.json();
+      if(!Array.isArray(rows)||!rows.length)throw new Error('データ形式が正しくありません');
+      const validRows=rows.filter(row=>Array.isArray(row)&&(row.length===7||row.length===9));
+      if(!validRows.length)throw new Error('有効な学校データがありません');
+      mergeSchoolCatalogRows(validRows);
+      schoolCatalogLoadedPrefectures.add(name);
+      return {name,ok:true,count:validRows.length};
+     }catch(error){
+      lastError=error;
+      if(attempt<2)await new Promise(resolve=>setTimeout(resolve,400*(attempt+1)));
+     }finally{
+      if(timer)clearTimeout(timer);
+     }
+    }
+    throw new Error(name+'の高校データを取得できませんでした（'+(lastError?.message||'通信エラー')+'）');
    })().catch(error=>{schoolCatalogLoadPromises.delete(name);throw error;});
    schoolCatalogLoadPromises.set(name,promise);
   }
@@ -106,7 +125,7 @@ async function ensureSchoolCatalog(prefecture=''){
  };
  // A failed prefecture must not cancel the remaining nationwide shards.
  // Load in moderate parallel batches to reduce total wait without flooding mobile networks.
- const batchSize=prefecture?1:8;
+ const batchSize=prefecture?1:10;
  for(let offset=0;offset<requested.length;offset+=batchSize){
   const batch=requested.slice(offset,offset+batchSize);
   const outcomes=await Promise.allSettled(batch.map(loadOne));
@@ -447,12 +466,16 @@ async function renderSchoolsAsync(){
 }
 
 function renderSchools(){
- renderSchoolsAsync().catch(error=>{
+ const rows=document.getElementById('schoolRows');
+ const count=document.getElementById('schoolCount');
+ if(rows&&!rows.dataset.hasResults)rows.innerHTML='<div class="notice" role="status" aria-live="polite">高校データを確認しています… 必要な地域のデータを読み込みます。</div>';
+ if(count)count.textContent='高校データを読み込み中…';
+ renderSchoolsAsync().then(()=>{if(rows)rows.dataset.hasResults='true'}).catch(error=>{
   console.error('folio.exam: school directory render failed',error);
   const rows=document.getElementById('schoolRows');
   const count=document.getElementById('schoolCount');
   if(count)count.textContent='高校一覧を表示できませんでした';
-  if(rows)rows.innerHTML='<div class="notice" role="alert">高校一覧の表示中に問題が発生しました。検索条件をリセットするか、ページを再読み込みしてください。保存データは削除していません。</div>';
+  if(rows)rows.innerHTML='<div class="notice" role="alert"><strong>高校一覧を読み込めませんでした。</strong><p>通信が一時的に不安定な可能性があります。保存済みの記録は変更していません。</p><button type="button" class="btn light" onclick="renderSchools()">もう一度読み込む</button></div>';
  });
 }
 
