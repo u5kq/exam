@@ -2431,7 +2431,7 @@ function addApplication(){const name=document.getElementById('appName').value.tr
 function renderApplications(){const el=document.getElementById('applicationRows');if(!el)return;el.innerHTML=applications.slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).map(a=>'<div class="item"><span><strong>'+esc(a.name)+'</strong><br><span class="muted">'+esc(a.date||'締切未設定')+'</span></span><span><select aria-label="進捗変更" onchange="changeApplication('+a.id+',this.value)">'+['未着手','準備中','確認待ち','完了'].map(s=>'<option '+(a.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select> <button class="btn light" onclick="removeApplication('+a.id+')">削除</button></span></div>').join('')||'<div class="empty">手続きはまだ登録されていません。</div>'}
 function changeApplication(id,status){const a=applications.find(x=>x.id===id);if(a){a.status=status;save('applications',applications);updateHome()}}
 function removeApplication(id){if(confirm('この手続きを削除しますか？')){applications=applications.filter(x=>x.id!==id);save('applications',applications);renderApplications();updateHome()}}
-function exportData(){const data={format:'folio.exam-backup',version:5,exportedAt:new Date().toISOString(),targetDate:examTargetDate,gradeTerm,schools,schoolDetails,mocks,grades,events,tasks,applications,compareIds,preps,papers,documents,sources};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='folio-exam-backup-'+localDateISO()+'.json';a.click();URL.revokeObjectURL(url)}
+function exportData(){const focusSessions=Object.fromEntries(Object.keys(localStorage).filter(key=>/^folioExam_focusSessions_\\d{4}-\\d{2}-\\d{2}$/.test(key)).map(key=>[key.slice('folioExam_focusSessions_'.length),Number(localStorage.getItem(key))||0]));const data={format:'folio.exam-backup',version:6,exportedAt:new Date().toISOString(),targetDate:examTargetDate,gradeTerm,schools,schoolDetails,mocks,grades,events,tasks,applications,compareIds,preps,papers,documents,sources,favoriteSchools:(()=>{try{const value=JSON.parse(localStorage.getItem('folioExam_favoriteSchools_v1')||'[]');return Array.isArray(value)?value:[]}catch(error){return[]}})(),applicationDraftRaw:localStorage.getItem('folioExam_simDraft'),focusSessions};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='folio-exam-backup-'+localDateISO()+'.json';a.click();URL.revokeObjectURL(url)}
 async function importData(){
  const file=document.getElementById('importFile')?.files?.[0];
  if(!file)return alert('JSONファイルを選択してください。');
@@ -2444,6 +2444,9 @@ async function importData(){
    if(d[key]!==undefined&&(!d[key]||typeof d[key]!=='object'||Array.isArray(d[key])))throw new Error('invalid '+key);
   }
   if(d.targetDate!==undefined&&typeof d.targetDate!=='string')throw new Error('invalid targetDate');
+  if(d.favoriteSchools!==undefined&&!Array.isArray(d.favoriteSchools))throw new Error('invalid favoriteSchools');
+  if(d.applicationDraftRaw!==undefined&&d.applicationDraftRaw!==null&&typeof d.applicationDraftRaw!=='string')throw new Error('invalid applicationDraftRaw');
+  if(d.focusSessions!==undefined){if(!d.focusSessions||typeof d.focusSessions!=='object'||Array.isArray(d.focusSessions))throw new Error('invalid focusSessions');for(const [date,count] of Object.entries(d.focusSessions)){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!Number.isInteger(count)||count<0)throw new Error('invalid focusSessions entry')}}
   if(!confirm('現在の記録をバックアップ内容で置き換えます。続けますか？'))return;
 
   const next={
@@ -2455,9 +2458,13 @@ async function importData(){
   const nextGradeTerm=typeof d.gradeTerm==='string'?d.gradeTerm:'';
   const entries=Object.entries(next).map(([key,value])=>['folioExam_'+key,JSON.stringify(value)]);
   entries.push(['folioExam_targetDate',targetDate],['folioExam_gradeTerm',nextGradeTerm]);
-  const previous=entries.map(([key])=>[key,localStorage.getItem(key)]);
+  const operations=entries.map(([key,value])=>({key,value}));
+  if(d.applicationDraftRaw!==undefined)operations.push({key:'folioExam_simDraft',value:d.applicationDraftRaw});
+  if(d.favoriteSchools!==undefined)operations.push({key:'folioExam_favoriteSchools_v1',value:JSON.stringify(d.favoriteSchools)});
+  if(d.focusSessions!==undefined){const prefix='folioExam_focusSessions_';const existing=Object.keys(localStorage).filter(key=>/^folioExam_focusSessions_\\d{4}-\\d{2}-\\d{2}$/.test(key));const incoming=new Set(Object.keys(d.focusSessions).map(date=>prefix+date));existing.forEach(key=>{if(!incoming.has(key))operations.push({key,value:null})});Object.entries(d.focusSessions).forEach(([date,count])=>operations.push({key:prefix+date,value:String(count)}));}
+  const previous=operations.map(({key})=>[key,localStorage.getItem(key)]);
   try{
-   for(const [key,value] of entries)localStorage.setItem(key,value);
+   for(const {key,value} of operations){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}
   }catch(storageError){
    previous.forEach(([key,value])=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch(rollbackError){}});
    throw storageError;
