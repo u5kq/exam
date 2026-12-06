@@ -52,3 +52,18 @@ table{border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Exam mode accent system — monochrome surfaces, distinct mode accents. */
+:root{--mode-accent:#315fce;--mode-soft:#edf3ff}
+body.exam-mode-highschool{--accent:#315fce;--soft:#edf3ff;--mode-accent:#315fce;--mode-soft:#edf3ff}
+body.exam-mode-highschool .eyebrow,
+body.exam-mode-highschool .nav button.active,
+body.exam-mode-highschool .nav button:hover,
+body.exam-mode-highschool .bottomnav button.active{color:var(--mode-accent)}
+body.exam-mode-highschool .nav button.active,
+body.exam-mode-highschool .nav button:hover{background:var(--mode-soft)}
+body.exam-mode-highschool .progress i,
+body.exam-mode-highschool .bar i{background:var(--mode-accent)}
+body.exam-mode-highschool .btn:not(.light),
+body.exam-mode-highschool .primary-btn{background:#17191f}
