@@ -493,6 +493,23 @@
             <article class="entry-summary-card summary-highschool"><span>03 · HIGH SCHOOL</span><b>高校受験</b><p>学校検索・比較・成績や学習の記録などを備えたモード。</p><small>利用可能</small></article>
             <article class="entry-summary-card summary-university"><span>04 · UNIVERSITY</span><b>大学受験</b><p>大学・学部選びから入試準備までを支える構想です。</p><small>開発予定</small></article>
           </div>
+          <section class="entry-howto" aria-labelledby="entryHowTitle">
+            <div class="entry-how-heading"><p class="entry-kicker">HOW TO USE</p><h3 id="entryHowTitle">自分のペースで、受験準備を整理。</h3><p>folio.examは、情報を集めるだけでなく、候補を整理し、今の状況を確認するための場所です。</p></div>
+            <ol class="entry-how-steps">
+              <li><span>STEP 01</span><div><b>受験モードを選ぶ</b><p>小学校・中学校・高校・大学から、自分の進路に合うモードを選択します。</p></div></li>
+              <li><span>STEP 02</span><div><b>必要な情報を確認する</b><p>学校や入試に関する情報を探し、気になる点や比較したい条件を整理します。</p></div></li>
+              <li><span>STEP 03</span><div><b>記録して振り返る</b><p>成績や模試、学習の状況を記録し、次に確認したいことを見つけます。</p></div></li>
+            </ol>
+          </section>
+          <section class="entry-principles" aria-label="folio.examの基本方針">
+            <div><p class="entry-kicker">OUR PRINCIPLES</p><h3>大切にしていること。</h3></div>
+            <div class="entry-principle-grid">
+              <article><b>見やすさ</b><p>情報を詰め込みすぎず、必要な内容を落ち着いて確認できる画面を目指します。</p></article>
+              <article><b>整理しやすさ</b><p>学校・成績・学習の情報を分けて整理し、あとから振り返りやすくします。</p></article>
+              <article><b>情報の確かさ</b><p>募集要項や日程など重要な情報は、必ず学校・自治体などの公式発表も確認してください。</p></article>
+            </div>
+          </section>
+          <p class="entry-disclaimer">※利用できる機能はモードや開発状況によって異なります。掲載情報は進路選択の参考として活用し、出願条件・日程・費用などは必ず各学校の最新の公式情報で確認してください。</p>
         </section>
       </main>
       <footer class="public-footer entry-footer"><span class="footer-brand">folio.exam</span><div class="footer-links"><button type="button" data-policy="privacy">プライバシー</button><button type="button" data-policy="terms">利用ポリシー</button><button type="button" data-policy="safety">安全・免責事項</button></div></footer>
