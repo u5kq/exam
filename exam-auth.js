@@ -532,9 +532,9 @@
     gate.classList.add('screen-transitioning');
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       gate.querySelectorAll('.screen-active').forEach(el=>el.classList.remove('screen-active'));
-      if(target==='landing'){landing.hidden=false;landing.classList.add('screen-active')}
-      if(target==='chooser'){modeView.hidden=false;modeChooser.hidden=false;renewalView.hidden=true;modeView.classList.add('screen-active')}
-      if(target==='login'){modeView.hidden=true;loginView.classList.add('open','screen-active')}
+      if(target==='landing'){landing.hidden=false;modeView.hidden=true;loginView.classList.remove('open');landing.classList.add('screen-active')}
+      if(target==='chooser'){landing.hidden=true;modeView.hidden=false;loginView.classList.remove('open');modeChooser.hidden=false;renewalView.hidden=true;modeView.classList.add('screen-active')}
+      if(target==='login'){landing.hidden=true;modeView.hidden=true;loginView.classList.add('open','screen-active')}
       gate.classList.remove('screen-transitioning');
     }));
   };
