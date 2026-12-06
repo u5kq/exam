@@ -714,6 +714,59 @@
     .exam-page-tools{color:#716e65}
   `;
 
+
+  style.textContent += `
+    .command-modal{
+      background:#fffefa!important;border:1px solid #e5e0d7!important;
+      border-radius:15px!important;box-shadow:0 24px 70px rgba(41,40,35,.16)!important;
+      color:#292823!important;
+    }
+    .command-search{border-bottom:1px solid #e8e3da!important}
+    .command-search input{color:#292823!important;background:transparent!important}
+    .command-label{color:#898579!important;letter-spacing:1.35px!important}
+    .command-results button{color:#454239!important;border-radius:8px!important}
+    .command-results button:hover,.command-results button.active{background:#eeece4!important;color:#34372f!important}
+    .command-foot{background:#f7f5ef!important;border-top:1px solid #e8e3da!important;color:#716e65!important}
+    .command-backdrop{background:rgba(41,40,35,.28)!important;backdrop-filter:blur(4px)}
+    .mobile-more-panel{
+      background:#fffefa!important;color:#292823!important;
+      border:1px solid #e5e0d7!important;box-shadow:0 -12px 40px rgba(41,40,35,.12)!important;
+    }
+    .mobile-more-head{border-bottom:1px solid #e8e3da!important}
+    .mobile-more-head strong{color:#292823!important}
+    .mobile-more-head small,.mobile-more-legal{color:#716e65!important}
+    .mobile-more-grid button{
+      background:#f8f6f0!important;border:1px solid #e7e2d9!important;
+      color:#454239!important;border-radius:10px!important;
+    }
+    .mobile-more-grid button b{color:#7a8065!important}
+    .mobile-more-grid button:active{background:#eeece4!important}
+    .mobile-more-legal{border-top:1px solid #e8e3da!important}
+    .mobile-more-legal a,.mobile-more-legal button{color:#666d52!important}
+    .exam-page-tools button{
+      color:#666359!important;background:#fffefa!important;
+      border:1px solid #e5e0d7!important;border-radius:7px!important;
+    }
+    .exam-page-tools button:hover{background:#eeece4!important;color:#34372f!important}
+    .exam-toast{
+      background:#34372f!important;color:#fffefa!important;
+      border:1px solid #4a4e40!important;border-radius:9px!important;
+      box-shadow:0 8px 24px rgba(41,40,35,.16)!important;
+    }
+    .app-dialog{
+      background:#fffefa!important;color:#292823!important;
+      border:1px solid #e5e0d7!important;border-radius:15px!important;
+    }
+    .app-dialog .dialog-head{border-bottom:1px solid #e8e3da!important}
+    .app-dialog input,.app-dialog select,.app-dialog textarea{
+      background:#fffefa!important;color:#292823!important;border-color:#d9d4c9!important;
+    }
+    @media(max-width:820px){
+      .mobile-more-panel{border-radius:17px 17px 0 0!important}
+      .mobile-more-grid button{min-height:76px!important}
+    }
+  `;
+
   document.head.appendChild(style);
 
   pages.forEach((page)=>{
