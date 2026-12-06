@@ -593,3 +593,175 @@ body.exam-mode-highschool .fh-more-grid .fh-mobile-link{
     gap:8px;
   }
 }
+
+
+/* High school directory — complete usability refinement */
+body.exam-mode-highschool .school-directory-notice{
+  margin:0 0 14px!important;padding:13px 15px!important;
+  border:1px solid #e8e9eb!important;border-radius:11px!important;
+  background:#fff!important;color:#666b73!important;
+  font-size:11px!important;line-height:1.85!important;
+}
+body.exam-mode-highschool .school-directory-notice strong{color:#292c31!important}
+body.exam-mode-highschool .school-search-intro{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:18px;margin-bottom:15px;
+}
+body.exam-mode-highschool .school-search-intro h3{
+  margin:4px 0 7px!important;font-size:16px!important;letter-spacing:-.02em;
+}
+body.exam-mode-highschool .school-search-intro p{
+  margin:4px 0;color:#737780;font-size:11px;line-height:1.75;
+}
+body.exam-mode-highschool .school-search-main{
+  display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;
+  align-items:start;padding:16px!important;border:1px solid #e5e6e8;
+  border-radius:11px;background:#fff;
+}
+body.exam-mode-highschool .school-search-icon{padding-top:23px;color:#626770;font-size:24px}
+body.exam-mode-highschool .school-search-field{min-width:0}
+body.exam-mode-highschool .school-search-input-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 76px 62px;
+  gap:7px;align-items:stretch;
+}
+body.exam-mode-highschool .school-search-input-row input{
+  width:100%;min-width:0;height:44px!important;padding:0 13px!important;
+  border:1px solid #dfe1e4!important;border-radius:9px!important;
+  background:#fff!important;color:#24272c!important;font-size:13px!important;
+}
+body.exam-mode-highschool .school-search-input-row input:focus{
+  outline:2px solid rgba(49,95,196,.14);border-color:#8b9fc8!important;
+}
+body.exam-mode-highschool .school-search-submit,
+body.exam-mode-highschool .school-search-clear{
+  min-height:44px;border-radius:9px;font:inherit;font-size:11px;font-weight:700;
+  cursor:pointer;
+}
+body.exam-mode-highschool .school-search-submit{
+  border:1px solid #24272c;background:#24272c;color:#fff;
+}
+body.exam-mode-highschool .school-search-clear{
+  border:1px solid #e1e3e6;background:#fff;color:#676c74;
+}
+body.exam-mode-highschool .school-search-suggestions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;
+}
+body.exam-mode-highschool .school-search-suggestions>span{
+  margin-right:2px;color:#92969d;font-size:10px;
+}
+body.exam-mode-highschool .school-search-suggestions button{
+  min-height:28px;padding:0 10px;border:1px solid #e5e6e8;
+  border-radius:20px;background:#fafafa;color:#565b63;
+  font:inherit;font-size:10px;cursor:pointer;
+}
+body.exam-mode-highschool .school-search-suggestions button:active{
+  background:#eef1f6;border-color:#cbd3e1;
+}
+body.exam-mode-highschool .school-filter-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:17px 0 9px;
+}
+body.exam-mode-highschool .school-filter-heading strong{font-size:12px;color:#30343a}
+body.exam-mode-highschool .school-filter-heading span{font-size:10px;color:#969aa1}
+body.exam-mode-highschool .school-filter-grid-enhanced{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;
+}
+body.exam-mode-highschool .school-filter-grid-enhanced .field{
+  min-width:0;padding:10px;border:1px solid #e9eaec;border-radius:9px;background:#fff;
+}
+body.exam-mode-highschool .school-filter-grid-enhanced .field label{
+  display:block;margin:0 0 6px;color:#777c84;font-size:10px;font-weight:700;
+}
+body.exam-mode-highschool .school-filter-grid-enhanced select,
+body.exam-mode-highschool .school-filter-grid-enhanced input{
+  width:100%;min-width:0;min-height:38px;padding:0 9px;
+  border:1px solid #e2e4e7;border-radius:7px;background:#fff;
+  color:#34383e;font:inherit;font-size:11px;
+}
+body.exam-mode-highschool .school-filter-footer{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:11px;padding-top:10px;border-top:1px solid #eceef0;
+}
+body.exam-mode-highschool .school-filter-footer>span{
+  color:#858991;font-size:10px;line-height:1.6;
+}
+body.exam-mode-highschool .school-filter-reset{
+  flex:0 0 auto;padding:7px 9px;border:1px solid #e4e5e7;
+  border-radius:8px;background:#fff;color:#555a62;font:inherit;font-size:10px;
+}
+body.exam-mode-highschool .school-results-heading{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+  margin:22px 2px 10px;
+}
+body.exam-mode-highschool .school-results-heading h3{
+  margin:3px 0 2px;font-size:16px;color:#282b30;
+}
+body.exam-mode-highschool .school-results-heading p{
+  margin:0;color:#858991;font-size:10px;line-height:1.6;
+}
+body.exam-mode-highschool .school-results-note{
+  flex:0 0 auto;padding:6px 9px;border:1px solid #e7e8ea;
+  border-radius:7px;background:#fff;color:#858991;font-size:9px;
+}
+body.exam-mode-highschool #schoolCount{
+  margin:6px 0 0;color:#666c74;font-size:10px;line-height:1.6;
+  font-variant-numeric:tabular-nums;
+}
+body.exam-mode-highschool .unified-search-results{display:grid;gap:10px}
+body.exam-mode-highschool .unified-result-card{
+  padding:15px!important;border:1px solid #e6e8eb!important;
+  border-radius:11px!important;background:#fff!important;
+}
+body.exam-mode-highschool .unified-result-title{
+  color:#24272c!important;font-size:14px!important;font-weight:800!important;
+}
+body.exam-mode-highschool .unified-result-meta{
+  margin-top:6px;color:#646a73!important;font-size:11px!important;line-height:1.7!important;
+}
+body.exam-mode-highschool .unified-result-research{
+  margin-top:5px;color:#90949b!important;font-size:10px!important;
+}
+body.exam-mode-highschool .unified-result-actions{
+  display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:11px;
+}
+body.exam-mode-highschool .unified-result-actions a,
+body.exam-mode-highschool .unified-result-actions button{
+  min-height:34px;padding:7px 10px;border:1px solid #e4e6e8;
+  border-radius:8px;background:#fff;color:#4e545d;font-size:10px;
+  text-decoration:none;
+}
+body.exam-mode-highschool .school-print-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border:1px solid #e7e8ea;border-radius:9px;background:#fff;
+  color:#6d727a;font-size:10px;
+}
+@media(max-width:680px){
+ body.exam-mode-highschool .school-directory-panel{padding:12px!important}
+ body.exam-mode-highschool .school-search-workspace{padding:11px!important}
+ body.exam-mode-highschool .school-search-main{
+  grid-template-columns:20px minmax(0,1fr);gap:7px;padding:10px!important;
+ }
+ body.exam-mode-highschool .school-search-icon{padding-top:25px;font-size:19px}
+ body.exam-mode-highschool .school-search-input-row{
+  grid-template-columns:minmax(0,1fr) 58px;gap:6px;
+ }
+ body.exam-mode-highschool .school-search-input-row input{height:42px!important;font-size:12px!important}
+ body.exam-mode-highschool .school-search-submit{min-height:42px}
+ body.exam-mode-highschool .school-search-clear{
+  grid-column:1/-1;min-height:32px;
+ }
+ body.exam-mode-highschool .school-search-suggestions{gap:5px}
+ body.exam-mode-highschool .school-search-suggestions button{min-height:27px;padding:0 8px}
+ body.exam-mode-highschool .school-filter-grid-enhanced{grid-template-columns:1fr 1fr!important;gap:7px!important}
+ body.exam-mode-highschool .school-filter-grid-enhanced .field{padding:8px}
+ body.exam-mode-highschool .school-filter-grid-enhanced select,
+ body.exam-mode-highschool .school-filter-grid-enhanced input{font-size:10px;min-height:36px}
+ body.exam-mode-highschool .school-filter-footer{align-items:flex-start;flex-direction:column}
+ body.exam-mode-highschool .school-filter-reset{align-self:flex-end}
+ body.exam-mode-highschool .school-results-heading{align-items:flex-start;margin-top:18px}
+ body.exam-mode-highschool .school-results-heading h3{font-size:15px}
+ body.exam-mode-highschool .school-results-note{font-size:8px}
+ body.exam-mode-highschool .unified-result-card{padding:12px!important}
+ body.exam-mode-highschool .unified-result-actions a,
+ body.exam-mode-highschool .unified-result-actions button{flex:1 1 auto;justify-content:center}
+}
