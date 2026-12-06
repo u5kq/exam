@@ -31,7 +31,7 @@
 
 ## 監査
 
-リポジトリのルートで次を実行します。
+GitHub Actionsでも生成後に自動実行します。ローカルではリポジトリのルートで次を実行します。
 
 ```bash
 python3 scripts/audit-school-data.py
