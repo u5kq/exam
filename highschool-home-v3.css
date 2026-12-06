@@ -1,0 +1,48 @@
+/* High School Home v3 — clearer dashboard hierarchy */
+body.exam-mode-highschool .fh-home-v3{display:flex;flex-direction:column;gap:22px;max-width:1120px;margin:0 auto}
+body.exam-mode-highschool .fh-home-top{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+body.exam-mode-highschool .fh-home-v3>.heading{margin:0!important}
+body.exam-mode-highschool .fh-home-v3>.heading h1{font-size:clamp(26px,3.2vw,36px)!important;letter-spacing:-1.25px!important}
+body.exam-mode-highschool .fh-home-v3>.heading .sub{font-size:12px!important}
+body.exam-mode-highschool .fh-home-v3 .home-hero{padding:22px 24px!important;border-radius:15px!important}
+body.exam-mode-highschool .fh-home-v3 .home-countdown{align-items:center}
+body.exam-mode-highschool .fh-home-v3 .countdown-value{font-size:clamp(30px,4vw,43px)!important;letter-spacing:-1.5px}
+body.exam-mode-highschool .fh-home-section{min-width:0}
+body.exam-mode-highschool .fh-home-metrics .home-stat-grid{margin:0!important;gap:10px!important}
+body.exam-mode-highschool .fh-home-metrics .home-stat{min-height:116px!important;padding:16px!important;text-align:left!important}
+body.exam-mode-highschool .fh-home-metrics .home-stat strong{font-size:28px!important;letter-spacing:-1px}
+body.exam-mode-highschool .fh-home-quick .home-launch{margin:0!important}
+body.exam-mode-highschool .fh-home-quick .home-section-head{margin-bottom:12px}
+body.exam-mode-highschool .fh-home-quick .home-section-head h2,
+body.exam-mode-highschool .fh-home-priority .home-section-head h2{font-size:16px!important}
+body.exam-mode-highschool .fh-home-quick .home-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+body.exam-mode-highschool .fh-home-quick .home-quick-grid button{min-height:102px!important;padding:13px!important;text-align:left!important}
+body.exam-mode-highschool .fh-home-quick .home-quick-grid button>span{font-size:18px!important}
+body.exam-mode-highschool .fh-home-quick .home-quick-grid button b{font-size:11px!important}
+body.exam-mode-highschool .fh-home-quick .home-quick-grid button small{font-size:9px!important;line-height:1.55}
+body.exam-mode-highschool .fh-home-priority .home-columns,
+body.exam-mode-highschool .fh-home-recent .home-columns{margin:0!important;gap:11px!important}
+body.exam-mode-highschool .fh-home-priority .home-panel,
+body.exam-mode-highschool .fh-home-recent .home-panel{height:100%;padding:17px!important}
+body.exam-mode-highschool .fh-home-priority .home-panel-head h3,
+body.exam-mode-highschool .fh-home-recent .home-panel-head h3{font-size:13px!important}
+body.exam-mode-highschool .fh-home-portfolio .portfolio-hub{margin:0!important}
+body.exam-mode-highschool .fh-home-daily{border:1px solid #e5e6e8;border-radius:12px;background:#fff;overflow:hidden}
+body.exam-mode-highschool .fh-home-daily>summary{padding:15px 17px;cursor:pointer;list-style:none;font-size:12px;font-weight:750;color:#34363b}
+body.exam-mode-highschool .fh-home-daily>summary::-webkit-details-marker{display:none}
+body.exam-mode-highschool .fh-home-daily>summary:after{content:'＋';float:right;color:#777}
+body.exam-mode-highschool .fh-home-daily[open]>summary:after{content:'－'}
+body.exam-mode-highschool .fh-home-daily>.mission-room{margin:0!important;padding:0 14px 14px}
+body.exam-mode-highschool .fh-home-v3 .home-privacy{margin:0!important;padding:12px 2px;color:#858990;font-size:9px;line-height:1.8}
+@media(max-width:760px){
+ body.exam-mode-highschool .fh-home-v3{gap:16px}
+ body.exam-mode-highschool .fh-home-v3 .home-hero{padding:17px!important}
+ body.exam-mode-highschool .fh-home-metrics .home-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.exam-mode-highschool .fh-home-metrics .home-stat{min-height:105px!important;padding:13px!important}
+ body.exam-mode-highschool .fh-home-quick .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.exam-mode-highschool .fh-home-quick .home-quick-grid button{min-height:92px!important}
+ body.exam-mode-highschool .fh-home-priority .home-columns,
+ body.exam-mode-highschool .fh-home-recent .home-columns{grid-template-columns:1fr!important}
+ body.exam-mode-highschool .fh-home-v3>.heading h1{font-size:26px!important}
+}
+@media(prefers-reduced-motion:reduce){body.exam-mode-highschool .fh-home-v3 *{scroll-behavior:auto!important}}
