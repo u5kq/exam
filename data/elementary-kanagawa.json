@@ -40,7 +40,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://elementary.lca.ed.jp/wp-content/themes/lca-elementary/images/common/logomark.webp",
+      "crest_source_url": "https://elementary.lca.ed.jp/about/philosophy/"
     },
     {
       "record_key": "kanagawa-02",
@@ -375,7 +377,9 @@
       "exam_date": null,
       "selection_method": null,
       "exam_fee": null,
-      "tuition": null
+      "tuition": null,
+      "crest_url": "https://seisen-e.ac.jp/about/img/symbol_img01.jpg",
+      "crest_source_url": "https://seisen-e.ac.jp/about/index.html"
     },
     {
       "record_key": "kanagawa-16",
