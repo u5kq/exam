@@ -2634,36 +2634,35 @@ function logoutHighSchoolMode(){
  closeLogin();closePolicy();closeCommand();closeMobileMore();
  window.location.reload();
 }
-function openLogin(){closePolicy();document.getElementById("loginBackdrop").classList.add("open");document.getElementById("loginDialog").classList.add("open")}function closeLogin(){document.getElementById("loginBackdrop").classList.remove("open");document.getElementById("loginDialog").classList.remove("open")}function openPolicy(kind){closeLogin();const data={privacy:["プライバシーポリシー","<p>入力した高校候補、成績、模試、タスク、予定は現在、利用中のブラウザのlocalStorageに保存されます。サーバー送信・端末間同期は未実装です。</p><h3>個人情報</h3><p>氏名・住所・受験番号・パスワードなど特定につながる情報や秘密情報は入力しないでください。出願練習は架空情報を使用してください。</p><h3>未成年の利用</h3><p>進路や出願に関する重要な判断は、保護者や学校の先生と確認してください。</p><h3>データ管理</h3><p>ブラウザデータの削除や端末変更で記録が失われる場合があります。必要に応じてバックアップしてください。</p>"],terms:["利用ポリシー","<p>本サービスは高校入試の情報整理・学習支援を目的とする補助ツールです。</p><h3>情報の正確性</h3><p>学校情報、募集要項、選抜基準、日程、費用は必ず自治体・学校の最新公式資料で確認してください。</p><h3>合否・出願</h3><p>計算や分析は参考情報であり、合格を保証しません。実際の出願送信・決済は行いません。</p><h3>禁止事項</h3><p>他人の個人情報の入力、なりすまし、不正利用を禁止します。</p>"],safety:["安全・免責事項","<p>folio.examは学校・教育委員会・出願システムの公式サービスではありません。</p><h3>公式情報を優先</h3><p>出願条件、期限、必要書類、費用は必ず公式案内で確認してください。</p><h3>データ保護</h3><p>共有端末では利用後のデータ管理に注意し、バックアップを他人と共有しないでください。認証・クラウド同期は未実装です。</p><h3>免責</h3><p>本サービスは公式機関に代わる判断や保証を行いません。</p>"]}[kind]||["ポリシー","<p>内容を確認してください。</p>"];document.getElementById("policyTitle").textContent=data[0];document.getElementById("policyContent").innerHTML=data[1];document.getElementById("policyBackdrop").classList.add("open");document.getElementById("policyDialog").classList.add("open")}function closePolicy(){document.getElementById("policyBackdrop").classList.remove("open");document.getElementById("policyDialog").classList.remove("open")}function bindSchoolSearchControls(){
+function openLogin(){closePolicy();document.getElementById("loginBackdrop").classList.add("open");document.getElementById("loginDialog").classList.add("open")}function closeLogin(){document.getElementById("loginBackdrop").classList.remove("open");document.getElementById("loginDialog").classList.remove("open")}function openPolicy(kind){closeLogin();const data={privacy:["プライバシーポリシー","<p>入力した高校候補、成績、模試、タスク、予定は現在、利用中のブラウザのlocalStorageに保存されます。サーバー送信・端末間同期は未実装です。</p><h3>個人情報</h3><p>氏名・住所・受験番号・パスワードなど特定につながる情報や秘密情報は入力しないでください。出願練習は架空情報を使用してください。</p><h3>未成年の利用</h3><p>進路や出願に関する重要な判断は、保護者や学校の先生と確認してください。</p><h3>データ管理</h3><p>ブラウザデータの削除や端末変更で記録が失われる場合があります。必要に応じてバックアップしてください。</p>"],terms:["利用ポリシー","<p>本サービスは高校入試の情報整理・学習支援を目的とする補助ツールです。</p><h3>情報の正確性</h3><p>学校情報、募集要項、選抜基準、日程、費用は必ず自治体・学校の最新公式資料で確認してください。</p><h3>合否・出願</h3><p>計算や分析は参考情報であり、合格を保証しません。実際の出願送信・決済は行いません。</p><h3>禁止事項</h3><p>他人の個人情報の入力、なりすまし、不正利用を禁止します。</p>"],safety:["安全・免責事項","<p>folio.examは学校・教育委員会・出願システムの公式サービスではありません。</p><h3>公式情報を優先</h3><p>出願条件、期限、必要書類、費用は必ず公式案内で確認してください。</p><h3>データ保護</h3><p>共有端末では利用後のデータ管理に注意し、バックアップを他人と共有しないでください。認証・クラウド同期は未実装です。</p><h3>免責</h3><p>本サービスは公式機関に代わる判断や保証を行いません。</p>"]}[kind]||["ポリシー","<p>内容を確認してください。</p>"];document.getElementById("policyTitle").textContent=data[0];document.getElementById("policyContent").innerHTML=data[1];document.getElementById("policyBackdrop").classList.add("open");document.getElementById("policyDialog").classList.add("open")}function closePolicy(){document.getElementById("policyBackdrop").classList.remove("open");document.getElementById("policyDialog").classList.remove("open")}function runSchoolSearchNow(){
+ clearTimeout(schoolSearchTimer);
+ schoolSearchTimer=null;
+ schoolResultLimit=24;
+ renderSchools();
+}
+function bindSchoolSearchControls(){
  const input=document.getElementById('schoolSearch');
- if(input){input.disabled=false;input.readOnly=false;input.tabIndex=0;}
- /* One capture-phase event path avoids duplicate handlers and keeps iOS/iPad
-    controls working even when the directory is moved or re-rendered. */
- if(!document.documentElement.dataset.schoolDirectoryEventsBound){
-  document.documentElement.dataset.schoolDirectoryEventsBound='true';
-  document.addEventListener('input',event=>{
-   if(event.target&&event.target.id==='schoolSearch')scheduleSchoolSearch();
-  },true);
-  document.addEventListener('search',event=>{
-   if(event.target&&event.target.id==='schoolSearch')scheduleSchoolSearch();
-  },true);
-  document.addEventListener('keydown',event=>{
-   if(event.target&&event.target.id==='schoolSearch'&&event.key==='Enter'){
+ const submit=document.getElementById('schoolSearchSubmit');
+ if(input&&!input.dataset.searchBound){
+  input.dataset.searchBound='true';
+  input.disabled=false;
+  input.readOnly=false;
+  input.tabIndex=0;
+  input.addEventListener('input',()=>scheduleSchoolSearch());
+  input.addEventListener('search',()=>runSchoolSearchNow());
+  input.addEventListener('keydown',event=>{
+   if(event.key==='Enter'){
     event.preventDefault();
-    scheduleSchoolSearch();
+    runSchoolSearchNow();
    }
-  },true);
-  document.addEventListener('click',event=>{
-   const trigger=event.target&&event.target.closest?event.target.closest('#schoolSearchSubmit'):null;
-   if(!trigger)return;
+  });
+ }
+ if(submit&&!submit.dataset.searchBound){
+  submit.dataset.searchBound='true';
+  submit.addEventListener('click',event=>{
    event.preventDefault();
-   event.stopPropagation();
-   document.getElementById('schoolSearch')?.focus();
-   scheduleSchoolSearch();
-  },true);
-  /* Filter selects use their native onchange handlers. Do not intercept their
-     change events here: stopping propagation prevents the inline handlers
-     from ever running on iOS, iPadOS and desktop browsers. */
+   runSchoolSearchNow();
+  });
  }
 }
 function initExamLab(){const q=document.getElementById('dailyQuote');if(q)q.textContent=dailyNotes[Math.floor((Date.now()/86400000)%dailyNotes.length)];paintFocus();renderCommandResults();bindSchoolSearchControls();bindCompareControls()}
