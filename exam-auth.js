@@ -259,6 +259,13 @@
     #examAuthGate .mode-back:hover{background:#ededee}
     @media(max-width:680px){#examAuthGate .mode-view{padding:26px 16px}#examAuthGate .mode-heading{margin-bottom:20px}#examAuthGate .mode-grid{grid-template-columns:1fr;gap:9px}#examAuthGate .mode-card{min-height:0;display:grid;grid-template-columns:43px minmax(0,1fr);column-gap:13px;padding:15px;border-radius:14px}#examAuthGate .mode-icon{grid-row:1 / span 3;width:40px;height:40px;margin:0}#examAuthGate .mode-name{font-size:17px;margin:3px 0}#examAuthGate .mode-desc{min-height:0}#examAuthGate .mode-status{grid-column:2;padding-top:9px}#examAuthGate .mode-card{min-height:0;padding:15px;grid-template-columns:42px minmax(0,1fr);row-gap:1px}#examAuthGate .mode-card[data-mode="highschool"]:after{top:13px;right:12px;font-size:8px}#examAuthGate .mode-en{padding-right:56px}#examAuthGate .mode-heading h2{font-size:27px}#examAuthGate .mode-intro{margin-top:13px;gap:6px}#examAuthGate .mode-intro span{font-size:9px;padding:6px 9px}#examAuthGate .renewal-details{grid-template-columns:1fr;gap:7px;margin:18px 0}#examAuthGate .renewal-detail{padding:11px}#examAuthGate .renewal-card{padding:25px 19px}}
   `;
+  style.textContent += `
+    #examAuthGate .landing-status{display:inline-flex;align-items:center;gap:8px;margin-bottom:17px;padding:7px 11px;border:1px solid #e4e5e7;border-radius:99px;background:#fff;color:#555963;font-size:9px;font-weight:850;letter-spacing:1px}
+    #examAuthGate .landing-status-dot{width:7px;height:7px;border-radius:50%;background:#17191f;box-shadow:0 0 0 3px #ededee}
+    #examAuthGate .hero h1{max-width:660px}
+    #examAuthGate .hero-copy{max-width:470px}
+    @media(max-width:620px){#examAuthGate .landing-status{margin-bottom:13px;font-size:8px;padding:7px 9px}#examAuthGate .hero h1{font-size:clamp(36px,10vw,48px);letter-spacing:-1.8px}#examAuthGate .hero-copy{font-size:13px;line-height:1.9}}
+  `;
   document.head.appendChild(style);
   document.body.classList.add('exam-locked');
 
@@ -277,6 +284,7 @@
       <main class="landing-main">
         <section class="hero">
           <div>
+            <div class="landing-status"><span class="landing-status-dot"></span> HIGH SCHOOL MODE · FIRST</div>
             <div class="eyebrow">A CLEARER WAY TO PREPARE</div>
             <h1>受験のすべてを、<span>ひとつの場所に。</span></h1>
             <p class="hero-copy">高校探し、成績管理、模試の分析、学習計画、出願準備まで。必要な情報と次の一歩を、すっきり整理する受験生のためのワークスペース。</p>
