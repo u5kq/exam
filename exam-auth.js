@@ -216,7 +216,7 @@
     #examAuthGate .mode-heading{text-align:center;margin:0 auto 28px}
     #examAuthGate .mode-heading h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1.3px;margin:12px 0 9px}
     #examAuthGate .mode-heading p{font-size:12px;line-height:1.9;color:#737780;margin:0}
-    #examAuthGate .mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    #examAuthGate .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
     #examAuthGate .mode-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:245px;padding:22px;border:1px solid #e1e2e5;border-radius:18px;background:#fff;color:#17191f;box-shadow:0 8px 26px #17191f08;transition:transform .18s,border-color .18s}
     #examAuthGate .mode-card:hover{transform:translateY(-3px);border-color:#9b9da3}
     #examAuthGate .mode-card:focus-visible{outline:3px solid #aeb1b8;outline-offset:3px}
@@ -284,25 +284,26 @@
       <main class="landing-main">
         <section class="hero">
           <div>
-            <div class="landing-status"><span class="landing-status-dot"></span> JUNIOR · HIGH SCHOOL · UNIVERSITY</div>
+            <div class="landing-status"><span class="landing-status-dot"></span> ELEMENTARY · JUNIOR · HIGH SCHOOL · UNIVERSITY</div>
             <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
             <h1>その挑戦に、<span>確かな道しるべを。</span></h1>
-            <p class="hero-copy">中学・高校・大学、それぞれの受験に必要な情報と準備をひとつに。学校選びから学習の記録、入試に向けたスケジュールまで、あなたの次の一歩を支える総合受験プラットフォーム。</p>
+            <p class="hero-copy">小学校・中学校・高校・大学、それぞれの進路選択と受験準備を支える総合プラットフォーム。学校検索から学習の記録、入試に向けた準備まで、次の一歩をひとつの場所に。</p>
             <div class="hero-actions">
               <button class="primary" type="button" data-open-login>Folio IDでログイン <span aria-hidden="true">→</span></button>
               <button class="secondary" type="button" data-demo>デモで試してみる</button>
             </div>
-            <p class="micro-note">3つの受験モードから、自分に合ったサポートを選べます。高校受験モードを先行公開中です。</p>
+            <p class="micro-note">4つの受験モードを用意。高校受験モードを先行対応し、小学校受験は学校検索を中心に準備します。</p>
           </div>
-          <div class="preview mode-preview" aria-label="中学受験・高校受験・大学受験の3つのモード">
-            <div class="preview-top"><span>FOLIO.EXAM / THREE MODES</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
-            <div class="mode-preview-head"><span>ONE PLATFORM, THREE PATHS</span><strong>中学・高校・大学の受験を、ひとつの場所から。</strong><small>それぞれの目標に合わせた、情報整理と受験準備を。</small></div>
+          <div class="preview mode-preview" aria-label="小学校受験・中学受験・高校受験・大学受験の4つのモード">
+            <div class="preview-top"><span>FOLIO.EXAM / FOUR MODES</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
+            <div class="mode-preview-head"><span>ONE PLATFORM, FOUR PATHS</span><strong>小学校から大学まで、進路選択をひとつの場所から。</strong><small>それぞれの段階に合わせた学校情報と受験準備を。</small></div>
             <div class="mode-preview-list">
+              <div class="mode-preview-item elementary"><span class="mode-preview-icon">小</span><span><b>小学校受験</b><small>ELEMENTARY SCHOOL</small></span><em>学校検索を準備</em></div>
               <div class="mode-preview-item junior"><span class="mode-preview-icon">中</span><span><b>中学受験</b><small>JUNIOR HIGH SCHOOL</small></span><em>リニューアル中</em></div>
               <div class="mode-preview-item highschool"><span class="mode-preview-icon">高</span><span><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行対応</em></div>
               <div class="mode-preview-item university"><span class="mode-preview-icon">大</span><span><b>大学受験</b><small>UNIVERSITY</small></span><em>リニューアル中</em></div>
             </div>
-            <div class="mode-preview-foot"><span>01 — 03</span><span>FIND YOUR NEXT STEP <b>↗</b></span></div>
+            <div class="mode-preview-foot"><span>01 — 04</span><span>FIND YOUR NEXT STEP <b>↗</b></span></div>
           </div>
         </section>
         <section class="section" id="features">
@@ -350,8 +351,9 @@
       <div class="mode-shell">
         <button class="mode-back" type="button" data-mode-back="landing">← 紹介ページへ戻る</button>
         <div id="examModeChooser">
-          <div class="mode-heading"><div class="eyebrow">CHOOSE YOUR EXAM MODE</div><h2 id="examModeTitle">受験モードを選択</h2><p>目指す進路に合わせて、利用する受験サポートを選択してください。</p><div class="mode-intro"><span>中学受験</span><span>高校受験：先行対応</span><span>大学受験</span></div></div>
+          <div class="mode-heading"><div class="eyebrow">CHOOSE YOUR EXAM MODE</div><h2 id="examModeTitle">受験モードを選択</h2><p>目指す進路に合わせて、利用する受験サポートを選択してください。</p><div class="mode-intro"><span>小学校受験：学校検索</span><span>中学受験</span><span>高校受験：先行対応</span><span>大学受験</span></div></div>
           <div class="mode-grid">
+            <button class="mode-card" type="button" data-mode="elementary"><span class="mode-icon">小</span><span class="mode-en">ELEMENTARY SCHOOL</span><span class="mode-name">小学校受験</span><span class="mode-desc">国立・公立・私立小学校を、学校名や地域から探す。学校情報の確認とお気に入り保存に特化する構想です。</span><span class="mode-status renewal">学校検索を準備中</span></button>
             <button class="mode-card" type="button" data-mode="junior"><span class="mode-icon">中</span><span class="mode-en">JUNIOR HIGH SCHOOL</span><span class="mode-name">中学受験</span><span class="mode-desc">志望校探し・学校比較・入試日程・学習計画・受験準備を一つに。小学生とご家族の学校選びを支える構想です。</span><span class="mode-status renewal">リニューアル中</span></button>
             <button class="mode-card" type="button" data-mode="highschool"><span class="mode-icon">高</span><span class="mode-en">HIGH SCHOOL</span><span class="mode-name">高校受験</span><span class="mode-desc">高校検索・成績分析・過去問・学習管理・志望校対策。</span><span class="mode-status">メインサービス</span></button>
             <button class="mode-card" type="button" data-mode="university"><span class="mode-icon">大</span><span class="mode-en">UNIVERSITY</span><span class="mode-name">大学受験</span><span class="mode-desc">大学・学部・入試方式の比較から、模試分析・科目別学習・出願スケジュールまで。高校生の進路選択を支える構想です。</span><span class="mode-status renewal">リニューアル中</span></button>
@@ -392,7 +394,7 @@
   const showModeChooser=()=>{landing.hidden=true;modeView.hidden=false;modeView.dataset.mode='';modeChooser.hidden=false;renewalView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true};
   const showLogin=()=>{landing.hidden=true;modeView.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true;setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),40)};
   const showLanding=()=>{landing.hidden=false;modeView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examAuthError').textContent=''};
-  const showRenewal=(mode)=>{modeView.dataset.mode=mode;modeChooser.hidden=true;renewalView.hidden=false;const junior=mode==='junior';const label=junior?'中学受験':'大学受験';gate.querySelector('#examRenewalTitle').textContent=junior?'学校選びから、受験当日まで。':'大学選びから、合格後の進路まで。';gate.querySelector('#examRenewalCopy').textContent=junior?'中学受験に向けた情報収集は、学校ごとの違いや入試方式、学習の進み具合など、考えることがたくさんあります。学校選びと日々の準備を一つの場所で整理し、ご本人とご家族が落ち着いて次の一歩を考えられるサービスを目指します。':'大学受験では、大学・学部・学科・入試方式の組み合わせが多く、情報の整理と長期的な計画が重要です。志望校の比較から模試の振り返り、科目別の学習、出願までをつなぎ、自分に合った進路を考え続けられるサービスを目指します。';const items=junior?[['学校データベース','国立・公立・私立の中学校を地域や学校名、特色などから探す'],['学校プロフィール','教育方針、校風、通学、募集要項、説明会などを一校ずつ確認'],['志望校リスト・比較','気になる学校を保存し、入試日程や通学条件、学びの特色を比較'],['入試カレンダー','説明会、文化祭、出願、試験、発表などの予定をまとめて管理'],['学習・成績記録','教科ごとの学習時間やテスト結果、苦手分野、目標を記録'],['受験準備チェック','出願書類、提出期限、当日の持ち物などを段階ごとに整理']]:[['大学・学部データベース','大学・学部・学科を地域、分野、設置区分などから検索'],['入試方式の比較','一般選抜、学校推薦型、総合型などの方式や科目・条件を整理'],['志望校ポートフォリオ','大学・学部ごとの候補、優先度、検討理由、必要条件を一覧化'],['模試・成績分析','模試結果や科目別の推移を記録し、伸ばしたい分野を見える化'],['科目別学習プラン','目標日から逆算して、教科・単元・過去問演習の計画を管理'],['出願・受験カレンダー','出願期間、試験日、合格発表、手続期限をまとめて確認']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
+  const showRenewal=(mode)=>{modeView.dataset.mode=mode;modeChooser.hidden=true;renewalView.hidden=false;const elementary=mode==='elementary';const junior=mode==='junior';gate.querySelector('#examRenewalTitle').textContent=elementary?'小学校を、地域や特色から探す。':junior?'学校選びから、受験当日まで。':'大学選びから、合格後の進路まで。';gate.querySelector('#examRenewalCopy').textContent=elementary?'小学校受験モードは、まず学校検索に特化して準備します。国立・公立・私立の学校を地域や学校名から探し、教育方針や学校の特色、所在地などを確認できるサービスを目指します。学習管理や受験対策機能は初期段階では設けず、学校情報を探しやすくすることを優先します。':junior?'中学受験に向けた情報収集は、学校ごとの違いや入試方式、学習の進み具合など、考えることがたくさんあります。学校選びと日々の準備を一つの場所で整理し、ご本人とご家族が落ち着いて次の一歩を考えられるサービスを目指します。':'大学受験では、大学・学部・学科・入試方式の組み合わせが多く、情報の整理と長期的な計画が重要です。志望校の比較から模試の振り返り、科目別の学習、出願までをつなぎ、自分に合った進路を考え続けられるサービスを目指します。';const items=elementary?[['小学校データベース','国立・公立・私立の小学校を学校名や地域から検索'],['地域から探す','都道府県・市区町村を指定して学校を絞り込む'],['学校プロフィール','所在地、教育方針、学校の特色などの基本情報を確認'],['公式サイトへのリンク','学校が公開する最新情報や募集案内へアクセス'],['お気に入り','気になる学校を保存して、あとから見返す']]:junior?[['学校データベース','国立・公立・私立の中学校を地域や学校名、特色などから探す'],['学校プロフィール','教育方針、校風、通学、募集要項、説明会などを一校ずつ確認'],['志望校リスト・比較','気になる学校を保存し、入試日程や通学条件、学びの特色を比較'],['入試カレンダー','説明会、文化祭、出願、試験、発表などの予定をまとめて管理'],['学習・成績記録','教科ごとの学習時間やテスト結果、苦手分野、目標を記録'],['受験準備チェック','出願書類、提出期限、当日の持ち物などを段階ごとに整理']]:[['大学・学部データベース','大学・学部・学科を地域、分野、設置区分などから検索'],['入試方式の比較','一般選抜、学校推薦型、総合型などの方式や科目・条件を整理'],['志望校ポートフォリオ','大学・学部ごとの候補、優先度、検討理由、必要条件を一覧化'],['模試・成績分析','模試結果や科目別の推移を記録し、伸ばしたい分野を見える化'],['科目別学習プラン','目標日から逆算して、教科・単元・過去問演習の計画を管理'],['出願・受験カレンダー','出願期間、試験日、合格発表、手続期限をまとめて確認']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
   gate.addEventListener('click',(event)=>{
     const target=event.target.closest('button');
     if(!target)return;
@@ -401,7 +403,7 @@
     if(target.dataset.modeBack==='landing')showLanding();
     if(target.dataset.modeBack==='chooser'){modeChooser.hidden=false;renewalView.hidden=true}
     if(target.dataset.mode==='highschool'){modeView.dataset.mode='highschool';showLogin();if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
-    if(target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
+    if(target.dataset.mode==='elementary'||target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
     if(target.hasAttribute('data-demo')){demoPending=true;showModeChooser()}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
     if(target.dataset.policy){
@@ -463,6 +465,11 @@ style.textContent += `
   #examAuthGate .mode-card[data-mode="highschool"]{--mode-accent:#315fce;--mode-soft:#edf3ff}
   #examAuthGate .mode-card[data-mode="junior"]{--mode-accent:#16836f;--mode-soft:#eaf7f3}
   #examAuthGate .mode-card[data-mode="university"]{--mode-accent:#7256c8;--mode-soft:#f2effb}
+  #examAuthGate .mode-card[data-mode="elementary"]{--mode-accent:#b8753b;--mode-soft:#fbf0e5}
+  #examAuthGate .mode-view[data-mode="elementary"] .renewal-mark{background:#b8753b;color:#fff}
+  #examAuthGate .mode-view[data-mode="elementary"] .renewal-label{background:#fbf0e5;color:#925a2b}
+  #examAuthGate .mode-view[data-mode="elementary"] .renewal-detail{border-left:3px solid #b8753b}
+  #examAuthGate .mode-card[data-mode="elementary"] .mode-icon{background:#fbf0e5;color:#b8753b}
   #examAuthGate .mode-icon{background:var(--mode-soft)!important;color:var(--mode-accent)!important;border:1px solid color-mix(in srgb,var(--mode-accent) 17%,white)}
   #examAuthGate .mode-card:hover{border-color:color-mix(in srgb,var(--mode-accent) 45%,white)}
   #examAuthGate .mode-status:not(.renewal){color:var(--mode-accent)}
@@ -496,6 +503,8 @@ style.textContent += `
   #examAuthGate .mode-preview-item b{display:block;font-size:11px;color:#20232b}
   #examAuthGate .mode-preview-item small{display:block;margin-top:3px;font-size:7px;letter-spacing:1px;color:#858a94}
   #examAuthGate .mode-preview-item em{font-style:normal;font-size:8px;font-weight:800;color:#777b84;background:#f3f4f6;border-radius:99px;padding:6px 8px}
+  #examAuthGate .mode-preview-item.elementary{border-left:3px solid #b8753b;background:#fffcf8}
+  #examAuthGate .mode-preview-item.elementary .mode-preview-icon{background:#fbf0e5;color:#b8753b}
   #examAuthGate .mode-preview-item.junior .mode-preview-icon{background:#eaf7f3;color:#16836f}
   #examAuthGate .mode-preview-item.highschool{border-color:#dce6ff;background:#f8faff}
   #examAuthGate .mode-preview-item.highschool .mode-preview-icon{background:#edf3ff;color:#315fce}
@@ -503,6 +512,7 @@ style.textContent += `
   #examAuthGate .mode-preview-item.university .mode-preview-icon{background:#f2effb;color:#7256c8}
   #examAuthGate .mode-preview-foot{display:flex;justify-content:space-between;align-items:center;margin:13px 3px 0;color:#9296a0;font-size:8px;font-weight:800;letter-spacing:1px}
   #examAuthGate .mode-preview-foot b{color:#315fce;font-size:14px;margin-left:5px}
+  #examAuthGate .mode-card[data-mode="elementary"]{order:0}
   #examAuthGate .mode-card[data-mode="junior"]{order:1}
   #examAuthGate .mode-card[data-mode="highschool"]{order:2}
   #examAuthGate .mode-card[data-mode="university"]{order:3}
