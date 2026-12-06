@@ -2448,19 +2448,27 @@ let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
 function getCompareDirectoryIndex(){
  if(compareDirectoryCache&&compareDirectoryCache.schools===schools&&compareDirectoryCache.details===schoolDetails&&compareDirectoryCache.length===schools.length)return compareDirectoryCache.rows;
  const collator=new Intl.Collator('ja');
- const rows=schools.filter(s=>s&&typeof s==='object'&&s.name).map(s=>({school:s,searchText:[s.name,s.place,s.address,s.type,s.schoolCode,...Object.values(schoolDetails[String(s.id)]||{}).filter(v=>v!=null&&typeof v!=='object')].join(' ').toLocaleLowerCase('ja')})).sort((a,b)=>collator.compare(a.school.name,b.school.name));
+ const norm=value=>(typeof normalizeSchoolSearchText==='function'?normalizeSchoolSearchText(value):String(value||'').normalize('NFKC').toLocaleLowerCase('ja').replace(/[　\\s]+/g,''));
+ const rows=schools.filter(s=>s&&typeof s==='object'&&s.name).map(s=>{
+  const detail=schoolDetails[String(s.id)]||{},research=compareResearchFor(s),items=(research.items||[]).filter(x=>Array.isArray(x));
+  const searchable=[s.name,s.place,s.address,s.type,s.schoolCode,...Object.values(detail).filter(v=>v!=null&&typeof v!=='object'),...items.flatMap(x=>x.slice(0,2))].join(' ');
+  return {school:s,searchText:norm(searchable),detailCount:Object.keys(detail).filter(k=>detail[k]!=null&&String(detail[k]).trim()).length+items.filter(x=>String(x[1]||'').trim()).length};
+ }).sort((a,b)=>collator.compare(a.school.name,b.school.name));
  compareDirectoryCache={schools,details:schoolDetails,length:schools.length,rows};
  return rows;
 }
 function showMoreCompareSchools(){compareResultLimit+=60;renderCompare()}
 function renderCompare(){
  const box=document.getElementById('compareChecks');if(!box)return;
- const q=(document.getElementById('compareSearch')?.value||'').trim().toLocaleLowerCase('ja'),type=document.getElementById('compareType')?.value||'';
- const filterKey=type+'|'+q;if(filterKey!==compareLastFilter){compareLastFilter=filterKey;compareResultLimit=60}
+ const q=(document.getElementById('compareSearch')?.value||'').trim(),type=document.getElementById('compareType')?.value||'';
+ const norm=value=>(typeof normalizeSchoolSearchText==='function'?normalizeSchoolSearchText(value):String(value||'').normalize('NFKC').toLocaleLowerCase('ja').replace(/[　\\s]+/g,''));
+ const tokens=q.split(/[\\s　]+/).map(token=>norm(token.replace(/高校$/,'').replace(/高等学校$/,'').replace(/高等部$/,''))).filter(Boolean);
+ const filterKey=type+'|'+tokens.join('|');if(filterKey!==compareLastFilter){compareLastFilter=filterKey;compareResultLimit=60}
  const chosen=compareIds.map(id=>schools.find(s=>String(s.id)===String(id))).filter(Boolean);
  const directory=getCompareDirectoryIndex();
- const filtered=directory.filter(x=>(!type||String(x.school.type||'').includes(type))&&(!q||x.searchText.includes(q)));
+ const filtered=directory.filter(x=>(!type||String(x.school.type||'').includes(type))&&tokens.every(token=>x.searchText.includes(token)));
  const visible=filtered.slice(0,compareResultLimit);
+ const resultMeta=document.getElementById('compareResultMeta');if(resultMeta)resultMeta.textContent='該当 '+filtered.length.toLocaleString('ja-JP')+' 校 ／ 登録 '+directory.length.toLocaleString('ja-JP')+' 校';
  const count=document.getElementById('compareCount');if(count)count.textContent=chosen.length+' / 4校';
  const summary=document.getElementById('compareSummary');if(summary)summary.innerHTML='<div><strong>'+chosen.length+'</strong><span>比較中</span></div><div><strong>'+Math.max(0,4-chosen.length)+'</strong><span>あと追加可能</span></div><div><strong>'+schools.length+'</strong><span>登録高校</span></div>';
  const selected=document.getElementById('compareSelected');if(selected)selected.innerHTML=chosen.length?chosen.map((s,i)=>{const id=esc(String(s.id));return '<span class="compare-chip"><b>'+(i+1)+'</b>'+esc(s.name)+(i?'<button type="button" data-compare-action="move" data-compare-id="'+id+'" data-direction="-1" aria-label="'+esc(s.name)+'を前へ">↑</button>':'')+(i<chosen.length-1?'<button type="button" data-compare-action="move" data-compare-id="'+id+'" data-direction="1" aria-label="'+esc(s.name)+'を後ろへ">↓</button>':'')+'<button type="button" data-compare-action="remove" data-compare-id="'+id+'" aria-label="'+esc(s.name)+'を解除">×</button></span>'}).join(''):'<span class="small">まだ学校が選択されていません。</span>';
@@ -2473,8 +2481,9 @@ function renderCompare(){
  const researchGroups=['学科・コース・学び','入試・募集','学費・支援制度','部活動','学校生活・行事','学校の特色・その他'];
  const presentGroups=researchGroups.filter(g=>chosen.some(s=>compareResearchGroupsFor(s)[g]));
  const basicRows=rows.map(label=>'<tr><th>'+esc(label)+'</th>'+chosen.map(s=>{const v=compareValue(s,label);if(label==='公式サイト'&&v&&/^https:\/\//i.test(v))return '<td><a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">公式サイトを開く ↗</a></td>';return '<td>'+(v?esc(String(v)):'<span class="compare-missing">未登録</span>')+'</td>'}).join('')+'</tr>').join('');
+ const dataStatus='<tr><th>個別調査情報</th>'+chosen.map(s=>{const groups=compareResearchGroupsFor(s),n=Object.keys(groups).length;return '<td>'+(n?'<strong>'+n+'分野</strong> 登録':'<span class="compare-missing">個別情報は未登録</span>')+'</td>'}).join('')+'</tr>';
  const researchRows=presentGroups.map(group=>'<tr><th>'+esc(group)+'</th>'+chosen.map(s=>{const v=compareResearchGroupsFor(s)[group];return '<td>'+(v?'<div style="white-space:pre-line">'+esc(v)+'</div>':'<span class="compare-missing">未登録</span>')+'</td>'}).join('')+'</tr>').join('');
- body.innerHTML='<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">基本情報</th></tr>'+basicRows+(researchRows?'<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">学校情報</th></tr>'+researchRows:'');
+ body.innerHTML='<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">基本情報</th></tr>'+basicRows+dataStatus+(researchRows?'<tr class="compare-group-row"><th colspan="'+(chosen.length+1)+'">学校情報</th></tr>'+researchRows:'');
 }
 function bindCompareControls(){
  if(document.documentElement.dataset.compareControlsBound==='true')return;
