@@ -432,7 +432,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
    // frequently-used fields first; build the heavier comparison/detail index
    // only when the basic fields do not match.
    if(!cached.basicSearchable){
-    cached.basicSearchable=normalizeSchoolSearchText([s.name,s.place,s.address,s.schoolCode,profile.address].join(' '));
+    cached.basicSearchable=normalizeSchoolSearchText([s.name,s.place,s.address,s.schoolCode,s.type,s.schoolKind,s.branchType,s.url,profile.address,profile.kind,profile.course].join(' '));
    }
    let matches=queryTokens.every(token=>cached.basicSearchable.includes(token));
    if(!matches){
@@ -460,7 +460,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>normalizeSchoolSearchText(card.textContent).includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
  const total=schoolResults.length+campusResults.length;
  const count=document.getElementById('schoolCount');
- if(count)count.textContent='検索結果 '+total+'件（対象校 '+schoolResults.length+'件 ／ 通信制キャンパス・学習施設 '+campusResults.length+'施設）・登録校データ '+schools.length+'件';
+ if(count)count.textContent='検索結果 '+total.toLocaleString('ja-JP')+'件　｜　高校 '+schoolResults.length.toLocaleString('ja-JP')+'校・通信制キャンパス等 '+campusResults.length+'施設　｜　登録データ '+schools.length.toLocaleString('ja-JP')+'件';
  const schoolHtml=schoolResults.slice(0,schoolResultLimit).map(x=>{
   const s=x.school,p=x.profile;
   const research=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[s.schoolCode]:null)||schoolResearch[schoolKey(s.name)]||{};
@@ -2652,42 +2652,40 @@ function openLogin(){closePolicy();document.getElementById("loginBackdrop").clas
 function bindSchoolSearchControls(){
  const input=document.getElementById('schoolSearch');
  const submit=document.getElementById('schoolSearchSubmit');
+ const clear=document.getElementById('schoolSearchClear');
+ const suggestions=document.getElementById('schoolSearchSuggestions');
  if(input){
-  input.disabled=false;
-  input.readOnly=false;
-  input.tabIndex=0;
+  input.disabled=false;input.readOnly=false;input.tabIndex=0;
   if(!input.dataset.searchBound){
    input.dataset.searchBound='true';
-   input.addEventListener('input',()=>scheduleSchoolSearch());
-   input.addEventListener('search',()=>runSchoolSearchNow());
+   input.addEventListener('input',scheduleSchoolSearch);
+   input.addEventListener('search',runSchoolSearchNow);
    input.addEventListener('keydown',event=>{
-    if(event.key==='Enter'){
-     event.preventDefault();
-     runSchoolSearchNow();
-    }
+    if(event.key==='Enter'){event.preventDefault();runSchoolSearchNow()}
+    if(event.key==='Escape'&&input.value){input.value='';runSchoolSearchNow()}
    });
   }
  }
  if(submit&&!submit.dataset.searchBound){
   submit.dataset.searchBound='true';
-  submit.addEventListener('click',event=>{
-   event.preventDefault();
+  submit.addEventListener('click',event=>{event.preventDefault();runSchoolSearchNow()});
+ }
+ if(clear&&!clear.dataset.searchBound){
+  clear.dataset.searchBound='true';
+  clear.addEventListener('click',()=>{
+   if(input)input.value='';
    runSchoolSearchNow();
+   input?.focus();
   });
  }
- // Delegated capture listeners are a fallback for mobile browsers or
- // workspace scripts that replace the search controls after initialization.
- if(!document.documentElement.dataset.schoolSearchFallbackBound){
-  document.documentElement.dataset.schoolSearchFallbackBound='true';
-  document.addEventListener('input',event=>{
-   if(event.target?.id==='schoolSearch')scheduleSchoolSearch();
-  },true);
-  document.addEventListener('click',event=>{
-   if(event.target?.closest?.('#schoolSearchSubmit')){
-    event.preventDefault();
-    runSchoolSearchNow();
-   }
-  },true);
+ if(suggestions&&!suggestions.dataset.searchBound){
+  suggestions.dataset.searchBound='true';
+  suggestions.addEventListener('click',event=>{
+   const chip=event.target.closest('[data-school-query]');
+   if(!chip||!input)return;
+   input.value=chip.dataset.schoolQuery||'';
+   runSchoolSearchNow();
+  });
  }
 }
 function initExamLab(){const q=document.getElementById('dailyQuote');if(q)q.textContent=dailyNotes[Math.floor((Date.now()/86400000)%dailyNotes.length)];paintFocus();renderCommandResults();bindSchoolSearchControls();bindCompareControls()}
