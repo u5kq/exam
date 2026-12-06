@@ -487,3 +487,21 @@ body.exam-mode-highschool .unified-result-actions .btn{min-height:36px}
  body.exam-mode-highschool .school-db-detail-group dl>div{grid-template-columns:76px minmax(0,1fr)}
  body.exam-mode-highschool .unified-result-card{padding:13px!important}
 }
+
+
+/* Header logout control */
+body.exam-mode-highschool .logout-button{
+ min-height:37px;padding:0 13px;border:1px solid #e3e4e6;
+ border-radius:10px;background:#fff;color:#686d75;
+ font:inherit;font-size:11px;font-weight:650;cursor:pointer;
+ transition:background .16s,border-color .16s,color .16s;
+}
+body.exam-mode-highschool .logout-button:hover{
+ background:#f7f7f6;border-color:#cfd2d6;color:#292d33;
+}
+@media(max-width:680px){
+ body.exam-mode-highschool .logout-button{
+  min-height:34px;padding:0 9px;font-size:10px;
+ }
+ body.exam-mode-highschool .topbar-actions{gap:6px}
+}
