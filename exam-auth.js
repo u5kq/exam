@@ -447,8 +447,9 @@
     <section class="login-view" id="examLoginView" aria-labelledby="examLoginTitle">
       <div class="login-card">
         <button class="login-back" type="button" data-back>← 受験モード選択へ戻る</button>
+        <div class="login-mode-banner"><span class="login-mode-dot"></span><span><b class="login-mode-name">高校受験</b><small class="login-mode-en">HIGH SCHOOL</small></span><span class="login-mode-tag">SELECTED MODE</span></div>
         <div class="brand"><span class="brand-mark">F</span><span>Folio ID<small>ONE ACCOUNT FOR YOUR WORKSPACE</small></span></div>
-        <h2 id="examLoginTitle">ログイン</h2>
+        <h2 id="examLoginTitle">高校受験にログイン</h2>
         <p class="login-copy">Folio IDを使って、高校受験モードへ。</p>
         <form id="examAuthForm">
           <label for="examAuthId">Folio ID</label>
@@ -465,6 +466,51 @@
     <div id="examPublicPolicy" hidden><section class="policy-card" role="dialog" aria-modal="true" aria-labelledby="examPublicPolicyTitle"><div class="policy-head"><h2 id="examPublicPolicyTitle">ポリシー</h2><button type="button" data-close-policy aria-label="閉じる">閉じる</button></div><div id="examPublicPolicyBody"></div></section></div>
     <div class="id-menu" id="examIdMenu" hidden><strong>Folio ID · EXAM-DEMO</strong><small>デモセッションでログイン中</small><button type="button" data-logout>ログアウト</button></div>
   `;
+
+  /* Mode flow, motion system and high-school login finish */
+  style.textContent += `
+    #examAuthGate .mode-view,#examAuthGate .login-view,#examAuthGate .landing{transition:opacity .34s ease,transform .42s cubic-bezier(.2,.75,.25,1),filter .35s ease}
+    #examAuthGate .screen-active{animation:folioScreenEnter .48s cubic-bezier(.2,.75,.25,1) both}
+    #examAuthGate.screen-transitioning .screen-active{opacity:0;transform:translateY(12px) scale(.992);filter:blur(3px)}
+    @keyframes folioScreenEnter{from{opacity:0;transform:translateY(18px) scale(.99);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+    #examAuthGate .mode-card{transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s,background .32s}
+    #examAuthGate .mode-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 18px 34px color-mix(in srgb,var(--mode-accent) 14%,transparent)}
+    #examAuthGate .mode-card:active{transform:translateY(-1px) scale(.985)}
+    #examAuthGate .mode-card .mode-icon{transition:transform .38s cubic-bezier(.2,.8,.2,1),border-radius .3s}
+    #examAuthGate .mode-card:hover .mode-icon{transform:rotate(-7deg) scale(1.08);border-radius:15px}
+    #examAuthGate .mode-view{background:radial-gradient(ellipse at 50% 0%,#e9efff 0,transparent 44%),#f8f9fc}
+    #examAuthGate .mode-view[data-mode="elementary"]{background:radial-gradient(ellipse at 50% 0%,#fff0e4 0,transparent 48%),#fcfaf8}
+    #examAuthGate .mode-view[data-mode="junior"]{background:radial-gradient(ellipse at 50% 0%,#e5f5ef 0,transparent 48%),#f8fbfa}
+    #examAuthGate .mode-view[data-mode="university"]{background:radial-gradient(ellipse at 50% 0%,#eee9fa 0,transparent 48%),#faf9fc}
+    #examAuthGate .login-view{--login-accent:#7798dc;--login-soft:#edf3ff;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 10%,color-mix(in srgb,var(--login-accent) 19%,transparent),transparent 42%),radial-gradient(ellipse at 90% 90%,color-mix(in srgb,var(--login-accent) 13%,transparent),transparent 42%),#f8f9fc;transition:background .4s ease}
+    #examAuthGate .login-view:before,#examAuthGate .login-view:after{content:"";position:absolute;z-index:-1;border:1px solid color-mix(in srgb,var(--login-accent) 18%,transparent);border-radius:50%;width:360px;height:360px;animation:folioOrbit 18s linear infinite}
+    #examAuthGate .login-view:before{top:-230px;right:-130px;box-shadow:0 0 0 32px color-mix(in srgb,var(--login-accent) 4%,transparent),0 0 0 68px color-mix(in srgb,var(--login-accent) 3%,transparent)}
+    #examAuthGate .login-view:after{bottom:-270px;left:-170px;width:430px;height:430px;animation-direction:reverse;animation-duration:26s}
+    @keyframes folioOrbit{to{transform:rotate(360deg)}}
+    #examAuthGate .login-card{position:relative;border-color:color-mix(in srgb,var(--login-accent) 20%,white);box-shadow:0 28px 85px color-mix(in srgb,var(--login-accent) 13%,transparent);animation:folioCardIn .55s cubic-bezier(.2,.75,.25,1) both}
+    @keyframes folioCardIn{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+    #examAuthGate .login-mode-banner{display:flex;align-items:center;gap:10px;padding:11px 13px;margin:0 0 24px;border:1px solid color-mix(in srgb,var(--login-accent) 20%,white);border-radius:13px;background:var(--login-soft);color:var(--login-accent)}
+    #examAuthGate .login-mode-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--login-accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--login-accent) 13%,transparent)}
+    #examAuthGate .login-mode-banner b{display:block;font-size:12px}
+    #examAuthGate .login-mode-banner small{display:block;margin-top:2px;font-size:8px;letter-spacing:1.2px;opacity:.78}
+    #examAuthGate .login-mode-tag{margin-left:auto;font-size:7px;font-weight:850;letter-spacing:1px;opacity:.7}
+    #examAuthGate .login-card .brand-mark{background:var(--login-accent);box-shadow:0 6px 16px color-mix(in srgb,var(--login-accent) 25%,transparent);transition:background .35s}
+    #examAuthGate .login-card h2{font-size:27px;margin-top:22px}
+    #examAuthGate .login-card input{transition:border-color .2s,box-shadow .2s,background .2s}
+    #examAuthGate .login-card input:focus{outline:0;border-color:var(--login-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--login-accent) 14%,transparent);background:#fff}
+    #examAuthGate .login-submit{background:var(--login-accent);box-shadow:0 8px 18px color-mix(in srgb,var(--login-accent) 24%,transparent);transition:transform .2s,box-shadow .2s,filter .2s}
+    #examAuthGate .login-submit:hover{transform:translateY(-2px);box-shadow:0 12px 24px color-mix(in srgb,var(--login-accent) 28%,transparent);filter:saturate(1.08)}
+    #examAuthGate .login-submit:active{transform:scale(.985)}
+    #examAuthGate .login-back{transition:color .2s,transform .2s}
+    #examAuthGate .login-back:hover{color:var(--login-accent);transform:translateX(-3px)}
+    #examAuthGate .login-view[data-mode="elementary"]{--login-accent:#c58c61;--login-soft:#fff1e5}
+    #examAuthGate .login-view[data-mode="junior"]{--login-accent:#62a58f;--login-soft:#e9f6f0}
+    #examAuthGate .login-view[data-mode="highschool"]{--login-accent:#7798dc;--login-soft:#edf3ff}
+    #examAuthGate .login-view[data-mode="university"]{--login-accent:#9a88cf;--login-soft:#f1edfb}
+    @media(prefers-reduced-motion:reduce){
+      #examAuthGate *,#examAuthGate *:before,#examAuthGate *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+    }
+  `;
   document.body.appendChild(gate);
 
   const landing=gate.querySelector('#examLanding');
@@ -473,9 +519,40 @@
   const renewalView=gate.querySelector('#examRenewalView');
   const loginView=gate.querySelector('#examLoginView');
   let demoPending=false;
-  const showModeChooser=()=>{landing.hidden=true;modeView.hidden=false;modeView.dataset.mode='';modeChooser.hidden=false;renewalView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true};
-  const showLogin=()=>{landing.hidden=true;modeView.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true;setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),40)};
-  const showLanding=()=>{landing.hidden=false;modeView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examAuthError').textContent=''};
+  let selectedMode='highschool';
+  const modeMeta={
+    elementary:{name:'小学校受験',en:'ELEMENTARY SCHOOL',accent:'#c58c61',soft:'#fff1e5'},
+    junior:{name:'中学受験',en:'JUNIOR HIGH SCHOOL',accent:'#62a58f',soft:'#e9f6f0'},
+    highschool:{name:'高校受験',en:'HIGH SCHOOL',accent:'#7798dc',soft:'#edf3ff'},
+    university:{name:'大学受験',en:'UNIVERSITY',accent:'#9a88cf',soft:'#f1edfb'}
+  };
+  const transitionTo=(target,setup)=>{
+    const current=[landing,modeView,loginView].find(el=>el.classList.contains('screen-active')||(!el.hidden&&el.classList.contains('open')));
+    if(setup)setup();
+    gate.classList.add('screen-transitioning');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      gate.querySelectorAll('.screen-active').forEach(el=>el.classList.remove('screen-active'));
+      if(target==='landing'){landing.hidden=false;landing.classList.add('screen-active')}
+      if(target==='chooser'){modeView.hidden=false;modeChooser.hidden=false;renewalView.hidden=true;modeView.classList.add('screen-active')}
+      if(target==='login'){modeView.hidden=true;loginView.classList.add('open','screen-active')}
+      gate.classList.remove('screen-transitioning');
+    }));
+  };
+  const showModeChooser=()=>{transitionTo('chooser',()=>{modeView.dataset.mode='';loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true})};
+  const showLogin=(mode='highschool')=>{
+    selectedMode=mode;
+    const meta=modeMeta[mode]||modeMeta.highschool;
+    loginView.dataset.mode=mode;
+    loginView.style.setProperty('--login-accent',meta.accent);
+    loginView.style.setProperty('--login-soft',meta.soft);
+    gate.querySelector('#examLoginTitle').textContent=meta.name+'にログイン';
+    gate.querySelector('.login-copy').textContent=meta.name+'モードで、あなたの受験準備を続けましょう。';
+    gate.querySelector('.login-mode-name').textContent=meta.name;
+    gate.querySelector('.login-mode-en').textContent=meta.en;
+    transitionTo('login',()=>{landing.hidden=true;modeView.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true});
+    setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),380);
+  };
+  const showLanding=()=>{transitionTo('landing',()=>{loginView.classList.remove('open');modeView.hidden=true;gate.querySelector('#examAuthError').textContent=''})};
   const showRenewal=(mode)=>{modeView.dataset.mode=mode;modeChooser.hidden=true;renewalView.hidden=false;const elementary=mode==='elementary';const junior=mode==='junior';gate.querySelector('#examRenewalTitle').textContent=elementary?'小学校を、地域や特色から探す。':junior?'学校選びから、受験当日まで。':'大学選びから、合格後の進路まで。';gate.querySelector('#examRenewalCopy').textContent=elementary?'小学校受験モードは、まず学校検索に特化して準備します。国立・公立・私立の学校を地域や学校名から探し、教育方針や学校の特色、所在地などを確認できるサービスを目指します。学習管理や受験対策機能は初期段階では設けず、学校情報を探しやすくすることを優先します。':junior?'中学受験に向けた情報収集は、学校ごとの違いや入試方式、学習の進み具合など、考えることがたくさんあります。学校選びと日々の準備を一つの場所で整理し、ご本人とご家族が落ち着いて次の一歩を考えられるサービスを目指します。':'大学受験では、大学・学部・学科・入試方式の組み合わせが多く、情報の整理と長期的な計画が重要です。志望校の比較から模試の振り返り、科目別の学習、出願までをつなぎ、自分に合った進路を考え続けられるサービスを目指します。';const items=elementary?[['小学校データベース','国立・公立・私立の小学校を学校名や地域から検索'],['地域から探す','都道府県・市区町村を指定して学校を絞り込む'],['学校プロフィール','所在地、教育方針、学校の特色などの基本情報を確認'],['公式サイトへのリンク','学校が公開する最新情報や募集案内へアクセス'],['お気に入り','気になる学校を保存して、あとから見返す']]:junior?[['学校データベース','国立・公立・私立の中学校を地域や学校名、特色などから探す'],['学校プロフィール','教育方針、校風、通学、募集要項、説明会などを一校ずつ確認'],['志望校リスト・比較','気になる学校を保存し、入試日程や通学条件、学びの特色を比較'],['入試カレンダー','説明会、文化祭、出願、試験、発表などの予定をまとめて管理'],['学習・成績記録','教科ごとの学習時間やテスト結果、苦手分野、目標を記録'],['受験準備チェック','出願書類、提出期限、当日の持ち物などを段階ごとに整理']]:[['大学・学部データベース','大学・学部・学科を地域、分野、設置区分などから検索'],['入試方式の比較','一般選抜、学校推薦型、総合型などの方式や科目・条件を整理'],['志望校ポートフォリオ','大学・学部ごとの候補、優先度、検討理由、必要条件を一覧化'],['模試・成績分析','模試結果や科目別の推移を記録し、伸ばしたい分野を見える化'],['科目別学習プラン','目標日から逆算して、教科・単元・過去問演習の計画を管理'],['出願・受験カレンダー','出願期間、試験日、合格発表、手続期限をまとめて確認']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
   gate.addEventListener('click',(event)=>{
     const target=event.target.closest('button');
@@ -484,7 +561,7 @@
     if(target.hasAttribute('data-back'))showModeChooser();
     if(target.dataset.modeBack==='landing')showLanding();
     if(target.dataset.modeBack==='chooser'){modeChooser.hidden=false;renewalView.hidden=true}
-    if(target.dataset.mode==='highschool'){modeView.dataset.mode='highschool';showLogin();if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
+    if(target.dataset.mode==='highschool'){modeView.dataset.mode='highschool';showLogin('highschool');if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
     if(target.dataset.mode==='elementary'||target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
     if(target.hasAttribute('data-demo')){demoPending=true;showModeChooser()}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
