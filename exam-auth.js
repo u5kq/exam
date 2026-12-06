@@ -469,27 +469,17 @@
         <section class="hero hero-reimagined">
           <div class="hero-story">
             <div class="hero-kicker"><span class="hero-kicker-mark">F</span> FOLIO.EXAM <i></i> YOUR EXAM WORKSPACE</div>
-            <div class="hero-overline">MAKE YOUR NEXT STEP CLEAR.</div>
-            <h1>未来への道を、<br><span>ひとつずつ。</span></h1>
+            <div class="hero-overline">A CLEARER WAY TO PREPARE.</div>
+            <h1>受験の準備を、<br><span>ひとつの場所に。</span></h1>
             <p class="hero-copy">学校を探す。候補を比べる。成績や模試を振り返る。<br>受験に必要な情報と準備を、ひとつの場所に。</p>
             <div class="hero-actions">
               <button class="primary" type="button" data-open-login>ログインしてはじめる <span aria-hidden="true">↗</span></button>
               <button class="secondary" type="button" data-demo>デモを体験する</button>
             </div>
-            <div class="hero-proof"><span class="hero-proof-line"></span><span>小学校から大学まで、4つの進路に対応するプラットフォーム</span></div>
-            <p class="micro-note">高校受験モードを先行提供中。その他のモードは順次準備・リニューアルしています。</p>
+            <div class="hero-proof"><span class="hero-proof-line"></span><span>学校選びから日々の学習まで、受験準備を一元化</span></div>
+            <p class="micro-note">高校受験モードを先行提供中。その他のモードは順次公開に向けて準備しています。</p>
           </div>
-          <div class="hero-art" aria-label="folio.examの4つの受験モード">
-            <div class="hero-art-glow"></div>
-            <div class="hero-art-top"><span>YOUR PATH, YOUR PACE.</span><span>01 / 04</span></div>
-            <div class="hero-art-title"><small>CHOOSE YOUR JOURNEY</small><strong>受験のすべてに、<br>見通しを。</strong></div>
-            <div class="hero-mode-stack">
-              <div class="hero-mode-row elementary"><span class="hero-mode-symbol">小</span><span class="hero-mode-name"><b>小学校受験</b><small>ELEMENTARY</small></span><em>学校検索</em><span class="hero-mode-arrow">↗</span></div>
-              <div class="hero-mode-row junior"><span class="hero-mode-symbol">中</span><span class="hero-mode-name"><b>中学受験</b><small>JUNIOR HIGH</small></span><em>準備中</em><span class="hero-mode-arrow">↗</span></div>
-              <div class="hero-mode-row highschool"><span class="hero-mode-symbol">高</span><span class="hero-mode-name"><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行提供</em><span class="hero-mode-arrow">↗</span></div>
-              <div class="hero-mode-row university"><span class="hero-mode-symbol">大</span><span class="hero-mode-name"><b>大学受験</b><small>UNIVERSITY</small></span><em>2027.03.26 公開予定・仮</em><span class="hero-mode-arrow">↗</span></div>
-            </div>
-            <div class="hero-art-foot"><span>FOLIO.EXAM / 2026</span><span>FIND YOUR NEXT STEP&nbsp; ↗</span></div>
+          <div class="hero-art product-preview" aria-label="folio.examの画面イメージ"><div class="preview-window"><div class="preview-chrome"><div class="preview-brand"><span class="preview-brand-mark">f.</span><b>folio.exam</b></div><span class="preview-window-label">PRODUCT PREVIEW</span><span class="preview-window-dots"><i></i><i></i><i></i></span></div><div class="preview-body"><aside class="preview-sidebar"><span class="preview-side-logo">f.</span><i class="selected">⌂</i><i>⌕</i><i>▤</i><i>▦</i><i>✓</i></aside><div class="preview-main"><div class="preview-greeting"><small>YOUR STUDY SPACE</small><b>受験準備を、ここから。</b><span>必要な情報と次の行動をひとつに。</span></div><div class="preview-search"><span>⌕</span> 学校名・地域から探す <kbd>検索</kbd></div><div class="preview-label">YOUR WORKSPACE</div><div class="preview-feature-grid"><div><i>⌕</i><b>学校を探す</b><small>高校データベース</small></div><div><i>▤</i><b>成績を記録</b><small>内申・模試の管理</small></div><div><i>✓</i><b>計画を立てる</b><small>学習タスク</small></div></div><div class="preview-bottom"><div><small>MY PROGRESS</small><b>学びの記録を、ひとつずつ。</b><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="preview-note"><small>KEEP MOVING</small><b>次の一歩を、明確に。</b><em>folio.exam ↗</em></div></div></div></div></div></div>
           </div>
         </section>
         <section class="section" id="features">
