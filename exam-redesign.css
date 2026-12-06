@@ -487,3 +487,159 @@ body.exam-mode-highschool .app .page:not(#page-home) .section-title{
 @media(prefers-reduced-motion:reduce){
  body.exam-mode-highschool #page-home .portfolio-card{transition:none!important}
 }
+
+
+/* 2026-12-06 — high-school home: full-screen hierarchy and mobile usability pass */
+body.exam-mode-highschool .topbar{
+  min-height:68px;height:auto;padding:10px clamp(14px,3vw,34px);
+  gap:16px;box-shadow:0 3px 18px rgba(22,35,54,.035);
+}
+body.exam-mode-highschool .brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+body.exam-mode-highschool .brand .folio-mark{width:38px;height:38px;flex:none}
+body.exam-mode-highschool .topbar-actions{display:flex;align-items:center;gap:10px;min-width:0}
+body.exam-mode-highschool .topnote{display:none}
+body.exam-mode-highschool .command-trigger,
+body.exam-mode-highschool .id-chip{
+  min-height:44px;border:1px solid #e1e5ec;border-radius:13px;background:#fff;
+  color:#252c38;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;font-size:12px;font-weight:750;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(20,30,48,.025)
+}
+body.exam-mode-highschool .command-trigger:hover,
+body.exam-mode-highschool .id-chip:hover{background:#f7f9fd;border-color:#cbd7eb}
+body.exam-mode-highschool .command-trigger kbd{font-size:9px;color:#8a93a2;background:#f2f4f7;border:1px solid #e6e9ee;border-radius:5px;padding:3px 5px}
+body.exam-mode-highschool #page-home{max-width:1220px;margin:0 auto}
+body.exam-mode-highschool #page-home>.eyebrow{margin:0 0 10px}
+body.exam-mode-highschool #page-home .home-heading{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  margin:0 0 23px;padding:0
+}
+body.exam-mode-highschool #page-home .home-heading:after{
+  flex:none;margin:4px 0 0;padding:8px 12px;font-size:9px;letter-spacing:1.2px
+}
+body.exam-mode-highschool #page-home .home-heading h1{font-size:clamp(27px,3.2vw,39px);line-height:1.35}
+body.exam-mode-highschool #page-home .home-heading .sub{font-size:13px;margin-top:8px}
+body.exam-mode-highschool #page-home .home-hero{
+  margin:0 0 22px;padding:clamp(22px,3vw,32px);
+  color:#fff;background:
+    radial-gradient(ellipse at 90% 0%,rgba(119,152,220,.30),transparent 38%),
+    linear-gradient(135deg,#1c2b45 0%,#263d61 58%,#304b73 100%);
+  border:1px solid #344d72;border-radius:22px;
+  box-shadow:0 14px 34px rgba(32,53,86,.13)
+}
+body.exam-mode-highschool #page-home .home-hero-top{align-items:center;flex-wrap:wrap}
+body.exam-mode-highschool #page-home .hero-label{font-size:10px;letter-spacing:2px}
+body.exam-mode-highschool #page-home .hero-live{font-size:9px;letter-spacing:1.2px}
+body.exam-mode-highschool #page-home .home-countdown{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,250px);
+  align-items:center;gap:26px;padding:27px 0 23px;min-height:0
+}
+body.exam-mode-highschool #page-home .hero-caption{font-size:12px;line-height:1.6;color:#c9d5e8}
+body.exam-mode-highschool #page-home .countdown-value{font-size:clamp(42px,6vw,66px);letter-spacing:-2.6px;margin:7px 0 4px}
+body.exam-mode-highschool #page-home .countdown-setting{
+  display:flex;flex-direction:column;align-items:stretch;gap:8px;
+  width:100%;max-width:none;min-width:0;padding:14px;
+  border:1px solid #ffffff2b;border-radius:14px;background:#ffffff0d
+}
+body.exam-mode-highschool #page-home .countdown-setting label{
+  display:block;white-space:normal;writing-mode:horizontal-tb;
+  color:#e0e9f7;font-size:11px;line-height:1.5;font-weight:750;margin:0
+}
+body.exam-mode-highschool #page-home .countdown-setting input,
+body.exam-mode-highschool #page-home #examTargetDate{
+  display:block;width:100%;max-width:100%;min-width:0;min-height:46px;
+  box-sizing:border-box;padding:10px 12px;border:1px solid #ffffff42;border-radius:10px;
+  background:#ffffff18;color:#fff;font-size:16px;line-height:1.3
+}
+body.exam-mode-highschool #page-home .countdown-setting input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.8}
+body.exam-mode-highschool #page-home .hero-bottom{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:12px;padding-top:15px;font-size:12px
+}
+body.exam-mode-highschool #page-home .hero-bottom button{min-height:38px;padding:8px 13px}
+body.exam-mode-highschool #page-home .home-launch{
+  margin:0 0 22px;padding:21px;border-radius:18px;
+  background:#fff;border:1px solid #e5eaf2;box-shadow:0 5px 20px rgba(30,48,78,.035)
+}
+body.exam-mode-highschool #page-home .home-quick-grid button{min-height:104px}
+body.exam-mode-highschool #page-home .home-stat-grid{margin-bottom:26px}
+body.exam-mode-highschool #page-home .home-section-head{margin:26px 0 13px}
+body.exam-mode-highschool #page-home .home-columns{gap:13px;margin-bottom:13px}
+body.exam-mode-highschool #page-home .home-privacy{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:#f0f3f8;color:#69758a;font-size:11px;line-height:1.7}
+body.exam-mode-highschool .main{padding-bottom:clamp(90px,8vh,120px)}
+body.exam-mode-highschool #bottomNav{
+  padding-bottom:calc(7px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);backdrop-filter:blur(18px);
+  border:1px solid rgba(220,224,231,.9);box-shadow:0 -8px 28px rgba(24,34,50,.08)
+}
+@media(max-width:760px){
+ body.exam-mode-highschool .topbar{
+  min-height:62px;padding:8px 13px;gap:8px
+ }
+ body.exam-mode-highschool .brand{font-size:19px;gap:8px}
+ body.exam-mode-highschool .brand .folio-mark{width:34px;height:34px}
+ body.exam-mode-highschool .topbar-actions{gap:7px}
+ body.exam-mode-highschool .command-trigger,
+ body.exam-mode-highschool .id-chip{min-height:42px;padding:0 10px;border-radius:12px;gap:6px;font-size:11px}
+ body.exam-mode-highschool .command-trigger kbd{display:none}
+ body.exam-mode-highschool #page-home{padding:23px 17px 0!important}
+ body.exam-mode-highschool #page-home>.eyebrow{font-size:9px;margin-bottom:9px}
+ body.exam-mode-highschool #page-home .home-heading{
+  display:flex;flex-direction:column;align-items:flex-start;gap:11px;margin:0 0 20px
+ }
+ body.exam-mode-highschool #page-home .home-heading:after{margin:0;font-size:8px;padding:7px 11px}
+ body.exam-mode-highschool #page-home .home-heading h1{font-size:clamp(25px,6.5vw,31px);line-height:1.38}
+ body.exam-mode-highschool #page-home .home-heading .sub{font-size:12px;line-height:1.75;margin-top:6px}
+ body.exam-mode-highschool #page-home .home-hero{padding:19px 17px;margin-bottom:18px;border-radius:19px}
+ body.exam-mode-highschool #page-home .home-hero-top{gap:8px}
+ body.exam-mode-highschool #page-home .hero-label{font-size:9px;letter-spacing:1.45px}
+ body.exam-mode-highschool #page-home .hero-live{font-size:8px;letter-spacing:.8px}
+ body.exam-mode-highschool #page-home .home-countdown{
+  display:flex;flex-direction:column;align-items:stretch;gap:17px;padding:22px 0 17px
+ }
+ body.exam-mode-highschool #page-home .countdown-value{font-size:clamp(43px,12vw,58px);letter-spacing:-2px}
+ body.exam-mode-highschool #page-home .hero-caption{font-size:12px}
+ body.exam-mode-highschool #page-home .countdown-setting{
+  display:flex;flex-direction:column;align-items:stretch;gap:7px;
+  width:100%;max-width:none;padding:11px 12px;border-radius:12px
+ }
+ body.exam-mode-highschool #page-home .countdown-setting label{
+  display:block;width:100%;font-size:11px;white-space:normal;writing-mode:horizontal-tb
+ }
+ body.exam-mode-highschool #page-home .countdown-setting input,
+ body.exam-mode-highschool #page-home #examTargetDate{width:100%;max-width:100%;min-height:46px;font-size:16px}
+ body.exam-mode-highschool #page-home .hero-bottom{align-items:flex-start;flex-direction:column;gap:10px;font-size:11px}
+ body.exam-mode-highschool #page-home .hero-bottom button{width:100%;justify-content:center}
+ body.exam-mode-highschool #page-home .home-launch{padding:15px;margin-bottom:18px}
+ body.exam-mode-highschool #page-home .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.exam-mode-highschool #page-home .home-quick-grid button{min-height:104px;padding:12px;gap:6px}
+ body.exam-mode-highschool #page-home .home-quick-grid button b{font-size:11px;line-height:1.5}
+ body.exam-mode-highschool #page-home .home-quick-grid button small{font-size:9px;line-height:1.5}
+ body.exam-mode-highschool #page-home .home-stat-grid{gap:8px;margin-bottom:22px}
+ body.exam-mode-highschool #page-home .home-stat{min-height:108px;padding:12px}
+ body.exam-mode-highschool #page-home .home-stat strong{font-size:25px}
+ body.exam-mode-highschool #page-home .home-section-head{margin:22px 0 11px}
+ body.exam-mode-highschool #page-home .home-section-head h2{font-size:16px}
+ body.exam-mode-highschool #page-home .home-columns{grid-template-columns:1fr;gap:9px;margin-bottom:10px}
+ body.exam-mode-highschool #page-home .home-panel{padding:14px}
+ body.exam-mode-highschool #page-home .portfolio-hub{margin-top:20px;padding:15px}
+ body.exam-mode-highschool #page-home .portfolio-heading{gap:12px;align-items:flex-start;flex-direction:column}
+ body.exam-mode-highschool #page-home .portfolio-heading h2{font-size:17px}
+ body.exam-mode-highschool .main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ body.exam-mode-highschool #bottomNav{
+  left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));
+  border:1px solid #e1e5eb;border-radius:17px;padding:5px 6px;
+  box-shadow:0 8px 30px rgba(20,30,48,.12)
+ }
+ body.exam-mode-highschool #bottomNav button{min-height:51px;border-radius:12px;font-size:10px}
+}
+@media(max-width:390px){
+ body.exam-mode-highschool .brand{font-size:17px}
+ body.exam-mode-highschool .command-trigger{padding:0 8px;font-size:10px}
+ body.exam-mode-highschool .id-chip{padding:0 8px;font-size:10px}
+ body.exam-mode-highschool #page-home{padding-left:14px!important;padding-right:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.exam-mode-highschool #page-home .home-hero,
+ body.exam-mode-highschool #page-home .home-quick-grid button{animation:none!important;transition:none!important}
+}
