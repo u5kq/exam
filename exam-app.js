@@ -347,7 +347,7 @@ function printSchoolSheets(mode,code,name){
 function printSchoolSheet(code,name){printSchoolSheets('single',code,name)}
 function printSelectedSchools(){printSchoolSheets('selected')}
 const normalizeSchoolSearchText=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/高等学校/g,'高校').replace(/自由ヶ丘/g,'自由が丘').replace(/[\s　・、，,。．.／/（）()「」『』【】\-_‐]/g,'');
-let schoolDirectoryOrderCache={source:null,length:0,name:null,deviation:null};
+// 「高津高校」のような入力でも、登録名「高津」に一致させる。\nconst normalizeSchoolQueryToken=value=>normalizeSchoolSearchText(value).replace(/高校$/,'').replace(/高等部$/,'');\nlet schoolDirectoryOrderCache={source:null,length:0,name:null,deviation:null};
 function getSchoolDirectoryOrder(sort){
  const source=Array.isArray(schools)?schools:[];
  if(schoolDirectoryOrderCache.source!==source||schoolDirectoryOrderCache.length!==source.length){
@@ -363,7 +363,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  const renderToken=(window.__folioSchoolSearchToken||0)+1;
  window.__folioSchoolSearchToken=renderToken;
  const rawQuery=(document.getElementById('schoolSearch')?.value||'').trim().toLowerCase();
- const queryTokens=rawQuery.split(/[\s　]+/).map(normalizeSchoolSearchText).filter(Boolean);
+ const queryTokens=rawQuery.split(/[\\s　]+/).map(normalizeSchoolQueryToken).filter(Boolean);
  const q=rawQuery,type=document.getElementById('schoolFilter')?.value||'';
  const schoolCategory=document.getElementById('schoolCategoryFilter')?.value||'';
  const prefecture=document.getElementById('prefectureFilter')?.value||'';
