@@ -466,20 +466,28 @@
         </div>
       </header>
       <main class="landing-main">
-        <section class="hero hero-reimagined">
+        <section class="hero hero-reimagined landing-v3">
           <div class="hero-story">
-            <div class="hero-kicker"><span class="hero-kicker-mark">F</span> FOLIO.EXAM <i></i> YOUR EXAM WORKSPACE</div>
-            <div class="hero-overline">A CLEARER WAY TO PREPARE.</div>
-            <h1>受験の準備を、<br><span>ひとつの場所に。</span></h1>
-            <p class="hero-copy">学校を探す。候補を比べる。成績や模試を振り返る。<br>受験に必要な情報と準備を、ひとつの場所に。</p>
+            <div class="hero-kicker"><span class="hero-kicker-mark">f.</span><span>FOLIO.EXAM</span><i></i><span>EXAMINATION PLATFORM</span></div>
+            <div class="hero-overline">YOUR NEXT STEP, MADE CLEAR.</div>
+            <h1>進路も、学びも。<br><span>ここから整える。</span></h1>
+            <p class="hero-copy">学校を見つける。候補を比べる。学びの記録を残す。<br>受験に必要な情報と準備を、ひとつの場所で。</p>
             <div class="hero-actions">
-              <button class="primary" type="button" data-open-login>ログインしてはじめる <span aria-hidden="true">↗</span></button>
+              <button class="primary" type="button" data-open-login>folio IDでログイン <span aria-hidden="true">↗</span></button>
               <button class="secondary" type="button" data-demo>デモを体験する</button>
             </div>
-            <div class="hero-proof"><span class="hero-proof-line"></span><span>学校選びから日々の学習まで、受験準備を一元化</span></div>
-            <p class="micro-note">高校受験モードを先行提供中。その他のモードは順次公開に向けて準備しています。</p>
+            <div class="landing-current"><span class="landing-current-dot"></span><span>現在利用できるモード</span><b>高校受験</b></div>
+            <p class="micro-note">中学受験・大学受験などのモードは、順次公開に向けて準備しています。</p>
           </div>
-          <div class="hero-art product-preview" aria-label="folio.examの画面イメージ"><div class="preview-window"><div class="preview-chrome"><div class="preview-brand"><span class="preview-brand-mark">f.</span><b>folio.exam</b></div><span class="preview-window-label">PRODUCT PREVIEW</span><span class="preview-window-dots"><i></i><i></i><i></i></span></div><div class="preview-body"><aside class="preview-sidebar"><span class="preview-side-logo">f.</span><i class="selected">⌂</i><i>⌕</i><i>▤</i><i>▦</i><i>✓</i></aside><div class="preview-main"><div class="preview-greeting"><small>YOUR STUDY SPACE</small><b>受験準備を、ここから。</b><span>必要な情報と次の行動をひとつに。</span></div><div class="preview-search"><span>⌕</span> 学校名・地域から探す <kbd>検索</kbd></div><div class="preview-label">YOUR WORKSPACE</div><div class="preview-feature-grid"><div><i>⌕</i><b>学校を探す</b><small>高校データベース</small></div><div><i>▤</i><b>成績を記録</b><small>内申・模試の管理</small></div><div><i>✓</i><b>計画を立てる</b><small>学習タスク</small></div></div><div class="preview-bottom"><div><small>MY PROGRESS</small><b>学びの記録を、ひとつずつ。</b><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="preview-note"><small>KEEP MOVING</small><b>次の一歩を、明確に。</b><em>folio.exam ↗</em></div></div></div></div></div></div>
+          <div class="hero-art landing-composition" aria-label="folio.examの機能紹介">
+            <div class="composition-top"><span>folio.exam / YOUR SPACE</span><span>01 — 03</span></div>
+            <div class="composition-title">受験準備を、<br><em>ひとつの流れに。</em></div>
+            <div class="composition-grid">
+              <article class="composition-card composition-card-main"><span class="composition-index">01 / DISCOVER</span><span class="composition-symbol">⌕</span><b>学校を探す</b><small>地域や学校名から、進路の候補を見つける。</small><span class="composition-arrow">↗</span></article>
+              <article class="composition-card"><span class="composition-index">02 / RECORD</span><span class="composition-symbol">▤</span><b>記録を重ねる</b><small>成績や模試の結果を整理する。</small><span class="composition-arrow">↗</span></article>
+              <article class="composition-card"><span class="composition-index">03 / PLAN</span><span class="composition-symbol">⌁</span><b>次の一歩を決める</b><small>予定とタスクを見通しよく管理する。</small><span class="composition-arrow">↗</span></article>
+            </div>
+            <div class="composition-foot"><span>FIND YOUR WAY.</span><span>folio. PRODUCT</span></div>
           </div>
         </section>
         <section class="section" id="features">
