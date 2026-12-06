@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "folio.exam elementary school record",
+  "description": "Manabi Map primary dataset record.",
+  "type": "object",
+  "required": [
+    "record_key",
+    "school_code",
+    "name",
+    "prefecture",
+    "campuses",
+    "provenance"
+  ],
+  "properties": {
+    "record_key": {
+      "type": "string"
+    },
+    "school_code": {
+      "type": "string",
+      "description": "文部科学省の学校コード"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ownership": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "branch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prefecture": {
+      "type": "string"
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "address": {
+      "type": "string"
+    },
+    "postal_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "latitude": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "longitude": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "campuses": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}
