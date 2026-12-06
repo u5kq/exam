@@ -74,3 +74,28 @@
  .main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 }
 @media(prefers-reduced-motion:reduce){#bottomNav.bottomnav button{transition:none}}
+
+/* Landing page: deeper explanation below the first three highlights */
+#examAuthGate .entry-howto{margin-top:56px;padding:34px 0;border-top:1px solid #e9eaed}
+#examAuthGate .entry-how-heading{max-width:640px;margin-bottom:22px}
+#examAuthGate .entry-how-heading h3,#examAuthGate .entry-principles h3{margin:0;color:#252930;font-size:clamp(20px,3vw,27px);letter-spacing:-.7px}
+#examAuthGate .entry-how-heading>p:last-child{margin:9px 0 0;color:#777d86;font-size:11px;line-height:1.9}
+#examAuthGate .entry-how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#examAuthGate .entry-how-steps li{display:flex;flex-direction:column;gap:17px;min-height:145px;padding:17px;border:1px solid #e7e9ed;border-radius:11px;background:#fff}
+#examAuthGate .entry-how-steps li>span{color:#858b95;font-size:9px;font-weight:800;letter-spacing:1px}
+#examAuthGate .entry-how-steps b{display:block;color:#30343b;font-size:12px}
+#examAuthGate .entry-how-steps p{margin:7px 0 0;color:#777d86;font-size:10px;line-height:1.85}
+#examAuthGate .entry-principles{display:grid;grid-template-columns:180px 1fr;gap:25px;align-items:start;margin-top:43px;padding:25px;border-radius:13px;background:#f6f7f8}
+#examAuthGate .entry-principles h3{font-size:19px}
+#examAuthGate .entry-principle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#examAuthGate .entry-principle-grid b{display:block;color:#333840;font-size:11px}
+#examAuthGate .entry-principle-grid p{margin:7px 0 0;color:#777d86;font-size:10px;line-height:1.85}
+#examAuthGate .entry-disclaimer{margin:15px 0 0;color:#898e97;font-size:9px;line-height:1.9}
+@media(max-width:680px){
+ #examAuthGate .entry-howto{margin-top:37px;padding:27px 0}
+ #examAuthGate .entry-how-steps{grid-template-columns:1fr;gap:8px}
+ #examAuthGate .entry-how-steps li{min-height:0;gap:10px;padding:15px}
+ #examAuthGate .entry-how-steps p{font-size:10px}
+ #examAuthGate .entry-principles{grid-template-columns:1fr;gap:16px;margin-top:27px;padding:18px}
+ #examAuthGate .entry-principle-grid{grid-template-columns:1fr;gap:13px}
+}
