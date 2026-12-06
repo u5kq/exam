@@ -124,3 +124,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# CI runs the read-only 47-prefecture integrity audit after generation.
