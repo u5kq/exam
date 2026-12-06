@@ -208,6 +208,64 @@
     #examFolioIdMenu button{width:100%;height:40px;border:1px solid #dedfe3;background:#fff;color:#111;border-radius:9px;margin-top:12px;font-size:12px;font-weight:700}
     @media(max-width:620px){#examFolioIdButton{min-height:38px;padding:5px 10px;gap:6px;font-size:11px}#examFolioIdMenu{top:64px}}
   `;
+  style.textContent += `
+    #examAuthGate .mode-view{min-height:100%;display:grid;place-items:center;padding:42px 18px;background:#f7f7f8}
+    #examAuthGate .mode-view[hidden],#examAuthGate .mode-view [hidden]{display:none!important}
+    #examAuthGate .mode-shell{width:min(100%,940px);margin:auto}
+    #examAuthGate .mode-back{border:0;background:transparent;color:#666b74;font-size:12px;font-weight:700;padding:8px 0;margin-bottom:22px}
+    #examAuthGate .mode-heading{text-align:center;margin:0 auto 28px}
+    #examAuthGate .mode-heading h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1.3px;margin:12px 0 9px}
+    #examAuthGate .mode-heading p{font-size:12px;line-height:1.9;color:#737780;margin:0}
+    #examAuthGate .mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    #examAuthGate .mode-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:245px;padding:22px;border:1px solid #e1e2e5;border-radius:18px;background:#fff;color:#17191f;box-shadow:0 8px 26px #17191f08;transition:transform .18s,border-color .18s}
+    #examAuthGate .mode-card:hover{transform:translateY(-3px);border-color:#9b9da3}
+    #examAuthGate .mode-card:focus-visible{outline:3px solid #aeb1b8;outline-offset:3px}
+    #examAuthGate .mode-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#17191f;color:#fff;font-size:19px;font-weight:800;margin-bottom:19px}
+    #examAuthGate .mode-en{font-size:9px;letter-spacing:1.4px;color:#858991;font-weight:800}
+    #examAuthGate .mode-name{font-size:21px;font-weight:850;letter-spacing:-.6px;margin:7px 0}
+    #examAuthGate .mode-desc{font-size:11px;line-height:1.8;color:#777b84;min-height:40px}
+    #examAuthGate .mode-status{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:17px;font-size:10px;font-weight:800;color:#25272d}
+    #examAuthGate .mode-status:before{content:'';width:7px;height:7px;border-radius:50%;background:#222}
+    #examAuthGate .mode-status.renewal{color:#686d76}
+    #examAuthGate .mode-status.renewal:before{background:#a5a7ad}
+    #examAuthGate .renewal-card{width:min(100%,560px);margin:auto;background:#fff;border:1px solid #e3e4e7;border-radius:22px;padding:clamp(24px,5vw,42px);text-align:center}
+    #examAuthGate .renewal-mark{width:52px;height:52px;margin:0 auto 20px;border-radius:16px;background:#17191f;color:#fff;display:grid;place-items:center;font-size:21px}
+    #examAuthGate .renewal-card h2{font-size:clamp(25px,4vw,34px);letter-spacing:-1px;margin:12px 0}
+    #examAuthGate .renewal-card p{font-size:12px;line-height:2;color:#737780;margin:0 0 22px}
+    #examAuthGate .renewal-label{display:inline-block;padding:7px 11px;border-radius:99px;background:#f0f0f1;color:#555963;font-size:10px;font-weight:800;letter-spacing:.7px}
+    /* Final mode-selection polish */
+    #examAuthGate .mode-shell{width:min(100%,980px)}
+    #examAuthGate .mode-heading{margin-bottom:30px}
+    #examAuthGate .mode-heading .eyebrow{justify-content:center}
+    #examAuthGate .mode-heading h2{margin-top:15px}
+    #examAuthGate .mode-heading p{max-width:540px;margin:0 auto}
+    #examAuthGate .mode-intro{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:17px}
+    #examAuthGate .mode-intro span{border:1px solid #e5e5e7;background:#fff;border-radius:99px;padding:7px 11px;color:#555963;font-size:10px;font-weight:700}
+    #examAuthGate .mode-card{position:relative;min-height:258px;padding:23px;box-shadow:0 5px 20px rgba(20,22,28,.035)}
+    #examAuthGate .mode-card:focus-visible{outline:3px solid #858991;outline-offset:4px}
+    #examAuthGate .mode-card[data-mode="highschool"]{border-color:#aeb0b5;box-shadow:0 8px 26px rgba(20,22,28,.07)}
+    #examAuthGate .mode-card[data-mode="highschool"]:after{content:"先行対応";position:absolute;top:15px;right:15px;padding:5px 8px;border-radius:99px;background:#17191f;color:#fff;font-size:9px;font-weight:800}
+    #examAuthGate .mode-card[data-mode="junior"],#examAuthGate .mode-card[data-mode="university"]{background:linear-gradient(145deg,#fff,#fafafa)}
+    #examAuthGate .mode-status.renewal{background:#f1f1f2;border-radius:99px;padding:7px 10px;margin-top:15px}
+    #examAuthGate .mode-status.renewal:before{width:6px;height:6px}
+    #examAuthGate .renewal-card{box-shadow:0 18px 55px rgba(20,22,28,.055)}
+    #examAuthGate .renewal-mark{font-size:17px;letter-spacing:-1px}
+    #examAuthGate .renewal-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;text-align:left;margin:22px 0}
+    #examAuthGate .renewal-detail{padding:12px;border:1px solid #e8e8ea;border-radius:12px;background:#fafafa}
+    #examAuthGate .renewal-detail b{display:block;font-size:11px;color:#25272d;margin-bottom:4px}
+    #examAuthGate .renewal-detail span{display:block;font-size:10px;line-height:1.7;color:#777b84}
+    #examAuthGate .renewal-foot{font-size:10px;color:#858991;line-height:1.8;margin:0 0 20px}
+    #examAuthGate .mode-back{min-height:40px;padding:8px 12px;border-radius:9px;transition:background .15s}
+    #examAuthGate .mode-back:hover{background:#ededee}
+    @media(max-width:680px){#examAuthGate .mode-view{padding:26px 16px}#examAuthGate .mode-heading{margin-bottom:20px}#examAuthGate .mode-grid{grid-template-columns:1fr;gap:9px}#examAuthGate .mode-card{min-height:0;display:grid;grid-template-columns:43px minmax(0,1fr);column-gap:13px;padding:15px;border-radius:14px}#examAuthGate .mode-icon{grid-row:1 / span 3;width:40px;height:40px;margin:0}#examAuthGate .mode-name{font-size:17px;margin:3px 0}#examAuthGate .mode-desc{min-height:0}#examAuthGate .mode-status{grid-column:2;padding-top:9px}#examAuthGate .mode-card{min-height:0;padding:15px;grid-template-columns:42px minmax(0,1fr);row-gap:1px}#examAuthGate .mode-card[data-mode="highschool"]:after{top:13px;right:12px;font-size:8px}#examAuthGate .mode-en{padding-right:56px}#examAuthGate .mode-heading h2{font-size:27px}#examAuthGate .mode-intro{margin-top:13px;gap:6px}#examAuthGate .mode-intro span{font-size:9px;padding:6px 9px}#examAuthGate .renewal-details{grid-template-columns:1fr;gap:7px;margin:18px 0}#examAuthGate .renewal-detail{padding:11px}#examAuthGate .renewal-card{padding:25px 19px}}
+  `;
+  style.textContent += `
+    #examAuthGate .landing-status{display:inline-flex;align-items:center;gap:8px;margin-bottom:17px;padding:7px 11px;border:1px solid #e4e5e7;border-radius:99px;background:#fff;color:#555963;font-size:9px;font-weight:850;letter-spacing:1px}
+    #examAuthGate .landing-status-dot{width:7px;height:7px;border-radius:50%;background:#17191f;box-shadow:0 0 0 3px #ededee}
+    #examAuthGate .hero h1{max-width:660px}
+    #examAuthGate .hero-copy{max-width:470px}
+    @media(max-width:620px){#examAuthGate .landing-status{margin-bottom:13px;font-size:8px;padding:7px 9px}#examAuthGate .hero h1{font-size:clamp(36px,10vw,48px);letter-spacing:-1.8px}#examAuthGate .hero-copy{font-size:13px;line-height:1.9}}
+  `;
   document.head.appendChild(style);
   document.body.classList.add('exam-locked');
 
@@ -226,6 +284,7 @@
       <main class="landing-main">
         <section class="hero">
           <div>
+            <div class="landing-status"><span class="landing-status-dot"></span> HIGH SCHOOL MODE · FIRST</div>
             <div class="eyebrow">A CLEARER WAY TO PREPARE</div>
             <h1>受験のすべてを、<span>ひとつの場所に。</span></h1>
             <p class="hero-copy">高校探し、成績管理、模試の分析、学習計画、出願準備まで。必要な情報と次の一歩を、すっきり整理する受験生のためのワークスペース。</p>
@@ -283,12 +342,26 @@
       <footer class="public-footer"><span class="footer-brand">folio.exam · EXAMINATION WORKSPACE</span><div class="footer-links"><button type="button" data-policy="privacy">プライバシー</button><button type="button" data-policy="terms">利用ポリシー</button><button type="button" data-policy="safety">安全・免責事項</button></div></footer>
       <div class="auth-mobile-cta"><button class="primary" type="button" data-open-login>Folio IDでログイン →</button></div>
     </div>
+    <section class="mode-view" id="examModeView" hidden aria-labelledby="examModeTitle">
+      <div class="mode-shell">
+        <button class="mode-back" type="button" data-mode-back="landing">← 紹介ページへ戻る</button>
+        <div id="examModeChooser">
+          <div class="mode-heading"><div class="eyebrow">CHOOSE YOUR EXAM MODE</div><h2 id="examModeTitle">受験モードを選択</h2><p>目指す進路に合わせて、利用する受験サポートを選択してください。</p><div class="mode-intro"><span>高校受験：先行対応</span><span>中学・大学受験：リニューアル中</span></div></div>
+          <div class="mode-grid">
+            <button class="mode-card" type="button" data-mode="highschool"><span class="mode-icon">高</span><span class="mode-en">HIGH SCHOOL</span><span class="mode-name">高校受験</span><span class="mode-desc">高校検索・成績分析・過去問・学習管理・志望校対策。</span><span class="mode-status">メインサービス</span></button>
+            <button class="mode-card" type="button" data-mode="junior"><span class="mode-icon">中</span><span class="mode-en">JUNIOR HIGH</span><span class="mode-name">中学受験</span><span class="mode-desc">中学校選びから入試準備までをサポートするサービス。</span><span class="mode-status renewal">リニューアル中</span></button>
+            <button class="mode-card" type="button" data-mode="university"><span class="mode-icon">大</span><span class="mode-en">UNIVERSITY</span><span class="mode-name">大学受験</span><span class="mode-desc">大学・学部選びから模試・出願準備までをサポート。</span><span class="mode-status renewal">リニューアル中</span></button>
+          </div>
+        </div>
+        <div class="renewal-card" id="examRenewalView" hidden><div class="renewal-mark">E</div><span class="renewal-label">RENEWAL IN PROGRESS</span><h2 id="examRenewalTitle">現在リニューアル中です。</h2><p id="examRenewalCopy">より充実した受験支援サービスを提供するため、現在準備を進めています。</p><div class="renewal-details" id="examRenewalDetails"></div><p class="renewal-foot">このモードは現在ご利用いただけません。掲載内容は今後の構想であり、提供開始時期や機能は確定していません。</p><button class="primary" type="button" data-mode-back="chooser">受験モード選択へ戻る</button></div>
+      </div>
+    </section>
     <section class="login-view" id="examLoginView" aria-labelledby="examLoginTitle">
       <div class="login-card">
-        <button class="login-back" type="button" data-back>← 紹介ページへ戻る</button>
+        <button class="login-back" type="button" data-back>← 受験モード選択へ戻る</button>
         <div class="brand"><span class="brand-mark">F</span><span>Folio ID<small>ONE ACCOUNT FOR YOUR WORKSPACE</small></span></div>
         <h2 id="examLoginTitle">ログイン</h2>
-        <p class="login-copy">Folio IDを使って、Examのワークスペースへ。</p>
+        <p class="login-copy">Folio IDを使って、高校受験モードへ。</p>
         <form id="examAuthForm">
           <label for="examAuthId">Folio ID</label>
           <input id="examAuthId" name="username" autocomplete="username" placeholder="Folio IDを入力" required>
@@ -307,15 +380,25 @@
   document.body.appendChild(gate);
 
   const landing=gate.querySelector('#examLanding');
+  const modeView=gate.querySelector('#examModeView');
+  const modeChooser=gate.querySelector('#examModeChooser');
+  const renewalView=gate.querySelector('#examRenewalView');
   const loginView=gate.querySelector('#examLoginView');
-  const showLogin=()=>{landing.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true;setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),40)};
-  const showLanding=()=>{landing.hidden=false;loginView.classList.remove('open');gate.querySelector('#examAuthError').textContent=''};
+  let demoPending=false;
+  const showModeChooser=()=>{landing.hidden=true;modeView.hidden=false;modeChooser.hidden=false;renewalView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examIdMenu').hidden=true};
+  const showLogin=()=>{landing.hidden=true;modeView.hidden=true;loginView.classList.add('open');gate.querySelector('#examIdMenu').hidden=true;setTimeout(()=>gate.querySelector('#examAuthId')?.focus({preventScroll:true}),40)};
+  const showLanding=()=>{landing.hidden=false;modeView.hidden=true;loginView.classList.remove('open');gate.querySelector('#examAuthError').textContent=''};
+  const showRenewal=(mode)=>{modeChooser.hidden=true;renewalView.hidden=false;const junior=mode==='junior';const label=junior?'中学受験':'大学受験';gate.querySelector('#examRenewalTitle').textContent=label+'モードはリニューアル中です。';gate.querySelector('#examRenewalCopy').textContent=junior?'中学校情報の検索から、入試準備・学習管理までを一つにつなぐサービスを構想しています。':'大学・学部選びから、模試分析・学習計画・出願準備までを支えるサービスを構想しています。';const items=junior?[['学校情報','中学校の特色・募集情報を整理'],['入試準備','入試日程・出願準備の管理'],['学習サポート','教科別の学習記録・計画'],['学校比較','候補校の条件や情報を比較']]:[['大学・学部検索','大学・学部・入試方式の情報整理'],['模試・成績管理','模試結果や教科別の推移を記録'],['学習計画','目標に合わせた学習タスク管理'],['出願準備','入試日程・必要書類のチェック']];const box=gate.querySelector('#examRenewalDetails');box.replaceChildren(...items.map(([title,desc])=>{const item=document.createElement('div');item.className='renewal-detail';const strong=document.createElement('b');strong.textContent=title;const small=document.createElement('span');small.textContent=desc;item.append(strong,small);return item}))};
   gate.addEventListener('click',(event)=>{
     const target=event.target.closest('button');
     if(!target)return;
-    if(target.hasAttribute('data-open-login'))showLogin();
-    if(target.hasAttribute('data-back'))showLanding();
-    if(target.hasAttribute('data-demo')){showLogin();gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}
+    if(target.hasAttribute('data-open-login'))showModeChooser();
+    if(target.hasAttribute('data-back'))showModeChooser();
+    if(target.dataset.modeBack==='landing')showLanding();
+    if(target.dataset.modeBack==='chooser'){modeChooser.hidden=false;renewalView.hidden=true}
+    if(target.dataset.mode==='highschool'){showLogin();if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
+    if(target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
+    if(target.hasAttribute('data-demo')){demoPending=true;showModeChooser()}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
     if(target.dataset.policy){
       const copy={

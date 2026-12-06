@@ -25,7 +25,10 @@ schools.forEach(x=>{
  else if(x.name){const k=catalogNormalize(x.name)+'|'+catalogNormalize(x.place);if(!legacySchoolsByNamePlace.has(k))legacySchoolsByNamePlace.set(k,x)}
 });
 function mergeSchoolCatalogRows(rows){
-(Array.isArray(rows)?rows:[]).forEach((s,i)=>{
+(Array.isArray(rows)?rows:[]).forEach((raw,i)=>{
+ // Current prefecture shards use the compact 7-column format; the national source uses 9 columns.
+ const s=Array.isArray(raw)&&raw.length===7?[...raw,'本校','高校']:raw;
+ if(!Array.isArray(s)||s.length!==9){console.warn('folio.exam: invalid school catalog row',i);return;}
  const code=String(s[3]||''),nameKey=catalogNormalize(s[0])+'|'+catalogNormalize(s[1]);
  const meta=code?{schoolCode:code,address:s[4]||'',schoolKind:s[5]||'D1',schoolSubKind:s[8]||'',postal:s[6]||'',branchType:s[7]||'本校',dataSource:'文部科学省 学校コード一覧（令和8年5月1日時点・暫定版）',sourceUrl:'https://www.mext.go.jp/b_menu/toukei/mext_01087.html',verification:'文部科学省学校コード掲載'}:null;
  const existing=(code?existingSchoolsByCode.get(code):null)||legacySchoolsByNamePlace.get(nameKey);
@@ -69,10 +72,17 @@ function applyOfficialSchoolCorrections(){officialSchoolCorrections.forEach(c=>{
 applyOfficialSchoolCorrections();
 if(catalogChanged)save('schools',schools);
 
-const schoolCatalogShardFiles={'神奈川県':'./school-data/kanagawa.json','東京都':'./school-data/tokyo.json'};
+const schoolCatalogPrefectures=['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+const schoolCatalogFilename=prefecture=>({'東京都':'tokyo','神奈川県':'kanagawa'}[prefecture]||prefecture.replace(/[都道府県]$/,''))+'.json';
+const schoolCatalogShardFiles=Object.fromEntries(schoolCatalogPrefectures.map(prefecture=>[prefecture,'./school-data/'+schoolCatalogFilename(prefecture)]));
+const schoolCatalogPrefectureCodes={"10":"群馬県","11":"埼玉県","12":"千葉県","13":"東京都","14":"神奈川県","15":"新潟県","16":"富山県","17":"石川県","18":"福井県","19":"山梨県","20":"長野県","21":"岐阜県","22":"静岡県","23":"愛知県","24":"三重県","25":"滋賀県","26":"京都府","27":"大阪府","28":"兵庫県","29":"奈良県","30":"和歌山県","31":"鳥取県","32":"島根県","33":"岡山県","34":"広島県","35":"山口県","36":"徳島県","37":"香川県","38":"愛媛県","39":"高知県","40":"福岡県","41":"佐賀県","42":"長崎県","43":"熊本県","44":"大分県","45":"宮崎県","46":"鹿児島県","47":"沖縄県","01":"北海道","02":"青森県","03":"岩手県","04":"宮城県","05":"秋田県","06":"山形県","07":"福島県","08":"茨城県","09":"栃木県"};
 const schoolCatalogLoadedPrefectures=new Set();
 const schoolCatalogLoadPromises=new Map();
 let schoolCatalogSaveScheduled=false;
+async function ensureSchoolCatalogForSchools(list){
+ const prefectures=[...new Set((Array.isArray(list)?list:[]).map(s=>schoolCatalogPrefectures.find(prefecture=>String(s.place||s.address||'').startsWith(prefecture))).filter(Boolean))];
+ await Promise.all(prefectures.map(prefecture=>ensureSchoolCatalog(prefecture)));
+}
 async function ensureSchoolCatalog(prefecture=''){
  const requested=prefecture?[prefecture]:Object.keys(schoolCatalogShardFiles);
  const unsupported=requested.filter(name=>!schoolCatalogShardFiles[name]);
@@ -164,7 +174,9 @@ function showPage(name){
  setTimeout(async()=>{
   if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
   try{
-   if(['compare','simulator','schedule'].includes(name))await ensureSchoolCatalog('');
+   if(name==='compare'){const selected=schools.filter(s=>compareIds.some(id=>String(id)===String(s.id)));await ensureSchoolCatalogForSchools(selected)}
+   if(name==='simulator')await ensureSchoolCatalog('');
+   if(name==='schedule'){const selected=schools.filter(s=>s.firstChoice||s.role);await ensureSchoolCatalogForSchools(selected)}
    if(name==='schools')renderSchools();
    else if(name==='analysis')renderAnalysis();
    else if(name==='admission')renderAdmissionInputs();
@@ -459,7 +471,8 @@ async function openSchoolDetailByCode(code,name){
   const el=document.getElementById('schoolDetailContent');
   if(el)el.innerHTML='<div class="notice" role="status">学校情報を確認しています…</div>';
   const normalizedCode=String(code||'');
-  const prefecture=normalizedCode.startsWith('D1142')?'神奈川県':normalizedCode.startsWith('D113')?'東京都':'';
+  const prefectureCode=normalizedCode.startsWith('D1')?normalizedCode.slice(2,4):'';
+  const prefecture=schoolCatalogPrefectureCodes[prefectureCode]||'';
   try{
    await ensureSchoolCatalog(prefecture);
    school=findSchool();
@@ -2431,7 +2444,7 @@ function addApplication(){const name=document.getElementById('appName').value.tr
 function renderApplications(){const el=document.getElementById('applicationRows');if(!el)return;el.innerHTML=applications.slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).map(a=>'<div class="item"><span><strong>'+esc(a.name)+'</strong><br><span class="muted">'+esc(a.date||'締切未設定')+'</span></span><span><select aria-label="進捗変更" onchange="changeApplication('+a.id+',this.value)">'+['未着手','準備中','確認待ち','完了'].map(s=>'<option '+(a.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select> <button class="btn light" onclick="removeApplication('+a.id+')">削除</button></span></div>').join('')||'<div class="empty">手続きはまだ登録されていません。</div>'}
 function changeApplication(id,status){const a=applications.find(x=>x.id===id);if(a){a.status=status;save('applications',applications);updateHome()}}
 function removeApplication(id){if(confirm('この手続きを削除しますか？')){applications=applications.filter(x=>x.id!==id);save('applications',applications);renderApplications();updateHome()}}
-function exportData(){const data={format:'folio.exam-backup',version:5,exportedAt:new Date().toISOString(),targetDate:examTargetDate,gradeTerm,schools,schoolDetails,mocks,grades,events,tasks,applications,compareIds,preps,papers,documents,sources};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='folio-exam-backup-'+localDateISO()+'.json';a.click();URL.revokeObjectURL(url)}
+function exportData(){const focusSessions=Object.fromEntries(Object.keys(localStorage).filter(key=>/^folioExam_focusSessions_\d{4}-\d{2}-\d{2}$/.test(key)).map(key=>[key.slice('folioExam_focusSessions_'.length),Number(localStorage.getItem(key))||0]));const data={format:'folio.exam-backup',version:6,exportedAt:new Date().toISOString(),targetDate:examTargetDate,gradeTerm,schools,schoolDetails,mocks,grades,events,tasks,applications,compareIds,preps,papers,documents,sources,favoriteSchools:(()=>{try{const value=JSON.parse(localStorage.getItem('folioExam_favoriteSchools_v1')||'[]');return Array.isArray(value)?value:[]}catch(error){return[]}})(),applicationDraftRaw:localStorage.getItem('folioExam_simDraft'),focusSessions};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='folio-exam-backup-'+localDateISO()+'.json';a.click();URL.revokeObjectURL(url)}
 async function importData(){
  const file=document.getElementById('importFile')?.files?.[0];
  if(!file)return alert('JSONファイルを選択してください。');
@@ -2444,6 +2457,9 @@ async function importData(){
    if(d[key]!==undefined&&(!d[key]||typeof d[key]!=='object'||Array.isArray(d[key])))throw new Error('invalid '+key);
   }
   if(d.targetDate!==undefined&&typeof d.targetDate!=='string')throw new Error('invalid targetDate');
+  if(d.favoriteSchools!==undefined&&!Array.isArray(d.favoriteSchools))throw new Error('invalid favoriteSchools');
+  if(d.applicationDraftRaw!==undefined&&d.applicationDraftRaw!==null&&typeof d.applicationDraftRaw!=='string')throw new Error('invalid applicationDraftRaw');
+  if(d.focusSessions!==undefined){if(!d.focusSessions||typeof d.focusSessions!=='object'||Array.isArray(d.focusSessions))throw new Error('invalid focusSessions');for(const [date,count] of Object.entries(d.focusSessions)){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isInteger(count)||count<0)throw new Error('invalid focusSessions entry')}}
   if(!confirm('現在の記録をバックアップ内容で置き換えます。続けますか？'))return;
 
   const next={
@@ -2455,9 +2471,13 @@ async function importData(){
   const nextGradeTerm=typeof d.gradeTerm==='string'?d.gradeTerm:'';
   const entries=Object.entries(next).map(([key,value])=>['folioExam_'+key,JSON.stringify(value)]);
   entries.push(['folioExam_targetDate',targetDate],['folioExam_gradeTerm',nextGradeTerm]);
-  const previous=entries.map(([key])=>[key,localStorage.getItem(key)]);
+  const operations=entries.map(([key,value])=>({key,value}));
+  if(d.applicationDraftRaw!==undefined)operations.push({key:'folioExam_simDraft',value:d.applicationDraftRaw});
+  if(d.favoriteSchools!==undefined)operations.push({key:'folioExam_favoriteSchools_v1',value:JSON.stringify(d.favoriteSchools)});
+  if(d.focusSessions!==undefined){const prefix='folioExam_focusSessions_';const existing=Object.keys(localStorage).filter(key=>/^folioExam_focusSessions_\d{4}-\d{2}-\d{2}$/.test(key));const incoming=new Set(Object.keys(d.focusSessions).map(date=>prefix+date));existing.forEach(key=>{if(!incoming.has(key))operations.push({key,value:null})});Object.entries(d.focusSessions).forEach(([date,count])=>operations.push({key:prefix+date,value:String(count)}));}
+  const previous=operations.map(({key})=>[key,localStorage.getItem(key)]);
   try{
-   for(const [key,value] of entries)localStorage.setItem(key,value);
+   for(const {key,value} of operations){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}
   }catch(storageError){
    previous.forEach(([key,value])=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch(rollbackError){}});
    throw storageError;
@@ -2466,6 +2486,7 @@ async function importData(){
   schools=next.schools;schoolDetails=next.schoolDetails;mocks=next.mocks;grades=next.grades;
   events=next.events;tasks=next.tasks;applications=next.applications;compareIds=next.compareIds;
   preps=next.preps;papers=next.papers;documents=next.documents;sources=next.sources;examTargetDate=targetDate;gradeTerm=nextGradeTerm;
+  if(d.favoriteSchools!==undefined&&window.FolioExamShortlist)window.FolioExamShortlist.replaceAll(d.favoriteSchools);
   render();
   alert('バックアップを復元しました。');
  }catch(error){

@@ -1,0 +1,54 @@
+/* folio.exam — unified redesign layer
+   Phase 1: visual system and responsive workspace. Existing app logic/data remain untouched. */
+:root{
+  --ink:#17191f;--muted:#747983;--line:#e7e8eb;--paper:#f6f6f7;--white:#fff;
+  --accent:#202228;--soft:#f0f1f2;--radius:18px;
+  --shadow-soft:0 8px 28px rgba(20,22,28,.045);
+}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);letter-spacing:.005em}
+.topbar{background:rgba(255,255,255,.92);border-color:var(--line);backdrop-filter:blur(20px)}
+.brand{font-weight:850;letter-spacing:-.9px}
+.layout{max-width:1560px}
+.sidebar{background:#fff;border-color:var(--line)}
+.nav button,.nav a{border-radius:11px;transition:background .18s,color .18s,transform .18s}
+.nav button:hover,.nav a:hover{background:#f2f2f3}
+.page{padding:clamp(20px,3vw,42px)!important}
+.eyebrow{letter-spacing:1.7px;font-size:10px;font-weight:800;color:#858991}
+.heading{align-items:flex-end;gap:18px;margin-bottom:26px}
+.heading h1{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-1.1px;font-weight:820}
+.sub{color:var(--muted);line-height:1.65}
+.panel,.stat-card,.metric-card,.home-card,.dashboard-card,.school-card,.feature-card{
+  border:1px solid var(--line)!important;border-radius:var(--radius)!important;
+  background:#fff!important;box-shadow:var(--shadow-soft);
+}
+.panel{padding:clamp(17px,2vw,25px)!important;margin-bottom:18px}
+.section-title{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.btn,.primary-btn,.action-btn{border-radius:11px;transition:transform .16s,background .16s,border-color .16s}
+.btn:active,.primary-btn:active,.action-btn:active{transform:scale(.985)}
+input,select,textarea{border-color:#dedfe3!important;border-radius:10px!important;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#92959c!important;box-shadow:0 0 0 3px rgba(40,42,48,.07)!important;outline:0}
+button:focus-visible,a:focus-visible{outline:3px solid #bfc2c8;outline-offset:3px}
+.list>*,.row-item,.task-item,.event-item{border-color:var(--line)}
+table{border-color:var(--line)}
+.site-footer{border-color:var(--line);color:#858991}
+#page-home .heading{margin-bottom:30px}
+#page-home .panel{box-shadow:none}
+#page-home .panel:first-of-type{background:linear-gradient(135deg,#fff 0%,#f7f7f8 100%)!important}
+#page-home h1{letter-spacing:-1.3px}
+#page-home .section-title{margin-bottom:15px}
+#page-schools .panel{box-shadow:none}
+#page-school-detail .panel{box-shadow:none}
+#bottomNav{border-color:#e4e5e8!important}
+@media(max-width:800px){
+  .layout{display:block}
+  .sidebar{display:none!important}
+  .page{padding:20px 15px 100px!important}
+  .heading{align-items:flex-start;flex-direction:column;margin-bottom:20px}
+  .heading h1{font-size:27px}
+  .panel{border-radius:15px!important;padding:16px!important}
+  .topbar{height:60px;padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

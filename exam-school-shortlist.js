@@ -105,6 +105,7 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
   window.FolioExamShortlist={
     getAll:()=>favorites.slice(),
+    replaceAll:values=>{favorites=Array.isArray(values)?[...new Set(values.map(value=>String(value||'').trim()).filter(Boolean))]:[];save();syncButtons();applyToCards()},
     clear:()=>{favorites=[];save();syncButtons();applyToCards()},
     showSaved:()=>{onlyFavorites=true;const b=document.getElementById('examFavoriteFilter');if(b){b.setAttribute('aria-pressed','true');b.textContent='一覧表示に戻す'}applyToCards()}
   };
