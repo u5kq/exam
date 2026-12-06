@@ -23,7 +23,7 @@ function ensureEntryButton(){
  if(foot)foot.insertAdjacentElement('afterend',note);else card.append(note);
  note.insertAdjacentElement('afterend',btn);
 }
-function openPortal(){
+window.openElementaryDirectory=()=>{if(!root)openPortal();};\nfunction openPortal(){
  const gate=document.getElementById('examAuthGate'),mv=document.getElementById('examModeView');
  if(!gate||!mv)return;
  mv.hidden=true;
