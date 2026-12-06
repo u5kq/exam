@@ -87,8 +87,9 @@ async function ensureSchoolCatalog(prefecture=''){
  const requested=prefecture?[prefecture]:Object.keys(schoolCatalogShardFiles);
  const unsupported=requested.filter(name=>!schoolCatalogShardFiles[name]);
  if(unsupported.length)throw new Error('この都道府県の高校データはまだ準備中です: '+unsupported.join('、'));
+ const failed=[];
  const loadOne=async name=>{
-  if(schoolCatalogLoadedPrefectures.has(name))return;
+  if(schoolCatalogLoadedPrefectures.has(name))return {name,ok:true,cached:true};
   if(!schoolCatalogLoadPromises.has(name)){
    const promise=(async()=>{
     const response=await fetch(schoolCatalogShardFiles[name],{cache:'force-cache'});
@@ -97,26 +98,39 @@ async function ensureSchoolCatalog(prefecture=''){
     if(!Array.isArray(rows))throw new Error(name+'の高校データ形式が正しくありません');
     mergeSchoolCatalogRows(rows);
     schoolCatalogLoadedPrefectures.add(name);
+    return {name,ok:true};
    })().catch(error=>{schoolCatalogLoadPromises.delete(name);throw error;});
    schoolCatalogLoadPromises.set(name,promise);
   }
-  await schoolCatalogLoadPromises.get(name);
+  return await schoolCatalogLoadPromises.get(name);
  };
- // A nationwide search can involve 47 JSON shards. Load them in small batches
- // instead of opening 47 simultaneous requests on mobile networks.
- const batchSize=prefecture?1:4;
+ // A failed prefecture must not cancel the remaining nationwide shards.
+ // Load in moderate parallel batches to reduce total wait without flooding mobile networks.
+ const batchSize=prefecture?1:8;
  for(let offset=0;offset<requested.length;offset+=batchSize){
   const batch=requested.slice(offset,offset+batchSize);
-  await Promise.all(batch.map(loadOne));
-  if(!prefecture){
-   const progress=document.getElementById('schoolCount');
-   if(progress)progress.textContent='全国の高校データを読み込み中… '+Math.min(offset+batch.length,requested.length)+' / '+requested.length+' 都道府県';
+  const outcomes=await Promise.allSettled(batch.map(loadOne));
+  outcomes.forEach((outcome,index)=>{
+   if(outcome.status==='rejected'){
+    failed.push(batch[index]);
+    console.warn('folio.exam: school catalog shard unavailable',batch[index],outcome.reason);
+   }
+  });
+  const progress=document.getElementById('schoolCount');
+  if(progress&&!prefecture){
+   progress.textContent='全国の高校データを読み込み中… '+Math.min(offset+batch.length,requested.length)+' / '+requested.length+' 都道府県'+(failed.length?'（未取得 '+failed.length+'）':'');
   }
+  // Yield between batches so the browser can paint and respond to touch input.
+  if(offset+batchSize<requested.length)await new Promise(resolve=>setTimeout(resolve,0));
  }
- // Keep synchronous storage writes out of the first-render critical path.
  if(catalogChanged&&!schoolCatalogSaveScheduled){
   schoolCatalogSaveScheduled=true;
   setTimeout(()=>{schoolCatalogSaveScheduled=false;if(catalogChanged){save('schools',schools);catalogChanged=false}},0);
+ }
+ if(prefecture&&failed.length)throw new Error(failed.join('、')+'の高校データを取得できませんでした');
+ if(!prefecture&&failed.length){
+  const progress=document.getElementById('schoolCount');
+  if(progress)progress.textContent='一部地域を除き読み込み完了（未取得 '+failed.length+' 都道府県）';
  }
  return schools;
 }
