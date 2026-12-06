@@ -364,28 +364,30 @@
         </div>
       </header>
       <main class="landing-main">
-        <section class="hero">
-          <div>
-            <div class="landing-status"><span class="landing-status-dot"></span> FOUR PATHS · ONE EXAM WORKSPACE</div>
-            <div class="eyebrow">YOUR FUTURE, ONE STEP AT A TIME</div>
-            <h1>進路選びから、合格への準備まで。<span>次の一歩を、ここから。</span></h1>
-            <p class="hero-copy">folio.examは、学校を探す・候補を比べる・成績や模試を記録するなど、受験に必要な情報と準備を整理するためのワークスペースです。目指す進路に合わせて、自分の状況を見える形にし、今日やることへつなげます。</p>
+        <section class="hero hero-reimagined">
+          <div class="hero-story">
+            <div class="hero-kicker"><span class="hero-kicker-mark">F</span> FOLIO.EXAM <i></i> YOUR EXAM WORKSPACE</div>
+            <div class="hero-overline">MAKE YOUR NEXT STEP CLEAR.</div>
+            <h1>未来への道を、<br><span>ひとつずつ。</span></h1>
+            <p class="hero-copy">学校を探す。候補を比べる。成績や模試を振り返る。<br>受験に必要な情報と準備を、ひとつの場所に。</p>
             <div class="hero-actions">
-              <button class="primary" type="button" data-open-login>Folio IDでログイン <span aria-hidden="true">→</span></button>
-              <button class="secondary" type="button" data-demo>デモで試してみる</button>
+              <button class="primary" type="button" data-open-login>ログインしてはじめる <span aria-hidden="true">↗</span></button>
+              <button class="secondary" type="button" data-demo>デモを体験する</button>
             </div>
-            <p class="micro-note">現在は高校受験モードを先行提供中。小学校受験は学校検索を中心に準備し、中学・大学受験モードは順次リニューアルします。</p>
+            <div class="hero-proof"><span class="hero-proof-line"></span><span>小学校から大学まで、4つの進路に対応するプラットフォーム</span></div>
+            <p class="micro-note">高校受験モードを先行提供中。その他のモードは順次準備・リニューアルしています。</p>
           </div>
-          <div class="preview mode-preview" aria-label="小学校受験・中学受験・高校受験・大学受験の4つのモード">
-            <div class="preview-top"><span>FOLIO.EXAM / FOUR MODES</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
-            <div class="mode-preview-head"><span>A CLEARER WAY TO PREPARE</span><strong>受験準備を、ひとつの場所で。</strong><small>情報を整理し、次にすることを見つけよう。</small></div>
-            <div class="mode-preview-list">
-              <div class="mode-preview-item elementary"><span class="mode-preview-icon">小</span><span><b>小学校受験</b><small>ELEMENTARY SCHOOL</small></span><em>学校検索を準備中</em></div>
-              <div class="mode-preview-item junior"><span class="mode-preview-icon">中</span><span><b>中学受験</b><small>JUNIOR HIGH SCHOOL</small></span><em>リニューアル中</em></div>
-              <div class="mode-preview-item highschool"><span class="mode-preview-icon">高</span><span><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行提供中</em></div>
-              <div class="mode-preview-item university"><span class="mode-preview-icon">大</span><span><b>大学受験</b><small>UNIVERSITY</small></span><em>リニューアル中</em></div>
+          <div class="hero-art" aria-label="folio.examの4つの受験モード">
+            <div class="hero-art-glow"></div>
+            <div class="hero-art-top"><span>YOUR PATH, YOUR PACE.</span><span>01 / 04</span></div>
+            <div class="hero-art-title"><small>CHOOSE YOUR JOURNEY</small><strong>受験のすべてに、<br>見通しを。</strong></div>
+            <div class="hero-mode-stack">
+              <div class="hero-mode-row elementary"><span class="hero-mode-symbol">小</span><span class="hero-mode-name"><b>小学校受験</b><small>ELEMENTARY</small></span><em>学校検索</em><span class="hero-mode-arrow">↗</span></div>
+              <div class="hero-mode-row junior"><span class="hero-mode-symbol">中</span><span class="hero-mode-name"><b>中学受験</b><small>JUNIOR HIGH</small></span><em>準備中</em><span class="hero-mode-arrow">↗</span></div>
+              <div class="hero-mode-row highschool"><span class="hero-mode-symbol">高</span><span class="hero-mode-name"><b>高校受験</b><small>HIGH SCHOOL</small></span><em>先行提供</em><span class="hero-mode-arrow">↗</span></div>
+              <div class="hero-mode-row university"><span class="hero-mode-symbol">大</span><span class="hero-mode-name"><b>大学受験</b><small>UNIVERSITY</small></span><em>準備中</em><span class="hero-mode-arrow">↗</span></div>
             </div>
-            <div class="mode-preview-foot"><span>01 — 04</span><span>FIND YOUR NEXT STEP <b>↗</b></span></div>
+            <div class="hero-art-foot"><span>FOLIO.EXAM / 2026</span><span>FIND YOUR NEXT STEP&nbsp; ↗</span></div>
           </div>
         </section>
         <section class="section" id="features">
@@ -696,6 +698,68 @@
       gate.querySelector('#examAuthPassword').focus();
     }
   });
+
+/* 2026-12-06 landing hero art direction refresh */
+style.textContent += `
+  #examAuthGate .hero.hero-reimagined{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);gap:clamp(34px,6vw,88px);align-items:center;max-width:1320px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,4vw,52px) 82px}
+  #examAuthGate .hero.hero-reimagined:before{content:"";position:absolute;z-index:-2;inset:0 0 0 42%;background:radial-gradient(ellipse at 60% 45%,#e9eef9 0%,#f3f5f9 48%,transparent 75%);pointer-events:none}
+  #examAuthGate .hero-story{position:relative;z-index:1}
+  #examAuthGate .hero-kicker{display:flex;align-items:center;gap:10px;color:#747b89;font-size:9px;font-weight:850;letter-spacing:1.45px;margin-bottom:34px}
+  #examAuthGate .hero-kicker-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#19243a;color:#fff;font-size:13px;letter-spacing:-1px}
+  #examAuthGate .hero-kicker i{height:1px;width:22px;background:#c9ced8}
+  #examAuthGate .hero-overline{font-size:10px;letter-spacing:2.2px;font-weight:850;color:#5572ad;margin-bottom:15px}
+  #examAuthGate .hero.hero-reimagined h1{font-size:clamp(45px,6.2vw,76px);line-height:1.19;letter-spacing:-.065em;font-weight:820;color:#171d2a;margin:0}
+  #examAuthGate .hero.hero-reimagined h1 span{color:#4266aa!important}
+  #examAuthGate .hero.hero-reimagined .hero-copy{font-size:13px;line-height:2.05;color:#656d7b;margin:22px 0 0;letter-spacing:.015em}
+  #examAuthGate .hero.hero-reimagined .hero-actions{display:flex;gap:10px;margin-top:27px}
+  #examAuthGate .hero.hero-reimagined .hero-actions button{min-height:49px;border-radius:10px;padding:0 19px;font-size:11px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+  #examAuthGate .hero.hero-reimagined .hero-actions .primary{background:#1b263b;box-shadow:0 8px 20px #1b263b22}
+  #examAuthGate .hero.hero-reimagined .hero-actions .primary:hover{transform:translateY(-2px);box-shadow:0 12px 25px #1b263b30}
+  #examAuthGate .hero.hero-reimagined .hero-actions .secondary{background:#fff;border:1px solid #dfe3ea;color:#303949}
+  #examAuthGate .hero-proof{display:flex;align-items:center;gap:11px;margin-top:30px;color:#7a8290;font-size:10px;font-weight:650}
+  #examAuthGate .hero-proof-line{width:30px;height:1px;background:#a9b6cc}
+  #examAuthGate .hero.hero-reimagined .micro-note{font-size:10px;line-height:1.8;color:#9298a3;margin-top:13px;max-width:480px}
+  #examAuthGate .hero-art{position:relative;isolation:isolate;overflow:hidden;border:1px solid #e2e6ed;border-radius:25px;padding:23px;background:linear-gradient(145deg,#fff 0%,#f9fafc 52%,#edf1f8 100%);box-shadow:0 28px 70px #1c2b4518,0 3px 10px #1c2b4508;min-height:455px}
+  #examAuthGate .hero-art-glow{position:absolute;z-index:-1;width:340px;height:340px;right:-100px;top:-130px;border-radius:50%;background:radial-gradient(circle,#dce6f8 0%,#edf2fa 45%,transparent 72%)}
+  #examAuthGate .hero-art-top,.hero-art-foot{display:flex;justify-content:space-between;align-items:center;color:#9299a5;font-size:8px;font-weight:850;letter-spacing:1.5px}
+  #examAuthGate .hero-art-title{padding:35px 8px 25px}
+  #examAuthGate .hero-art-title small{display:block;color:#7385a6;font-size:8px;font-weight:850;letter-spacing:1.8px;margin-bottom:12px}
+  #examAuthGate .hero-art-title strong{font-size:clamp(25px,3vw,36px);line-height:1.38;letter-spacing:-1.2px;color:#1c2638}
+  #examAuthGate .hero-mode-stack{display:grid;gap:8px}
+  #examAuthGate .hero-mode-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto 16px;gap:11px;align-items:center;padding:12px 13px;border:1px solid #e8eaf0;border-radius:13px;background:#ffffffd9;transition:transform .2s,border-color .2s,box-shadow .2s}
+  #examAuthGate .hero-mode-row:hover{transform:translateX(3px);border-color:#cbd5e6;box-shadow:0 6px 18px #1d2d4810}
+  #examAuthGate .hero-mode-symbol{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:14px;font-weight:850}
+  #examAuthGate .hero-mode-name b{display:block;font-size:11px;color:#293143}
+  #examAuthGate .hero-mode-name small{display:block;font-size:7px;letter-spacing:1.1px;color:#9298a4;margin-top:3px}
+  #examAuthGate .hero-mode-row em{font-style:normal;font-size:8px;font-weight:800;color:#858b97;background:#f0f1f4;padding:6px 8px;border-radius:99px;white-space:nowrap}
+  #examAuthGate .hero-mode-arrow{color:#9ba2ad;font-size:13px}
+  #examAuthGate .hero-mode-row.elementary{border-left:3px solid #c58c61}.hero-mode-row.elementary .hero-mode-symbol{background:#fff1e5;color:#b8753b}
+  #examAuthGate .hero-mode-row.junior{border-left:3px solid #62a58f}.hero-mode-row.junior .hero-mode-symbol{background:#e9f6f0;color:#398b73}
+  #examAuthGate .hero-mode-row.highschool{border-color:#d7e2f8;border-left:3px solid #7798dc;background:#f7f9ff}.hero-mode-row.highschool .hero-mode-symbol{background:#edf3ff;color:#5278c4}.hero-mode-row.highschool em{background:#e6edfb;color:#4266aa}
+  #examAuthGate .hero-mode-row.university{border-left:3px solid #9a88cf}.hero-mode-row.university .hero-mode-symbol{background:#f1edfb;color:#816cb9}
+  #examAuthGate .hero-art-foot{border-top:1px solid #e8eaf0;margin-top:17px;padding:14px 3px 0;font-size:7px}
+  @media(max-width:760px){
+    #examAuthGate .hero.hero-reimagined{grid-template-columns:1fr;gap:34px;padding:42px 18px 54px}
+    #examAuthGate .hero.hero-reimagined:before{inset:0;background:radial-gradient(ellipse at 90% 10%,#e9eef9 0%,transparent 60%)}
+    #examAuthGate .hero-kicker{margin-bottom:25px}
+    #examAuthGate .hero.hero-reimagined h1{font-size:clamp(43px,11vw,58px)}
+    #examAuthGate .hero.hero-reimagined .hero-copy{font-size:12px}
+    #examAuthGate .hero-art{min-height:0;padding:18px;border-radius:20px}
+    #examAuthGate .hero-art-title{padding:26px 6px 20px}
+    #examAuthGate .hero-art-title strong{font-size:29px}
+  }
+  @media(max-width:420px){
+    #examAuthGate .hero.hero-reimagined{padding-left:15px;padding-right:15px}
+    #examAuthGate .hero.hero-reimagined .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    #examAuthGate .hero.hero-reimagined .hero-actions button{padding:0 8px;font-size:10px}
+    #examAuthGate .hero-mode-row{grid-template-columns:34px minmax(0,1fr) auto 12px;gap:8px;padding:10px}
+    #examAuthGate .hero-mode-symbol{width:32px;height:32px}
+    #examAuthGate .hero-mode-row em{font-size:7px;padding:5px 6px}
+    #examAuthGate .hero-art-title strong{font-size:26px}
+  }
+  @media(prefers-reduced-motion:reduce){#examAuthGate .hero-mode-row,#examAuthGate .hero-actions button{transition:none!important}}
+`;
+
 })();
 
 /* Mode identities: a restrained accent per exam track. */
