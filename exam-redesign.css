@@ -801,3 +801,180 @@ body.exam-mode-highschool #page-home>.home-columns:nth-child(8){grid-area:insigh
  body.exam-mode-highschool #page-home>.home-columns:nth-child(7){order:6}
  body.exam-mode-highschool #page-home>.home-columns:nth-child(8){order:7}
 }
+
+
+/* =========================================================
+   folio.exam / BLACK & WHITE SYSTEM — service-wide redesign
+   Layout, typography, controls, surfaces and navigation.
+   Existing data bindings and page actions are preserved.
+   ========================================================= */
+:root{
+ --ink:#111214;--muted:#77797e;--line:#e5e5e6;--paper:#f7f7f7;--white:#fff;
+ --accent:#111214;--soft:#f0f0f0;--mode-accent:#111214;--mode-soft:#f0f0f0;
+ --radius:16px;--shadow-soft:0 8px 26px rgba(0,0,0,.045);
+ --folio-ease:cubic-bezier(.2,.75,.25,1);
+}
+html,body{background:#f7f7f7!important;color:#111214!important}
+body.exam-mode-highschool{--accent:#111214;--soft:#f0f0f0;--mode-accent:#111214;--mode-soft:#f0f0f0}
+.app{min-height:100vh;background:#f7f7f7}
+.topbar{
+ height:72px!important;min-height:72px!important;padding:0 clamp(18px,4vw,54px)!important;
+ background:rgba(255,255,255,.94)!important;border-bottom:1px solid #e8e8e8!important;
+ box-shadow:0 1px 0 rgba(0,0,0,.02)!important;backdrop-filter:blur(22px)
+}
+.brand{gap:11px!important;font-size:23px!important;letter-spacing:-1.1px!important;color:#111!important}
+.brand .folio-mark{width:38px;height:38px}
+.brand-word,.brand-word span{color:#111!important}
+.topbar-actions{gap:9px!important}
+.topnote{font-size:9px!important;letter-spacing:1.3px!important;color:#929292!important}
+.command-trigger,.login-button{
+ min-height:43px!important;padding:0 16px!important;border:1px solid #dedede!important;
+ border-radius:9px!important;background:#fff!important;color:#111!important;
+ font-size:12px!important;font-weight:750!important;box-shadow:none!important;
+ transition:background .18s,border-color .18s,transform .18s
+}
+.command-trigger:hover,.login-button:hover{background:#f3f3f3!important;border-color:#bcbcbc!important}
+.command-trigger kbd{border:1px solid #e6e6e6!important;background:#f7f7f7!important;color:#777!important}
+.layout{max-width:none!important;grid-template-columns:238px minmax(0,1fr)!important;gap:0!important}
+.sidebar{
+ width:238px!important;padding:26px 15px 20px!important;background:#fff!important;
+ border-right:1px solid #e8e8e8!important;box-shadow:none!important
+}
+.sidebar .navlabel{padding:14px 11px 7px!important;color:#a0a0a0!important;font-size:9px!important;letter-spacing:1.5px!important;font-weight:800!important}
+.nav{gap:3px!important}
+.nav button,.nav a{
+ display:flex!important;align-items:center!important;gap:12px!important;
+ min-height:42px!important;padding:0 12px!important;border-radius:8px!important;
+ color:#5e5e62!important;font-size:12px!important;font-weight:650!important;
+ transition:background .16s,color .16s,transform .16s!important
+}
+.nav button b,.nav a b{width:19px!important;text-align:center!important;font-size:16px!important;color:#858585!important}
+.nav button:hover,.nav a:hover{background:#f4f4f4!important;color:#111!important}
+.nav button.active{background:#151515!important;color:#fff!important;box-shadow:none!important}
+.nav button.active b{color:#fff!important}
+.sidebar>.notice{margin:20px 5px 0!important;padding:12px!important;border:1px solid #ededed!important;background:#fafafa!important;border-radius:9px!important;color:#777!important;font-size:10px!important;line-height:1.8!important}
+.main{min-width:0!important;padding:0!important;background:#f7f7f7!important}
+.page{
+ width:min(100%,1420px)!important;margin:0 auto!important;
+ padding:clamp(25px,3.4vw,48px) clamp(20px,4vw,58px) 112px!important;
+ animation:folioPageEnter .32s var(--folio-ease) both
+}
+@keyframes folioPageEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.page[hidden]{display:none!important}
+.eyebrow{font-size:9px!important;letter-spacing:1.9px!important;font-weight:800!important;color:#929292!important}
+.heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:18px!important;margin:0 0 29px!important;padding:0 0 19px!important;border-bottom:1px solid #e5e5e5!important}
+.heading h1{font-size:clamp(27px,3.1vw,38px)!important;line-height:1.22!important;letter-spacing:-1.4px!important;font-weight:820!important;color:#111!important}
+.heading .sub,.sub{font-size:13px!important;line-height:1.8!important;color:#777!important;margin-top:9px!important}
+h2.section-title,.section-title{font-size:17px!important;letter-spacing:-.45px!important;font-weight:800!important;color:#151515!important}
+h3{letter-spacing:-.2px}
+.panel,.stat-card,.metric-card,.home-card,.dashboard-card,.school-card,.feature-card,.home-panel,.portfolio-card,.portfolio-hub{
+ background:#fff!important;border:1px solid #e7e7e7!important;border-radius:14px!important;
+ box-shadow:0 3px 15px rgba(0,0,0,.025)!important
+}
+.panel{padding:clamp(17px,2.1vw,26px)!important;margin-bottom:15px!important}
+.panel-head,.home-panel-head{border-color:#ededed!important}
+.notice,.info-box,.empty-state{border-radius:10px!important}
+.btn,.primary-btn,.action-btn,.text-action,.school-search-submit{
+ min-height:39px!important;border-radius:8px!important;font-size:11px!important;font-weight:750!important;
+ transition:background .16s,border-color .16s,color .16s,transform .16s!important
+}
+.btn.primary,.primary-btn,.action-btn.primary,.school-search-submit{
+ background:#151515!important;color:#fff!important;border:1px solid #151515!important
+}
+.btn:not(.primary),.text-action,.action-btn:not(.primary){
+ background:#fff!important;color:#222!important;border:1px solid #dedede!important
+}
+.btn:hover,.primary-btn:hover,.action-btn:hover,.text-action:hover{transform:translateY(-1px)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid #777!important;outline-offset:3px!important
+}
+input,select,textarea{
+ min-height:42px!important;padding:10px 12px!important;border:1px solid #dedede!important;
+ border-radius:8px!important;background:#fff!important;color:#171717!important;
+ font-size:13px!important;box-shadow:none!important
+}
+input:focus,select:focus,textarea:focus{border-color:#777!important;box-shadow:0 0 0 3px #0000000b!important}
+label,.field label{font-size:11px!important;font-weight:750!important;color:#444!important}
+small,.tiny-note{color:#858585}
+table{border-color:#e7e7e7!important}
+th{background:#f5f5f5!important;color:#555!important;font-size:10px!important}
+td{font-size:12px!important}
+.list>*,.row-item,.task-item,.event-item{border-color:#ececec!important}
+#bottomNav,.bottomnav{
+ background:rgba(255,255,255,.96)!important;border:1px solid #e5e5e5!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.09)!important;backdrop-filter:blur(20px)
+}
+#bottomNav button,.bottomnav button{color:#777!important;transition:background .16s,color .16s!important}
+#bottomNav button.active,.bottomnav button.active{background:#151515!important;color:#fff!important}
+#bottomNav button.active b,#bottomNav button.active span{color:#fff!important}
+#mobileMorePanel{background:#fff!important;border:1px solid #e6e6e6!important;border-radius:20px 20px 0 0!important;box-shadow:0 -15px 55px #0002!important}
+#mobileMorePanel .mobile-more-grid button{background:#fafafa!important;border:1px solid #e9e9e9!important;border-radius:10px!important;color:#222!important}
+#mobileMorePanel .mobile-more-grid button b{color:#111!important}
+#mobileMorePanel .mobile-more-head strong{color:#111!important}
+#page-home .home-heading{border:0!important;padding-bottom:0!important;margin-bottom:24px!important}
+#page-home .home-heading h1{font-size:clamp(30px,4vw,46px)!important;letter-spacing:-1.8px!important}
+#page-home .home-hero{
+ background:#151515!important;color:#fff!important;border:1px solid #151515!important;
+ border-radius:17px!important;box-shadow:none!important
+}
+#page-home .home-hero *{color:inherit}
+#page-home .home-hero .hero-caption{color:#bdbdbd!important}
+#page-home .home-hero .countdown-setting{background:#242424!important;border:1px solid #3a3a3a!important}
+#page-home .home-hero .countdown-setting label{color:#e5e5e5!important}
+#page-home .home-hero input{background:#303030!important;color:#fff!important;border-color:#555!important}
+#page-home .home-hero button{background:#fff!important;color:#111!important;border-color:#fff!important}
+#page-home .home-launch{background:transparent!important;border:0!important;box-shadow:none!important;padding:5px 0 22px!important}
+#page-home .home-quick-grid button{
+ background:#fff!important;border:1px solid #e7e7e7!important;border-radius:12px!important;
+ box-shadow:none!important;color:#111!important
+}
+#page-home .home-quick-grid button>span{background:#f0f0f0!important;color:#111!important}
+#page-home .home-stat{background:#fff!important;border:1px solid #e7e7e7!important;box-shadow:none!important;border-radius:12px!important}
+#page-home .home-stat strong{color:#111!important}
+#page-home .portfolio-hub{background:#fff!important;color:#111!important;border:1px solid #e7e7e7!important}
+#page-home .mission-focus{background:#151515!important;color:#fff!important;border-radius:14px!important}
+#page-home .mission-focus *{color:inherit}
+#page-home .mission-focus button{background:#fff!important;color:#111!important}
+#page-home .mission-pick,#page-home .mission-quote{background:#fff!important;border:1px solid #e7e7e7!important;border-radius:13px!important}
+#page-schools .school-directory-panel,#page-schools .school-search-workspace{background:#fff!important;border-color:#e7e7e7!important;box-shadow:none!important}
+#page-schools .school-search-main{background:#f7f7f7!important;border-color:#e9e9e9!important;border-radius:12px!important}
+#page-schools .school-search-icon{color:#111!important}
+#page-schools .school-search-step,#page-schools .directory-mark{background:#f1f1f1!important;color:#333!important;border-radius:6px!important}
+#page-school-detail .school-detail-hero{background:#151515!important;color:#fff!important}
+#page-school-detail .school-detail-hero *{color:inherit}
+#page-compare .compare-table-wrap,#page-analysis .chart-wrap{border-radius:12px!important}
+#page-data pre,#page-sources pre{background:#f5f5f5!important;border:1px solid #e8e8e8!important;color:#222!important}
+#page-interview .prompt-card,#page-papers .paper-card{border:1px solid #e7e7e7!important;background:#fff!important;border-radius:12px!important}
+.dialog,.modal,.command-palette,.popover-panel{border:1px solid #e6e6e6!important;border-radius:16px!important;box-shadow:0 20px 70px #0002!important}
+.site-footer{border-color:#e6e6e6!important;color:#888!important}
+@media(max-width:900px){
+ .layout{display:block!important}
+ .sidebar{display:none!important}
+ .page{width:100%!important;padding:24px 20px 112px!important}
+ .topbar{height:62px!important;min-height:62px!important;padding:0 18px!important}
+ .heading{align-items:flex-start!important;flex-direction:column!important;margin-bottom:22px!important}
+}
+@media(max-width:700px){
+ .topbar{padding:0 13px!important;gap:8px!important}
+ .brand{font-size:19px!important;gap:8px!important}
+ .brand .folio-mark{width:34px!important;height:34px!important}
+ .topnote{display:none!important}
+ .command-trigger,.login-button{min-height:39px!important;padding:0 10px!important;font-size:10px!important}
+ .command-trigger kbd{display:none!important}
+ .page{padding:22px 15px calc(112px + env(safe-area-inset-bottom))!important}
+ .heading{padding-bottom:15px!important;margin-bottom:19px!important}
+ .heading h1{font-size:27px!important}
+ .heading .sub,.sub{font-size:12px!important}
+ .panel{padding:15px!important;border-radius:12px!important}
+ .btn,.primary-btn,.action-btn{min-height:42px!important}
+ #bottomNav{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border-radius:15px!important;padding:5px!important}
+ #bottomNav button{min-height:49px!important;border-radius:10px!important;font-size:10px!important}
+ #page-home .home-hero{border-radius:14px!important}
+ #page-home .home-heading h1{font-size:30px!important}
+ #page-home .home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-home .home-quick-grid button{min-height:100px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .page{animation:none!important}
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
