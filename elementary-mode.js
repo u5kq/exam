@@ -98,7 +98,7 @@ function render(){
   head.append(node('h3','',s.name||'名称未登録'),node('span','elementary-owner',s.ownership||'設置者区分未確認'));
   const loc=node('p','elementary-school-location',[s.prefecture,s.city,s.gender].filter(Boolean).join(' · ')||'所在地情報なし');
   const addr=node('p','elementary-school-address',s.admissions_status||'募集情報は公式確認中');
-  const verification=node('span','elementary-verification',s.verification==='official'?'公式確認済み':'公式確認中');
+  const verification=node('span','elementary-verification',s.verification==='official'?'公式確認済み':'公式確認中');verification.dataset.state=s.verification==='official'?'official':'pending';
   const actions=node('div','elementary-card-actions'),detail=node('button','elementary-card-detail','基本情報を見る'),favorite=node('button','elementary-card-favorite',favs().has(s.record_key)?'★ 保存済み':'☆ お気に入り');
   detail.type='button';detail.dataset.schoolKey=s.record_key;favorite.type='button';favorite.dataset.favoriteKey=s.record_key;
   actions.append(detail,favorite);card.append(head,loc,verification,addr,actions);list.append(card);
