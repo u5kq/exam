@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "folio.exam elementary school record",
-  "description": "Manabi Map primary dataset record.",
+  "description": "folio.exam 小学校受験対象校データ。一般の公立小学校一覧ではなく、受験対象校を年度別に掲載する。",
   "type": "object",
   "required": [
     "record_key",
@@ -78,6 +78,75 @@
     },
     "provenance": {
       "type": "object"
+    },
+    "admissions_year": {
+      "type": "integer",
+      "description": "入試年度（例: 2027）"
+    },
+    "verification": {
+      "type": "string",
+      "enum": [
+        "official",
+        "aggregated-list",
+        "pending"
+      ],
+      "description": "学校公式募集要項で確認済みか"
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "official_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "recruitment": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "application_period": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exam_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "selection_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exam_fee": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tuition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "admissions_status": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "additionalProperties": true
