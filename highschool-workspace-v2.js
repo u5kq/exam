@@ -75,13 +75,17 @@
       '<div class="fh-header-center"><span class="fh-header-caption">HIGH SCHOOL WORKSPACE</span></div>' +
       '<div class="fh-header-actions">' +
       '<button class="fh-header-button" id="fhCommand" type="button">⌕ 機能検索</button>' +
-      '<button class="fh-header-button primary" id="fhSchoolSearch" type="button">高校を探す ↗</button></div>';
+      '<button class="fh-header-button primary" id="fhSchoolSearch" type="button">高校を探す ↗</button>' +
+      '<button class="fh-header-button logout" id="fhLogout" type="button">ログアウト</button></div>';
     header.querySelector('.fh-brand').addEventListener('click', e => {e.preventDefault();navigate('home');});
     header.querySelector('#fhCommand').addEventListener('click', () => {
       if (typeof window.openCommand === 'function') window.openCommand();
       else navigate('schools');
     });
     header.querySelector('#fhSchoolSearch').addEventListener('click', () => navigate('schools'));
+    header.querySelector('#fhLogout').addEventListener('click', () => {
+      if (typeof window.logoutHighSchoolMode === 'function') window.logoutHighSchoolMode();
+    });
     app.insertBefore(header, layout);
 
     const sidebar = document.createElement('aside');
