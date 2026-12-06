@@ -761,7 +761,8 @@
     if(target.dataset.modeBack==='landing')showLanding();
     if(target.dataset.modeBack==='chooser'){modeChooser.hidden=false;renewalView.hidden=true}
     if(target.dataset.mode==='highschool'){modeView.dataset.mode='highschool';showLogin('highschool');if(demoPending){demoPending=false;gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}}
-    if(target.dataset.mode==='elementary'){if(typeof window.openElementaryDirectory==='function'){window.openElementaryDirectory()}else{showRenewal('elementary')}}\n    if(target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
+    if(target.dataset.mode==='elementary'){if(typeof window.openElementaryDirectory==='function'){window.openElementaryDirectory()}else{showRenewal('elementary')}}
+    if(target.dataset.mode==='junior'||target.dataset.mode==='university')showRenewal(target.dataset.mode);
     if(target.hasAttribute('data-demo')){demoPending=true;showModeChooser()}
     if(target.hasAttribute('data-fill-demo')){gate.querySelector('#examAuthId').value=DEMO_ID;gate.querySelector('#examAuthPassword').value=DEMO_PASSWORD;gate.querySelector('#examAuthError').textContent='デモ情報を入力しました。ログインボタンを押してください。'}
     if(target.dataset.scroll){gate.querySelector('#'+target.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'})}
