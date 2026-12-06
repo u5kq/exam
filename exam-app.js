@@ -2594,7 +2594,7 @@ function closeCommand(){document.getElementById('commandBackdrop').classList.rem
 function runCommand(name){closeCommand();if(name==='action:backup'){exportData();showExamToast('バックアップの書き出しを開始しました');return}if(name==='action:focus'){showPage('home');setTimeout(()=>document.getElementById('focusStart')?.scrollIntoView({behavior:'smooth',block:'center'}),80);return}if(name==='action:task'){showPage('tasks');setTimeout(()=>document.getElementById('taskName')?.focus({preventScroll:true}),80);return}showPage(name)}
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCommand()}if(e.key==='Escape'){closeCommand();closeMobileMore();closeLogin();closePolicy()}if(document.getElementById('commandModal')?.classList.contains('open')){if(e.key==='ArrowDown'){e.preventDefault();commandIndex=Math.min(commandIndex+1,commandFiltered.length-1);renderCommandResults()}if(e.key==='ArrowUp'){e.preventDefault();commandIndex=Math.max(0,commandIndex-1);renderCommandResults()}if(e.key==='Enter'&&commandFiltered[commandIndex])runCommand(commandFiltered[commandIndex][0])}});
 function logoutHighSchoolMode(){
- if(!window.confirm('高校モードの利用を終了しますか？\\n\\n現在、ログイン認証は未実装のため、これは画面を再読み込みして利用状態をリセットする操作です。保存済みの成績・志望校・記録データは削除されません。'))return;
+ if(!window.confirm('高校モードの利用を終了しますか？\n\n現在、ログイン認証は未実装のため、画面を再読み込みします。保存済みの成績・志望校・記録データは削除されません。'))return;
  closeLogin();closePolicy();closeCommand();closeMobileMore();
  window.location.reload();
 }
