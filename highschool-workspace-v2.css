@@ -3182,3 +3182,507 @@ body.exam-mode-highschool #page-school-detail .school-hero-photo-placeholder{
   position:absolute!important;inset:0!important;display:grid!important;place-content:center!important;
   width:100%!important;height:100%!important;
 }
+
+
+/* folio.exam / School detail page — unified visual refinement */
+body.exam-mode-highschool #page-school-detail{
+  --profile-ink:#202630;
+  --profile-muted:#737e8b;
+  --profile-line:#e7ebef;
+  --profile-paper:#f6f8fa;
+  --profile-accent:#526b82;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-page{
+  width:min(100%,1120px)!important;
+  margin:0 auto!important;
+  padding:8px clamp(0px,1.5vw,16px) 44px!important;
+  color:var(--profile-ink)!important;
+  font-size:14px;
+  line-height:1.8;
+}
+body.exam-mode-highschool #page-school-detail .school-page-kicker{
+  margin:0 0 16px!important;
+  color:#89939e!important;
+  font-size:9px!important;
+  font-weight:800;
+  letter-spacing:.19em!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-hero.school-hero-redesign{
+  overflow:hidden;
+  border:1px solid #202630!important;
+  border-radius:22px!important;
+  background:#202630!important;
+  box-shadow:0 16px 42px rgba(24,34,46,.12)!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-top{
+  min-height:54px;
+  padding:17px 25px 0!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-label{
+  color:#e4e9ee!important;
+  font-size:9px!important;
+  font-weight:800;
+  letter-spacing:.2em!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-status{
+  color:#d7e0e8!important;
+  border:1px solid #ffffff2b!important;
+  background:#ffffff0d!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-photo-wrap{
+  margin:13px 20px 0!important;
+  width:calc(100% - 40px)!important;
+  height:clamp(220px,32vw,360px)!important;
+  border:1px solid #ffffff18;
+  border-radius:14px!important;
+  background:#eef1f4!important;
+}
+body.exam-mode-highschool #page-school-detail .school-title-with-crest{
+  padding:22px 26px 10px!important;
+  column-gap:17px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-title-with-crest h1{
+  color:#fff!important;
+  font-size:clamp(23px,3vw,34px)!important;
+  font-weight:780!important;
+  line-height:1.35!important;
+  letter-spacing:-.045em!important;
+}
+body.exam-mode-highschool #page-school-detail .school-crest-wrap{
+  border:1px solid #ffffff26!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  box-shadow:0 5px 18px #0002;
+}
+body.exam-mode-highschool #page-school-detail .school-crest-fallback{
+  color:#33485b!important;
+  background:#f4f6f8!important;
+}
+body.exam-mode-highschool #page-school-detail .school-crest-credit{
+  color:#aeb9c4!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 13px;
+  padding:8px 26px 0!important;
+  color:#c7d0d9!important;
+  font-size:11px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-chip{
+  padding:5px 10px;
+  border:1px solid #ffffff30;
+  border-radius:999px;
+  background:#ffffff12;
+  color:#f5f7f9;
+  font-size:10px;
+  font-weight:750;
+}
+body.exam-mode-highschool #page-school-detail .school-role-control{
+  margin:15px 26px!important;
+  max-width:250px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-role-control label{
+  display:block;
+  margin-bottom:5px;
+  color:#cbd4dc!important;
+  font-size:10px!important;
+  font-weight:700;
+}
+body.exam-mode-highschool #page-school-detail .school-role-control select{
+  width:100%;
+  min-height:40px;
+  border:1px solid #ffffff2b!important;
+  border-radius:10px!important;
+  background:#ffffff12!important;
+  color:#fff!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px!important;
+  padding:3px 26px 25px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-actions .btn{
+  min-height:41px;
+  border:1px solid #ffffff30!important;
+  border-radius:10px!important;
+  background:#ffffff12!important;
+  color:#f7f9fb!important;
+  font-size:11px!important;
+  font-weight:750!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-actions .btn-primary,
+body.exam-mode-highschool #page-school-detail .school-hero-actions .btn:first-child{
+  border-color:#fff!important;
+  background:#fff!important;
+  color:#202630!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-index{
+  position:sticky;
+  top:8px;
+  z-index:8;
+  display:flex!important;
+  flex-wrap:nowrap;
+  gap:5px!important;
+  margin:17px 0 22px!important;
+  padding:6px!important;
+  border:1px solid #e5e9ed!important;
+  border-radius:13px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 6px 22px rgba(24,34,46,.055)!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-index a{
+  min-height:38px;
+  padding:7px 12px!important;
+  border-radius:9px!important;
+  color:#566270!important;
+  font-size:10px!important;
+  font-weight:750!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-index a:hover,
+body.exam-mode-highschool #page-school-detail .school-detail-index a:focus-visible{
+  background:#edf1f4!important;
+  color:#263746!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card{
+  margin:14px 0!important;
+  padding:clamp(19px,2.7vw,28px)!important;
+  border:1px solid var(--profile-line)!important;
+  border-radius:17px!important;
+  background:#fff!important;
+  box-shadow:0 5px 20px rgba(29,42,56,.035)!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card .eyebrow{
+  color:#82909d!important;
+  font-size:9px!important;
+  font-weight:850!important;
+  letter-spacing:.17em!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card h2{
+  margin:5px 0 15px!important;
+  color:#252e38!important;
+  font-size:clamp(18px,2vw,22px)!important;
+  font-weight:780!important;
+  line-height:1.45!important;
+  letter-spacing:-.035em!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card h3{
+  color:#303b46;
+  line-height:1.5;
+}
+body.exam-mode-highschool #page-school-detail .school-overview{
+  background:linear-gradient(145deg,#fff,#fafbfd)!important;
+}
+body.exam-mode-highschool #page-school-detail .school-overview-head{
+  align-items:flex-end;
+  gap:12px;
+}
+body.exam-mode-highschool #page-school-detail .school-data-count{
+  flex:none;
+  color:#7d8995;
+  font-size:10px;
+  font-weight:700;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tiles{
+  gap:9px!important;
+  margin-top:17px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tile{
+  min-width:0;
+  min-height:92px!important;
+  padding:14px!important;
+  border:1px solid #e9edf1!important;
+  border-radius:12px!important;
+  background:#f8fafb!important;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-label{
+  color:#7d8995!important;
+  font-size:10px!important;
+  font-weight:700!important;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tile strong{
+  display:block;
+  margin-top:6px;
+  color:#283541!important;
+  font-size:13px!important;
+  font-weight:740!important;
+  line-height:1.65!important;
+  overflow-wrap:anywhere;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-highlight{
+  border-color:#dce4eb!important;
+  background:#f0f4f7!important;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-links,
+body.exam-mode-highschool #page-school-detail .school-research-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px!important;
+  margin-top:15px;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-links a,
+body.exam-mode-highschool #page-school-detail .school-research-links a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:8px 12px!important;
+  border:1px solid #e1e6eb!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  color:#40566a!important;
+  font-size:10px!important;
+  font-weight:750!important;
+  text-decoration:none;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-links a:hover,
+body.exam-mode-highschool #page-school-detail .school-research-links a:hover{
+  border-color:#cbd6df!important;
+  background:#f4f7f9!important;
+}
+body.exam-mode-highschool #page-school-detail .school-research-note{
+  margin:13px 0 0!important;
+  color:#818b96!important;
+  font-size:10px!important;
+  line-height:1.85!important;
+}
+body.exam-mode-highschool #page-school-detail .school-source-status{
+  background:#f8fafb!important;
+}
+body.exam-mode-highschool #page-school-detail .school-source-status-grid{
+  gap:9px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-source-status-grid article{
+  padding:13px!important;
+  border:1px solid #e8edf1!important;
+  border-radius:11px!important;
+  background:#fff!important;
+}
+body.exam-mode-highschool #page-school-detail .school-source-status-grid article strong{
+  color:#344352!important;
+  font-size:12px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-section{
+  margin-top:21px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-heading{
+  margin-bottom:10px!important;
+  padding-bottom:9px!important;
+  border-bottom:1px solid #edf0f2;
+  color:#5c6875!important;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-grid{
+  gap:9px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-card{
+  min-width:0;
+  padding:15px!important;
+  border:1px solid #e9edf1!important;
+  border-radius:12px!important;
+  background:#fafbfd!important;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-card h3{
+  margin:0 0 6px!important;
+  color:#344352!important;
+  font-size:12px!important;
+  font-weight:780!important;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-card p{
+  margin:0!important;
+  color:#687583!important;
+  font-size:11px!important;
+  line-height:1.9!important;
+  overflow-wrap:anywhere;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card details{
+  margin-top:16px;
+  border:1px solid #e8edf1;
+  border-radius:11px;
+  background:#fafbfd;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card details summary{
+  padding:12px 14px;
+  color:#465665;
+  font-size:11px;
+  font-weight:750;
+  cursor:pointer;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card details > div{
+  padding:0 13px 13px;
+}
+body.exam-mode-highschool #page-school-detail .school-past-exams{
+  border:1px solid #e5eaf0!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,#fff,#f8fafc)!important;
+}
+body.exam-mode-highschool #page-school-detail .school-past-heading{
+  align-items:flex-end;
+  gap:12px;
+}
+body.exam-mode-highschool #page-school-detail .school-past-book{
+  grid-template-columns:126px minmax(0,1fr)!important;
+  gap:19px!important;
+  padding:16px!important;
+  border:1px solid #e8edf1!important;
+  border-radius:13px!important;
+  box-shadow:none!important;
+}
+body.exam-mode-highschool #page-school-detail .school-past-book-info{
+  min-width:0;
+}
+body.exam-mode-highschool #page-school-detail .school-past-book-info h3{
+  color:#293541!important;
+  font-size:15px!important;
+  line-height:1.65!important;
+}
+body.exam-mode-highschool #page-school-detail .school-past-book-info p{
+  color:#75818d!important;
+  font-size:11px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-past-cover{
+  border:1px solid #edf0f2;
+  box-shadow:0 5px 14px rgba(30,40,50,.09)!important;
+}
+body.exam-mode-highschool #page-school-detail .school-past-links a,
+body.exam-mode-highschool #page-school-detail .school-past-item-links a{
+  min-height:37px!important;
+  border-radius:9px!important;
+  font-size:10px!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card .admission-table-wrap{
+  max-width:100%;
+  overflow-x:auto;
+  border:1px solid #e8edf1;
+  border-radius:10px;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card table{
+  font-size:11px;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card th{
+  background:#f5f7f9;
+  color:#5d6976;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card td,
+body.exam-mode-highschool #page-school-detail .school-detail-card th{
+  padding:10px 12px;
+  line-height:1.7;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card p{
+  color:#626f7c;
+  line-height:1.9;
+}
+@media(max-width:700px){
+  body.exam-mode-highschool #page-school-detail .school-profile-page{
+    padding:3px 0 30px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-detail-hero.school-hero-redesign{
+    border-radius:17px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-hero-top{
+    min-height:46px;
+    padding:13px 14px 0!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-hero-photo-wrap{
+    width:calc(100% - 20px)!important;
+    height:clamp(180px,55vw,255px)!important;
+    margin:10px 10px 0!important;
+    border-radius:11px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-title-with-crest{
+    grid-template-columns:52px minmax(0,1fr)!important;
+    column-gap:12px!important;
+    padding:16px 15px 7px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-crest-wrap{
+    width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+    border-radius:12px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-title-with-crest h1{
+    font-size:clamp(19px,5.4vw,25px)!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-detail-meta{
+    padding:7px 15px 0!important;
+    font-size:10px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-role-control{
+    margin:13px 15px!important;
+    max-width:none!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-hero-actions{
+    padding:2px 15px 17px!important;
+    gap:7px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-hero-actions .btn{
+    flex:1 1 calc(50% - 7px);
+    min-width:0;
+    min-height:39px;
+    padding:8px 9px!important;
+    font-size:10px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-detail-index{
+    top:4px;
+    margin:11px 0 14px!important;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  body.exam-mode-highschool #page-school-detail .school-detail-index a{
+    flex:0 0 auto;
+    min-height:35px;
+    padding:7px 10px!important;
+    font-size:9px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-detail-card{
+    margin:11px 0!important;
+    padding:16px 14px!important;
+    border-radius:14px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-detail-card h2{
+    font-size:17px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-fact-tiles{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-fact-tile{
+    min-height:78px!important;
+    padding:10px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-fact-tile strong{
+    font-size:11px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-source-status-grid{
+    grid-template-columns:1fr!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-topic-grid{
+    grid-template-columns:1fr!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-past-book{
+    grid-template-columns:88px minmax(0,1fr)!important;
+    gap:12px!important;
+    padding:11px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-past-book-info h3{
+    font-size:13px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-past-links,
+  body.exam-mode-highschool #page-school-detail .school-past-official .school-past-links{
+    display:grid!important;
+    grid-template-columns:1fr 1fr;
+    gap:7px!important;
+  }
+  body.exam-mode-highschool #page-school-detail .school-past-links a{
+    min-width:0;
+    padding:7px 5px!important;
+    text-align:center;
+    font-size:9px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.exam-mode-highschool #page-school-detail *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
