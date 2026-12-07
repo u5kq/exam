@@ -3159,3 +3159,26 @@ body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-
 body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-cover-fallback{
   font-family:inherit!important;
 }
+
+
+/* School building photos: always show the complete image without cropping */
+body.exam-mode-highschool #page-school-detail .school-hero-photo-wrap{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:#eef1f4!important;overflow:hidden!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-photo-wrap:after{
+  display:none!important;content:none!important;background:none!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-photo{
+  position:relative!important;inset:auto!important;display:block!important;
+  flex:0 1 auto!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center center!important;transform:none!important;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-hero:hover .school-hero-photo{
+  transform:none!important;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-photo-placeholder{
+  position:absolute!important;inset:0!important;display:grid!important;place-content:center!important;
+  width:100%!important;height:100%!important;
+}
