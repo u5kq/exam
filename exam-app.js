@@ -407,7 +407,9 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  const schoolSource=getSchoolDirectoryOrder(sort).filter(s=>{
   if(!prefecture)return true;
   const research=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[s.schoolCode]:null)||schoolResearch[schoolKey(s.name)]||{};
-  return [s.place,s.address,research.profile?.address].filter(Boolean).some(value=>String(value).includes(prefecture));
+  const code=String(s.schoolCode||'');
+  const codePrefecture=code.startsWith('D1')?(schoolCatalogPrefectureCodes[code.slice(2,4)]||''):'';
+  return codePrefecture===prefecture||[s.place,s.address,research.profile?.address].filter(Boolean).some(value=>String(value).includes(prefecture));
  });
  if(progressCount)progressCount.textContent=(prefecture||'全国')+'の高校データを確認中… 0 / '+schoolSource.length+'件';
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
@@ -422,7 +424,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
   /* Ignore malformed legacy/local records without allowing one bad row
      to abort the entire directory render. Keep the original saved data intact. */
   if(!s||typeof s!=='object'||typeof s.name!=='string'||!s.name.trim())continue;
-  if(type&&s.type!==type)continue;
+  if(type&&!String(s.type||'').includes(type))continue;
   if(schoolCategory&&s.schoolKind!==schoolCategory)continue;
   const cached=getCachedSchool(s),profile=cached.profile;
   const addressText=[s.place,s.address,profile.address].filter(Boolean).join(' ');
@@ -542,7 +544,7 @@ function renderClubFinder(){
  root.innerHTML=results.length?results.map(x=>'<article class="club-finder-card"><div class="club-finder-card-head"><strong>'+esc(x.school.name)+'</strong><span class="club-finder-place">'+esc(x.school.place||x.school.address||'所在地未確認')+'</span><button type="button" class="btn light" data-school-code="'+esc(x.school.schoolCode||'')+'" data-school-name="'+esc(x.school.name||'')+'" onclick="openSchoolDetailByCode(this.dataset.schoolCode,this.dataset.schoolName)">学校詳細を見る ↗</button></div>'+x.categories.map(c=>'<div class="club-finder-category"><span>'+c.label+'</span><div class="club-finder-tags">'+c.entries.map(entry=>'<span class="club-finder-tag">'+esc(entry)+'</span>').join('')+'</div></div>').join('')+'</article>').join(''):'<div class="empty">共通検索に一致する部活動情報は見つかりませんでした。学校名・地域・部活動名を変えて検索してください。未調査の高校は学校別詳細ページ・公式サイトも確認してください。</div>';
 }
 let activeSchoolDetailId=null;let activeSchoolDetailCode=null;let activeSchoolDetailName=null;let schoolDetails=load('schoolDetails',{});
-function openSchoolDetail(id){const school=schools.find(x=>x.id===id)||schools.find(x=>String(x.schoolCode||'')===String(id||''))||schools.find(x=>String(x.name||'')===String(id||''));if(!school){console.warn('folio.exam: school not found',id);return false}activeSchoolDetailId=school.id??null;activeSchoolDetailCode=school.schoolCode||null;activeSchoolDetailName=school.name||null;const opened=showPage('school-detail');if(!opened)return false;try{renderSchoolDetail();return true}catch(error){console.error('folio.exam: detail render failed',error);const el=document.getElementById('schoolDetailContent');if(el)el.innerHTML='<div class="notice"><strong>学校詳細の表示中にエラーが発生しました。</strong><p>ページ自体は開けました。アプリを再読み込みしても続く場合は、学校名と画面の状態を知らせてください。</p></div>';return false}}
+function openSchoolDetail(id){const school=schools.find(x=>String(x.id??'')===String(id??''))||schools.find(x=>String(x.schoolCode||'')===String(id||''))||schools.find(x=>String(x.name||'')===String(id||''));if(!school){console.warn('folio.exam: school not found',id);return false}activeSchoolDetailId=school.id??null;activeSchoolDetailCode=school.schoolCode||null;activeSchoolDetailName=school.name||null;const opened=showPage('school-detail');if(!opened)return false;try{renderSchoolDetail();return true}catch(error){console.error('folio.exam: detail render failed',error);const el=document.getElementById('schoolDetailContent');if(el)el.innerHTML='<div class="notice"><strong>学校詳細の表示中にエラーが発生しました。</strong><p>ページ自体は開けました。アプリを再読み込みしても続く場合は、学校名と画面の状態を知らせてください。</p></div>';return false}}
 async function openSchoolDetailByCode(code,name){
  const findSchool=()=>schools.find(x=>code&&String(x.schoolCode||'')===String(code))||schools.find(x=>String(x.name||'')===String(name||''));
  let school=findSchool();
@@ -2217,7 +2219,7 @@ admissionResearch["橘学苑"].items.push(["2027年度iPad・初年度費用","�
   p.checkedAt="2026/11/28";
  });
 })();
-function renderSchoolDetail(){const el=document.getElementById('schoolDetailContent');if(!el)return;const school=schools.find(x=>(activeSchoolDetailId!==null&&x.id===activeSchoolDetailId)||(activeSchoolDetailCode&&String(x.schoolCode||'')===String(activeSchoolDetailCode))||(activeSchoolDetailName&&String(x.name||'')===String(activeSchoolDetailName)));if(!school){el.innerHTML='<div class="empty">学校情報が見つかりません。</div>';return}const d=schoolDetails[String(school.id)]||{},currentRole=school.firstChoice?'第一志望':school.role||'';const officialSchoolPhotos={
+function renderSchoolDetail(){const el=document.getElementById('schoolDetailContent');if(!el)return;const school=schools.find(x=>(activeSchoolDetailId!==null&&x.id===activeSchoolDetailId)||(activeSchoolDetailCode&&String(x.schoolCode||'')===String(activeSchoolDetailCode))||(activeSchoolDetailName&&String(x.name||'')===String(activeSchoolDetailName)));if(!school){el.innerHTML='<div class="empty">学校情報が見つかりません。</div>';return}const d=schoolDetails[String(school.id)]||schoolDetails[String(school.schoolCode||'')]||{},currentRole=school.firstChoice?'第一志望':school.role||'';const officialSchoolPhotos={
   "東京都立千歳丘高等学校": "https://www.metro.ed.jp/chitosegaoka-h/img_sub/facility_img1.jpg",
   "東京都立新宿高等学校": "https://www.metro.ed.jp/shinjuku-h/site/zen/content/000027631.gif",
   "東京都立世田谷総合高等学校": "https://www.metro.ed.jp/setagayasogo-h/img_sub/fa01",
