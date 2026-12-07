@@ -230,8 +230,9 @@ function showPage(name){
     const rows=document.getElementById('schoolRows');
     const count=document.getElementById('schoolCount');
     if(rows)rows.innerHTML='<div class="notice" role="status" aria-live="polite">全国の高校データベースを読み込んでいます…</div>';
-    if(count)count.textContent='高校データベースを準備しています…';
-    await ensureSchoolCatalog();
+    const selectedPrefecture=document.getElementById('prefectureFilter')?.value||'';
+    if(count)count.textContent=selectedPrefecture?selectedPrefecture+'の高校データを読み込んでいます…':'都道府県を選択すると、その地域の高校データだけを読み込みます';
+    if(selectedPrefecture)await ensureSchoolCatalog(selectedPrefecture);
     if(window.__folioExamRenderToken===token&&target.classList.contains('active'))await renderSchoolsAsync(true);
    }
    else if(name==='analysis')renderAnalysis();
@@ -414,14 +415,16 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  };
  const progressCount=document.getElementById('schoolCount');
  let catalogPromise=null;
- if(!catalogAlreadyReady){
+ if(!catalogAlreadyReady&&prefecture){
   if(progressCount)progressCount.textContent=prefecture+'の保存済みデータを表示中…';
-  // Show the locally available directory immediately. Network loading happens
-  // in parallel and refreshes the list only after the requested shard is ready.
+  // Load only the selected prefecture. Never fetch all 47 shards for an
+  // unfiltered database view; the user can choose another region on demand.
   catalogPromise=ensureSchoolCatalog(prefecture).catch(error=>{
    console.error('folio.exam: prefecture catalog load failed',error);
    return null;
   });
+ }else if(!prefecture&&progressCount){
+  progressCount.textContent='都道府県を選択すると、その地域の高校データを読み込みます';
  }
  // Narrow the source before the expensive search pass. The previous version
  // walked every national record even when a prefecture was selected.
