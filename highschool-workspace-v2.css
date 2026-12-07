@@ -3127,3 +3127,35 @@ body.exam-mode-highschool .school-past-official .school-past-links a{background:
  body.exam-mode-highschool .school-past-item-links a{justify-content:center;text-align:center}
  body.exam-mode-highschool .school-past-official .school-past-links{grid-template-columns:1fr}
 }
+
+
+/* Past-exam typography: exactly inherit the school-detail Japanese font */
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-exams,
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-exams *{
+  font-family:inherit!important;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-exams{
+  letter-spacing:.012em;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-exams h2,
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-exams h3{
+  font-family:inherit!important;
+  font-weight:760;
+  letter-spacing:-.025em;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-cover{
+  background:#f3f5f7;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-cover img{
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:5px;
+  box-sizing:border-box;
+  background:#fff;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-cover.is-placeholder img{
+  display:none!important;
+}
+body.exam-mode-highschool #page-school-detail .school-profile-page .school-past-cover-fallback{
+  font-family:inherit!important;
+}
