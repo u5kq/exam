@@ -143,8 +143,15 @@
     panel.id='fhMorePanel';panel.className='fh-more-panel';panel.setAttribute('aria-label','その他の機能');
     const title=document.createElement('h2');title.className='fh-more-title';title.textContent='すべての機能';
     const hint=document.createElement('p');hint.className='fh-more-hint';hint.textContent='目的に合わせて機能を選べます';
-    const grid=document.createElement('div');grid.className='fh-more-grid';
-    allItems.filter(item=>!mobileMain.includes(item[0])).forEach(item=>grid.appendChild(button(item[0],true)));
+    const grid=document.createElement('div');grid.className='fh-more-groups';
+    groups.filter(group=>group.items.some(item=>!mobileMain.includes(item[0]))).forEach(group=>{
+      const section=document.createElement('section');section.className='fh-more-group';
+      const heading=document.createElement('h3');heading.className='fh-more-group-title';heading.textContent=group.label;
+      const links=document.createElement('div');links.className='fh-more-grid';
+      group.items.filter(item=>!mobileMain.includes(item[0])).forEach(item=>links.appendChild(button(item[0],true)));
+      section.append(heading,links);grid.appendChild(section);
+    });
+    more.setAttribute('aria-controls','fhMorePanel');
     panel.append(title,hint,grid);document.body.appendChild(panel);
 
     const observer = new MutationObserver(() => {
