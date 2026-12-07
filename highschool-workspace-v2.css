@@ -765,3 +765,46 @@ body.exam-mode-highschool .school-print-toolbar{
  body.exam-mode-highschool .unified-result-actions a,
  body.exam-mode-highschool .unified-result-actions button{flex:1 1 auto;justify-content:center}
 }
+
+
+/* Database results: keep cards visible and prevent narrow-screen overflow. */
+body.exam-mode-highschool #schoolRows.unified-search-results{
+ display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px;
+ width:100%;min-width:0;max-width:100%;margin:0;overflow:visible;
+}
+body.exam-mode-highschool #schoolRows>.unified-result-card,
+body.exam-mode-highschool #schoolRows>.school-print-toolbar,
+body.exam-mode-highschool #schoolRows>.empty,
+body.exam-mode-highschool #schoolRows>.notice,
+body.exam-mode-highschool #schoolRows>.school-load-more-wrap{
+ display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;
+}
+body.exam-mode-highschool #schoolRows .unified-result-card{
+ overflow-wrap:anywhere;word-break:normal;min-height:0;
+}
+body.exam-mode-highschool #schoolRows .unified-result-top{
+ display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;min-width:0;
+}
+body.exam-mode-highschool #schoolRows .unified-result-title{
+ flex:1 1 180px;min-width:0;overflow-wrap:anywhere;line-height:1.55;
+}
+body.exam-mode-highschool #schoolRows .unified-result-meta,
+body.exam-mode-highschool #schoolRows .unified-result-research{
+ min-width:0;overflow-wrap:anywhere;line-height:1.75;
+}
+body.exam-mode-highschool #schoolRows .unified-result-actions{
+ display:flex;flex-wrap:wrap;gap:8px;min-width:0;
+}
+body.exam-mode-highschool #schoolRows .unified-result-actions>*{
+ min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+body.exam-mode-highschool #schoolCount{
+ display:block;max-width:100%;overflow-wrap:anywhere;line-height:1.7;
+}
+@media(max-width:680px){
+ body.exam-mode-highschool #schoolRows{gap:9px}
+ body.exam-mode-highschool #schoolRows .unified-result-card{padding:13px!important}
+ body.exam-mode-highschool #schoolRows .unified-result-actions>*{flex:1 1 125px;text-align:center}
+ body.exam-mode-highschool #schoolRows .school-print-toolbar{align-items:flex-start;flex-direction:column;gap:9px}
+ body.exam-mode-highschool #schoolRows .school-print-toolbar button{width:100%}
+}
