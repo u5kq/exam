@@ -79,7 +79,7 @@
     header.innerHTML =
       '<a class="fh-brand" href="#" aria-label="folio.exam ホーム">' +
       '<span class="fh-brand-mark">f.</span><span class="fh-brand-name">folio<span>.exam</span></span></a>' +
-      '<div class="fh-header-center"><span class="fh-header-caption">HIGH SCHOOL WORKSPACE</span></div>' +
+      '<div class="fh-header-center"><span class="fh-mode-badge"><span class="fh-mode-dot" aria-hidden="true"></span><span class="fh-mode-ja">高校モード</span><span class="fh-mode-en">HIGH SCHOOL MODE</span></span></div>' +
       '<div class="fh-header-actions">' +
       '<button class="fh-header-button" id="fhCommand" type="button" aria-label="機能検索">⌕ <span>機能検索</span></button>' +
       '<button class="fh-header-button primary" id="fhSchoolSearch" type="button">高校を探す ↗</button>' +
@@ -98,6 +98,10 @@
     const sidebar = document.createElement('aside');
     sidebar.className = 'fh-sidebar';
     sidebar.setAttribute('aria-label','高校モード ナビゲーション');
+    const modeLabel = document.createElement('div');
+    modeLabel.className = 'fh-sidebar-mode';
+    modeLabel.innerHTML = '<span class="fh-sidebar-mode-mark">H</span><span><strong>高校モード</strong><small>HIGH SCHOOL</small></span>';
+    sidebar.appendChild(modeLabel);
     groups.forEach(group => {
       const section = document.createElement('section');
       section.className = 'fh-nav-group';
