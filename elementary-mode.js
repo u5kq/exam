@@ -64,20 +64,20 @@ function populateCities(){const sel=root.querySelector('#elementaryCity'),old=ci
 function status(message,state){const n=root&&root.querySelector('#elementaryStatus');if(n){n.textContent=message;n.dataset.state=state||'ready';}}
 async function loadMeta(){
  meta={school_count:23,prefecture:'神奈川県',generated_at:'2026-12-06'};
- root.querySelector('.elementary-hero-meta').innerHTML='<span>神奈川県 23校</span><span>公式確認済み 3校</span><span>2027年度</span>';
+ root.querySelector('.elementary-hero-meta').innerHTML='<span>神奈川県 '+(meta?.school_count||32)+'校</span><span>全国の受験対象校へ拡張中</span><span>2027年度</span>';
  status('神奈川県の小学校受験対象校を掲載しています。','ready');
 }
 async function loadPref(slug){
  currentPref=slug;schools=[];page=0;
  root.querySelector('#elementaryResults').replaceChildren();root.querySelector('#elementaryPagination').replaceChildren();
  root.querySelector('#elementaryResultCount').textContent=slug?'読み込み中':'検索対象の地域を選択してください';
- if(!slug){status('神奈川県を選択してください。現在は神奈川県の受験対象校から掲載しています。','ready');return;}
- if(slug!=='kanagawa'){status('現在は神奈川県版を先行公開しています。他都道府県は対象校の確認後に追加します。','ready');root.querySelector('#elementaryResultCount').textContent='掲載準備中';return;}
+ if(!slug){status('神奈川県を選択してください。現在は神奈川県の受験対象校を掲載しています。','ready');return;}
+ if(slug!=='kanagawa'){status('この都道府県の学校データは準備中です。全国の私立・国立小学校一覧（外部資料）も参考にできます。','ready');root.querySelector('#elementaryResultCount').textContent='掲載準備中';const a=node('a','elementary-national-source','全国の私立・国立小学校一覧を見る ↗');a.href='https://ojyuken.jp/schools';a.target='_blank';a.rel='noopener noreferrer';root.querySelector('#elementaryResults').append(a);return;}
  status('神奈川県の受験対象校を読み込んでいます…','loading');
  try{
   const r=await fetch(API,{cache:'no-cache'});if(!r.ok)throw Error('schools');
   const payload=await r.json();if(!Array.isArray(payload.schools))throw Error('invalid data');
-  meta=payload;schools=payload.schools;populateCities();status('神奈川県の受験対象校 '+schools.length+' 校を表示しています。','ready');render();
+  meta=payload;schools=payload.schools;populateCities();status('神奈川県の受験対象校 '+schools.length+' 校を表示しています。全国の掲載対象校は順次拡張します。','ready');render();
  }catch(e){
   status('学校データを読み込めませんでした。通信状況を確認して、もう一度お試しください。','error');
   root.querySelector('#elementaryResultCount').textContent='読み込みに失敗しました';
@@ -128,7 +128,7 @@ function showDetail(s){
  rows.forEach(pair=>{const row=node('div','elementary-detail-row');row.append(node('span','',pair[0]),node('strong','',pair[1]));body.append(row);});
  body.append(node('p','elementary-detail-note','この学校は受験情報の掲載対象校として収録しています。募集学年・募集有無・出願資格・試験日程は年度ごとに変わるため、必ず学校公式サイトの最新募集要項で確認してください。'));
  if(s.official_url){const official=node('a','elementary-map-link','学校公式サイト・募集要項を確認 ↗');official.href=s.official_url;official.target='_blank';official.rel='noopener noreferrer';body.append(official);}
- if(s.city){const map=node('a','elementary-map-link','所在地を地図で確認 ↗');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.city+' 神奈川県');map.target='_blank';map.rel='noopener noreferrer';body.append(map);}
+ if(s.city){const map=node('a','elementary-map-link','所在地を地図で確認 ↗');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.city+' '+(s.prefecture||''));map.target='_blank';map.rel='noopener noreferrer';body.append(map);}
  const f=node('button','elementary-detail-favorite',favs().has(s.record_key)?'★ お気に入りから削除':'☆ お気に入りに追加');f.type='button';f.dataset.favoriteKey=s.record_key;body.append(f);back.hidden=false;
 }
 function toggleFav(key){
