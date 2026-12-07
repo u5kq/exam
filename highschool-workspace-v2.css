@@ -2943,3 +2943,88 @@ body.exam-mode-highschool #page-schools .correspondence-feature-card>a:hover{tex
 body.exam-mode-highschool #page-schools .correspondence-feature-footer{display:flex;justify-content:space-between;gap:14px;margin-top:15px;color:#8a95a1;font-size:10px;line-height:1.7}
 body.exam-mode-highschool #page-schools .correspondence-feature-footer a{flex:none;color:#637b94;text-decoration:none;font-weight:700}
 @media(max-width:760px){body.exam-mode-highschool #page-schools .correspondence-feature{padding:18px 14px;border-radius:17px}body.exam-mode-highschool #page-schools .correspondence-feature-grid{grid-template-columns:1fr}body.exam-mode-highschool #page-schools .correspondence-feature-card{padding:16px}body.exam-mode-highschool #page-schools .correspondence-feature-note{display:block}body.exam-mode-highschool #page-schools .correspondence-feature-note strong{display:block;margin-bottom:4px}body.exam-mode-highschool #page-schools .correspondence-feature-footer{display:block}body.exam-mode-highschool #page-schools .correspondence-feature-footer a{display:inline-block;margin-top:6px}}
+
+/* School profile typography and past-exam library */
+body.exam-mode-highschool .school-profile-page{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  letter-spacing:.012em;
+}
+body.exam-mode-highschool .school-profile-page h1,
+body.exam-mode-highschool .school-profile-page h2,
+body.exam-mode-highschool .school-profile-page h3{
+  letter-spacing:-.025em;
+  text-wrap:pretty;
+}
+body.exam-mode-highschool .school-detail-index{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+body.exam-mode-highschool .school-past-exams{
+  scroll-margin-top:92px;
+  border:1px solid #e3e8ee;
+  background:linear-gradient(145deg,#fff 0%,#f8fafc 100%);
+  overflow:hidden;
+  position:relative;
+}
+body.exam-mode-highschool .school-past-kicker{
+  font-size:10px;font-weight:800;letter-spacing:.2em;color:#71869a;margin-bottom:12px
+}
+body.exam-mode-highschool .school-past-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px
+}
+body.exam-mode-highschool .school-past-heading h2{
+  font-family:"Noto Serif JP","Yu Mincho",serif;font-size:clamp(22px,3vw,30px);
+  line-height:1.35;margin:4px 0 0;color:#20242b
+}
+body.exam-mode-highschool .school-past-year{
+  flex:0 0 auto;padding:7px 11px;border-radius:999px;background:#edf2f6;color:#53697d;
+  font-size:11px;font-weight:750;letter-spacing:.06em
+}
+body.exam-mode-highschool .school-past-book{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center;
+  padding:18px;border:1px solid #e8edf1;border-radius:18px;background:#fff;
+  box-shadow:0 8px 24px rgba(30,43,58,.045)
+}
+body.exam-mode-highschool .school-past-cover{
+  position:relative;width:100%;aspect-ratio:3/4.25;background:#e9eef3;border-radius:8px;
+  overflow:hidden;box-shadow:0 8px 18px rgba(20,30,40,.16)
+}
+body.exam-mode-highschool .school-past-cover img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block
+}
+body.exam-mode-highschool .school-past-cover-fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;color:#263746;font-size:19px;font-weight:850;letter-spacing:.08em;
+  background:linear-gradient(150deg,#f7fafc,#dfe7ee)
+}
+body.exam-mode-highschool .school-past-cover-fallback small{font-size:12px;margin-top:10px;letter-spacing:.2em}
+body.exam-mode-highschool .school-past-cover:not(.is-placeholder) .school-past-cover-fallback{display:none}
+body.exam-mode-highschool .school-past-cover.is-placeholder .school-past-cover-fallback{display:flex}
+body.exam-mode-highschool .school-past-status{
+  display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eef4f1;
+  color:#456b5b;font-size:10px;font-weight:800;margin-bottom:9px
+}
+body.exam-mode-highschool .school-past-book-info h3{font-size:19px;line-height:1.5;margin:0 0 7px;color:#20242b}
+body.exam-mode-highschool .school-past-book-info p{font-size:13px;line-height:1.8;color:#687583;margin:5px 0}
+body.exam-mode-highschool .school-past-links{
+  display:flex;flex-wrap:wrap;gap:9px;margin-top:16px
+}
+body.exam-mode-highschool .school-past-links a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;
+  border:1px solid #dfe5ea;border-radius:11px;background:#fff;color:#334a5d;
+  text-decoration:none;font-size:12px;font-weight:750;transition:background .18s,border-color .18s,transform .18s
+}
+body.exam-mode-highschool .school-past-links a:hover{background:#edf2f6;border-color:#c8d3dc;transform:translateY(-1px)}
+body.exam-mode-highschool .school-past-unconfirmed{
+  padding:18px;border:1px dashed #cbd5df;border-radius:15px;background:#f7f9fb
+}
+body.exam-mode-highschool .school-past-unconfirmed strong{display:block;color:#344b5e;font-size:15px;margin-bottom:6px}
+body.exam-mode-highschool .school-past-unconfirmed p{font-size:13px;line-height:1.8;color:#687583;margin:0}
+@media(max-width:640px){
+ body.exam-mode-highschool .school-detail-index{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.exam-mode-highschool .school-past-book{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:13px}
+ body.exam-mode-highschool .school-past-book-info h3{font-size:16px}
+ body.exam-mode-highschool .school-past-book-info p{font-size:12px}
+ body.exam-mode-highschool .school-past-heading{align-items:flex-start}
+ body.exam-mode-highschool .school-past-links{display:grid;grid-template-columns:1fr 1fr}
+ body.exam-mode-highschool .school-past-links a{font-size:11px;padding:8px 6px}
+}
