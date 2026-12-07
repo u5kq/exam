@@ -152,14 +152,8 @@
       section.append(heading,links);grid.appendChild(section);
     });
     more.setAttribute('aria-controls','fhMorePanel');
-    const panelFooter=document.createElement('div');panelFooter.className='fh-more-footer';
-    const logout=document.createElement('button');logout.type='button';logout.className='fh-more-logout';
-    logout.textContent='ログアウト';logout.addEventListener('click',()=>{
-      closeMore();
-      if(typeof window.logoutHighSchoolMode==='function')window.logoutHighSchoolMode();
-    });
-    panelFooter.appendChild(logout);
-    panel.append(title,hint,grid,panelFooter);document.body.appendChild(panel);
+    // ログアウト操作はヘッダーに集約し、モバイル「その他」との重複を防ぐ。
+    panel.append(title,hint,grid);document.body.appendChild(panel);
 
     const observer = new MutationObserver(() => {
       const active = document.querySelector('.page.active')?.id.replace('page-','');
