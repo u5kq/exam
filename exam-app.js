@@ -404,7 +404,11 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
    return null;
   });
  }
- const schoolSource=getSchoolDirectoryOrder(sort).filter(s=>!prefecture||String([s.place,s.address].filter(Boolean).join(' ')).includes(prefecture));
+ const schoolSource=getSchoolDirectoryOrder(sort).filter(s=>{
+  if(!prefecture)return true;
+  const research=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[s.schoolCode]:null)||schoolResearch[schoolKey(s.name)]||{};
+  return [s.place,s.address,research.profile?.address].filter(Boolean).some(value=>String(value).includes(prefecture));
+ });
  if(progressCount)progressCount.textContent=(prefecture||'全国')+'の高校データを確認中… 0 / '+schoolSource.length+'件';
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
   if(renderToken!==window.__folioSchoolSearchToken)return;
@@ -2669,43 +2673,10 @@ function openLogin(){closePolicy();document.getElementById("loginBackdrop").clas
  renderSchools();
 }
 function bindSchoolSearchControls(){
+ // All search actions are handled by one delegated listener below. Keeping
+ // this initializer limited to input availability avoids duplicate handlers.
  const input=document.getElementById('schoolSearch');
- const submit=document.getElementById('schoolSearchSubmit');
- const clear=document.getElementById('schoolSearchClear');
- const suggestions=document.getElementById('schoolSearchSuggestions');
- if(input){
-  input.disabled=false;input.readOnly=false;input.tabIndex=0;
-  if(!input.dataset.searchBound){
-   input.dataset.searchBound='true';
-   input.addEventListener('input',scheduleSchoolSearch);
-   input.addEventListener('search',runSchoolSearchNow);
-   input.addEventListener('keydown',event=>{
-    if(event.key==='Enter'){event.preventDefault();runSchoolSearchNow()}
-    if(event.key==='Escape'&&input.value){input.value='';runSchoolSearchNow()}
-   });
-  }
- }
- if(submit&&!submit.dataset.searchBound){
-  submit.dataset.searchBound='true';
-  submit.addEventListener('click',event=>{event.preventDefault();runSchoolSearchNow()});
- }
- if(clear&&!clear.dataset.searchBound){
-  clear.dataset.searchBound='true';
-  clear.addEventListener('click',()=>{
-   if(input)input.value='';
-   runSchoolSearchNow();
-   input?.focus();
-  });
- }
- if(suggestions&&!suggestions.dataset.searchBound){
-  suggestions.dataset.searchBound='true';
-  suggestions.addEventListener('click',event=>{
-   const chip=event.target.closest('[data-school-query]');
-   if(!chip||!input)return;
-   input.value=chip.dataset.schoolQuery||'';
-   runSchoolSearchNow();
-  });
- }
+ if(input){input.disabled=false;input.readOnly=false;input.tabIndex=0}
 }
 /* Reliable delegated search controls: keep working after mode/page re-renders. */
 (function bindSchoolSearchDelegates(){
