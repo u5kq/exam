@@ -29,3 +29,14 @@
 .elementary-school-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .elementary-school-crest{overflow:hidden;display:grid;place-items:center}
 .elementary-school-crest img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* National expansion — clearer coverage and responsive external source link */
+.elementary-national-source{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border:1px solid #dedfe3;border-radius:10px;background:#fff;color:#5f503e;font-size:12px;font-weight:750;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.elementary-national-source:hover{background:#f7f4ef;border-color:#c8b69d;transform:translateY(-1px)}
+.elementary-national-source:focus-visible{outline:3px solid #eadbc9;outline-offset:3px}
+.elementary-school-card{content-visibility:auto;contain-intrinsic-size:280px}
+.elementary-detail-backdrop{backdrop-filter:blur(5px);animation:elementary-fade-in .18s ease both}
+.elementary-detail-sheet{animation:elementary-sheet-in .24s cubic-bezier(.2,.75,.25,1) both}
+@keyframes elementary-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes elementary-sheet-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.elementary-detail-backdrop,.elementary-detail-sheet{animation:none!important}}
