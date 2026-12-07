@@ -3104,3 +3104,26 @@ body.exam-mode-highschool #page-school-detail .school-detail-meta{
   font-size:8px!important;line-height:1.45;
  }
 }
+
+
+/* Past-exam purchase section: multiple verified publishers and official sources */
+body.exam-mode-highschool .school-past-intro{font-size:12px;line-height:1.8;color:#697684;margin:8px 0 0;max-width:620px}
+body.exam-mode-highschool .school-past-subheading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 0 10px}
+body.exam-mode-highschool .school-past-subheading strong{font-size:14px;color:#263746}
+body.exam-mode-highschool .school-past-subheading span{font-size:10px;color:#8a949e}
+body.exam-mode-highschool .school-past-item-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+body.exam-mode-highschool .school-past-item-links a{
+ display:inline-flex;align-items:center;min-height:34px;padding:7px 10px;border:1px solid #dfe5ea;
+ border-radius:9px;background:#f9fbfc;color:#334a5d;text-decoration:none;font-size:11px;font-weight:750
+}
+body.exam-mode-highschool .school-past-item-links a:hover{background:#edf2f6;border-color:#c8d3dc}
+body.exam-mode-highschool .school-past-official{margin-top:22px;padding-top:3px}
+body.exam-mode-highschool .school-past-official .school-past-subheading{margin-top:12px}
+body.exam-mode-highschool .school-past-official .school-past-links{margin-top:8px}
+body.exam-mode-highschool .school-past-official .school-past-links a{background:#f7f9fb}
+@media(max-width:640px){
+ body.exam-mode-highschool .school-past-subheading{align-items:flex-start;flex-direction:column;gap:3px;margin-top:16px}
+ body.exam-mode-highschool .school-past-item-links{display:grid;grid-template-columns:1fr}
+ body.exam-mode-highschool .school-past-item-links a{justify-content:center;text-align:center}
+ body.exam-mode-highschool .school-past-official .school-past-links{grid-template-columns:1fr}
+}
