@@ -1712,3 +1712,85 @@ body.exam-mode-highschool .page .home-stat{
     transition-duration:.01ms!important;scroll-behavior:auto!important;
   }
 }
+
+
+/* Complete redesign: school discovery and comparison workspaces */
+body.exam-mode-highschool #page-schools .db-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+body.exam-mode-highschool #page-schools .db-results-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.exam-mode-highschool #page-schools .db-result-limit{padding:8px 11px;border:1px solid #e8eaed;border-radius:999px;color:#7a8089;font-size:10px;font-weight:700;background:#fafbfc}
+body.exam-mode-highschool #page-schools .unified-search-results{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px!important;align-items:stretch;margin-top:15px}
+body.exam-mode-highschool #page-schools .school-print-toolbar,
+body.exam-mode-highschool #page-schools .school-load-more-wrap,
+body.exam-mode-highschool #page-schools .unified-result-empty{grid-column:1/-1}
+body.exam-mode-highschool #page-schools .unified-result-card{display:flex;flex-direction:column;min-width:0;padding:17px!important}
+body.exam-mode-highschool #page-schools .unified-result-title{font-size:16px!important;font-weight:820!important;line-height:1.5!important;letter-spacing:-.025em}
+body.exam-mode-highschool #page-schools .unified-result-meta{margin-top:8px;color:#626974!important;font-size:11px!important;line-height:1.75!important}
+body.exam-mode-highschool #page-schools .unified-result-research{margin-top:7px;color:#8a9099!important;font-size:10px!important}
+body.exam-mode-highschool #page-schools .unified-result-club{padding:5px 8px;border:1px solid #eceef1;border-radius:7px;color:#5c636d;background:#f8f9fa;font-size:9px}
+body.exam-mode-highschool #page-schools .unified-result-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:15px}
+body.exam-mode-highschool #page-schools .unified-result-actions .btn,
+body.exam-mode-highschool #page-schools .unified-result-actions button,
+body.exam-mode-highschool #page-schools .unified-result-actions a{min-height:36px;padding:0 10px!important;border:1px solid #e6e8eb!important;border-radius:9px!important;background:#fff!important;color:#4b525c!important;font-size:10px!important;font-weight:750!important;text-decoration:none}
+body.exam-mode-highschool #page-schools .unified-result-actions .compare-school-add{border-color:#262a30!important;background:#262a30!important;color:#fff!important}
+body.exam-mode-highschool #page-schools .school-db-expanded{margin-top:12px;border-top:1px solid #eff0f2;padding-top:10px}
+body.exam-mode-highschool #page-schools .school-db-expanded summary{cursor:pointer;color:#525963;font-size:10px;font-weight:750}
+body.exam-mode-highschool #page-schools .school-db-expanded-body{margin-top:10px;padding:12px;border-radius:10px;background:#f8f9fa}
+body.exam-mode-highschool #page-compare .compare-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(20px,3vw,30px);margin:0 0 14px;border:1px solid #25282e;border-radius:18px;color:#fff;background:linear-gradient(120deg,#191b20,#30353d)}
+body.exam-mode-highschool #page-compare .compare-intro .db-section-label{color:#c0c6cf}
+body.exam-mode-highschool #page-compare .compare-intro h2{margin:8px 0 6px;font-size:clamp(21px,3vw,29px);letter-spacing:-.045em}
+body.exam-mode-highschool #page-compare .compare-intro p{margin:0;color:#c5c9d0;font-size:11px;line-height:1.8}
+body.exam-mode-highschool #page-compare .compare-intro-count{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 100px;width:100px;height:100px;border:1px solid #555b65;border-radius:50%;background:rgba(255,255,255,.06)}
+body.exam-mode-highschool #page-compare .compare-intro-count strong{font-size:38px;line-height:1;font-weight:800;letter-spacing:-.06em}
+body.exam-mode-highschool #page-compare .compare-intro-count span{margin-top:5px;color:#c8cbd1;font-size:10px}
+body.exam-mode-highschool #page-compare .compare-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:0 0 14px!important}
+body.exam-mode-highschool #page-compare .compare-summary>div{padding:15px 17px!important;border:1px solid #e7e9ed!important;border-radius:13px!important;background:#fff!important}
+body.exam-mode-highschool #page-compare .compare-summary strong{display:block;font-size:25px!important;line-height:1.2;letter-spacing:-.05em}
+body.exam-mode-highschool #page-compare .compare-summary span{color:#858b94!important;font-size:10px!important}
+body.exam-mode-highschool #page-compare .compare-select-panel,
+body.exam-mode-highschool #page-compare .compare-table-wrap{border:1px solid #e6e8ec!important;border-radius:16px!important;background:#fff!important}
+body.exam-mode-highschool #page-compare .compare-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+body.exam-mode-highschool #page-compare .compare-search-row{display:grid!important;grid-template-columns:minmax(0,1fr) 150px!important;gap:9px!important;margin:15px 0 9px}
+body.exam-mode-highschool #page-compare #compareSearch,
+body.exam-mode-highschool #page-compare #compareType{box-sizing:border-box;width:100%;min-width:0;height:48px!important;padding:0 13px!important;border:1px solid #e1e4e9!important;border-radius:11px!important;background:#fafbfc!important;font-size:12px!important}
+body.exam-mode-highschool #page-compare #compareSearch:focus{outline:0;border-color:#8792a1!important;box-shadow:0 0 0 3px rgba(92,112,143,.12)!important}
+body.exam-mode-highschool #page-compare .compare-result-meta{padding:7px 0 11px;color:#858b94!important;font-size:10px!important}
+body.exam-mode-highschool #page-compare .compare-selected{display:flex;flex-wrap:wrap;gap:7px;padding:10px 0 14px}
+body.exam-mode-highschool #page-compare .compare-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 8px 6px 10px;border:1px solid #dfe3e8;border-radius:999px;background:#f7f8f9;font-size:10px;font-weight:750}
+body.exam-mode-highschool #page-compare .compare-chip>b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#272b31;color:#fff;font-size:9px}
+body.exam-mode-highschool #page-compare .compare-chip button{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:#fff;color:#505761;font-size:12px}
+body.exam-mode-highschool #page-compare .compare-checks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;max-height:470px;overflow:auto;padding:3px 2px 10px}
+body.exam-mode-highschool #page-compare .compare-option{display:flex;align-items:center;gap:10px;min-width:0;padding:12px!important;border:1px solid #e8eaee!important;border-radius:11px!important;background:#fff!important;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+body.exam-mode-highschool #page-compare .compare-option:hover{border-color:#cbd1d9!important;background:#fafbfc!important}
+body.exam-mode-highschool #page-compare .compare-option.is-selected{border-color:#b8c0cb!important;background:#f5f7f9!important}
+body.exam-mode-highschool #page-compare .compare-option-copy{display:flex;flex:1;flex-direction:column;min-width:0;gap:4px}
+body.exam-mode-highschool #page-compare .compare-option-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px!important}
+body.exam-mode-highschool #page-compare .compare-option-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#858b94!important;font-size:9px!important}
+body.exam-mode-highschool #page-compare .compare-option em,
+body.exam-mode-highschool #page-compare .compare-add{flex:0 0 auto;color:#69717c;font-size:9px;font-style:normal;font-weight:800}
+body.exam-mode-highschool #page-compare .compare-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+body.exam-mode-highschool #page-compare .compare-table-wrap{overflow:auto;margin-top:12px}
+body.exam-mode-highschool #page-compare .compare-table{width:100%;min-width:680px;border-collapse:separate;border-spacing:0}
+body.exam-mode-highschool #page-compare .compare-table th,
+body.exam-mode-highschool #page-compare .compare-table td{padding:12px!important;border-bottom:1px solid #eceef1;font-size:11px!important;line-height:1.75!important;vertical-align:top}
+body.exam-mode-highschool #page-compare .compare-table thead th{position:sticky;top:0;background:#f7f8f9!important;z-index:1}
+body.exam-mode-highschool #page-compare .compare-table tbody th{width:145px;background:#fafbfc;color:#5c636d;font-weight:800}
+body.exam-mode-highschool #page-compare .compare-group-row th{background:#eef0f3!important;color:#343a43!important}
+body.exam-mode-highschool #page-compare .compare-missing{color:#a0a5ad!important;font-size:10px}
+body.exam-mode-highschool #page-compare .compare-remove{display:block;margin-top:7px;padding:5px 8px;border:1px solid #e3e6ea;border-radius:7px;background:#fff;color:#737a84;font-size:9px}
+@media(max-width:680px){
+ body.exam-mode-highschool #page-schools .unified-search-results{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ body.exam-mode-highschool #page-schools .unified-result-card{padding:14px!important}
+ body.exam-mode-highschool #page-schools .unified-result-actions>*{flex:1 1 auto;justify-content:center;text-align:center}
+ body.exam-mode-highschool #page-compare .compare-intro{padding:18px!important;border-radius:15px}
+ body.exam-mode-highschool #page-compare .compare-intro-count{flex-basis:76px;width:76px;height:76px}
+ body.exam-mode-highschool #page-compare .compare-intro-count strong{font-size:30px}
+ body.exam-mode-highschool #page-compare .compare-summary{gap:7px!important}
+ body.exam-mode-highschool #page-compare .compare-summary>div{padding:11px!important}
+ body.exam-mode-highschool #page-compare .compare-summary strong{font-size:21px!important}
+ body.exam-mode-highschool #page-compare .compare-search-row{grid-template-columns:minmax(0,1fr) 112px!important}
+ body.exam-mode-highschool #page-compare .compare-checks{grid-template-columns:minmax(0,1fr)!important;max-height:390px}
+ body.exam-mode-highschool #page-compare .compare-panel-head{flex-direction:column}
+ body.exam-mode-highschool #page-compare .compare-actions{width:100%}
+ body.exam-mode-highschool #page-compare .compare-actions button{flex:1 1 auto}
+}
+@media(max-width:370px){body.exam-mode-highschool #page-compare .compare-search-row{grid-template-columns:minmax(0,1fr)!important}}
