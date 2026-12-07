@@ -2411,3 +2411,28 @@ body.exam-mode-highschool #page-school-detail .notice{
 @media(min-width:701px) and (max-width:980px){
   body.exam-mode-highschool #page-school-detail .school-fact-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* School image source credits and crest presentation */
+body.exam-mode-highschool #page-school-detail .school-image-credit{
+  display:flex;justify-content:flex-end;gap:4px;padding:7px 3px 0;
+  color:#858991;font-size:9px;line-height:1.5;
+}
+body.exam-mode-highschool #page-school-detail .school-image-credit a,
+body.exam-mode-highschool #page-school-detail .school-crest-credit a{
+  color:#777d86;text-decoration:underline;text-decoration-color:#c8cbd0;
+  text-underline-offset:2px;
+}
+body.exam-mode-highschool #page-school-detail .school-title-with-crest{
+  flex-wrap:wrap;
+}
+body.exam-mode-highschool #page-school-detail .school-crest-credit{
+  flex:1 0 100%;margin:-4px 0 0 74px;color:#858991;font-size:8px;line-height:1.4;
+}
+body.exam-mode-highschool #page-school-detail .school-crest-image{
+  object-fit:contain;
+}
+@media(max-width:700px){
+  body.exam-mode-highschool #page-school-detail .school-image-credit{font-size:8px;padding-top:6px}
+  body.exam-mode-highschool #page-school-detail .school-crest-credit{margin:-3px 0 0 59px;font-size:8px}
+}
