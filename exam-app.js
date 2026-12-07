@@ -218,7 +218,13 @@ function showPage(name){
  setTimeout(async()=>{
   if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
   try{
-   if(name==='compare'){const selected=schools.filter(s=>compareIds.some(id=>String(id)===String(s.id)));await ensureSchoolCatalogForSchools(selected)}
+   if(name==='compare'){
+    const compareStatus=document.getElementById('compareResultMeta');
+    const compareBox=document.getElementById('compareChecks');
+    if(compareStatus)compareStatus.textContent='全国の高校データベースを読み込んでいます…';
+    if(compareBox)compareBox.innerHTML='<div class="notice" role="status" aria-live="polite">高校データを準備しています。読み込み中も画面を閉じずにお待ちください。</div>';
+    await ensureSchoolCatalog();
+   }
    if(name==='schedule'){const selected=schools.filter(s=>s.firstChoice||s.role);await ensureSchoolCatalogForSchools(selected)}
    if(name==='schools')renderSchools();
    else if(name==='analysis')renderAnalysis();
