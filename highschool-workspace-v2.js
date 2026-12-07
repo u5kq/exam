@@ -168,6 +168,31 @@
     window.FolioHighschoolWorkspace = {navigate, sync:syncActive, closeMore};
   }
 
+
+/* Remove the redundant page-level utility strip in high-school mode.
+   The shared header owns feature search; page-specific print actions remain. */
+(function removeDuplicatePageUtilities(){
+ if(window.__folioPageUtilitiesPruned)return;
+ window.__folioPageUtilitiesPruned=true;
+ const labels=new Set(['機能を検索','機能検索','ページの先頭','ページ先頭','先頭へ','印刷','ページを印刷']);
+ const prune=root=>{
+  if(!root||!root.querySelectorAll)return;
+  root.querySelectorAll('button,a,[role="button"]').forEach(control=>{
+   const label=(control.innerText||control.textContent||'').replace(/[↑⌕⌄↗↻]/g,'').replace(/\s+/g,'').trim();
+   if(!labels.has(label))return;
+   const page=control.closest('.page');
+   if(!page)return;
+   const parent=control.parentElement;
+   control.remove();
+   if(parent&&parent.matches('.page-tools,.page-actions,.page-utility-actions,.page-toolbar,.utility-toolbar,.page-top-actions')&&!parent.querySelector('button,a,[role="button"]'))parent.remove();
+  });
+ };
+ const start=()=>{if(!document.body.classList.contains('exam-mode-highschool'))return;const main=document.querySelector('body.exam-mode-highschool .layout>.main');if(!main)return;prune(main);if(!main.dataset.utilityPruner){main.dataset.utilityPruner='1';new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1){prune(node);if(node.querySelectorAll)prune(node)}}))).observe(main,{childList:true,subtree:true})}};
+ start();
+ new MutationObserver(start).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('DOMContentLoaded',start,{once:true});
+})();
+
   function boot() {
     if (document.body.classList.contains('exam-mode-highschool')) init();
     const observer = new MutationObserver(() => {
