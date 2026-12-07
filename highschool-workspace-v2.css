@@ -1658,3 +1658,57 @@ body.exam-mode-highschool #page-schools .db-data-note{
 @media(prefers-reduced-motion:reduce){
   body.exam-mode-highschool #page-schools *{transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Interaction feedback — consistent, restrained motion across high-school mode */
+body.exam-mode-highschool .fh-mobile-link,
+body.exam-mode-highschool .fh-sidebar button,
+body.exam-mode-highschool .fh-header-button,
+body.exam-mode-highschool .db-tool-button,
+body.exam-mode-highschool .page button,
+body.exam-mode-highschool .page a,
+body.exam-mode-highschool .page input,
+body.exam-mode-highschool .page select,
+body.exam-mode-highschool .page textarea{
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,
+    box-shadow .2s ease,transform .18s ease,opacity .18s ease!important;
+}
+body.exam-mode-highschool .page button:active,
+body.exam-mode-highschool .fh-mobile-link:active,
+body.exam-mode-highschool .fh-sidebar button:active{
+  transform:scale(.985);
+}
+body.exam-mode-highschool .page button:focus-visible,
+body.exam-mode-highschool .page a:focus-visible,
+body.exam-mode-highschool .fh-header button:focus-visible,
+body.exam-mode-highschool .fh-mobile-nav button:focus-visible{
+  outline:3px solid rgba(92,112,143,.32)!important;
+  outline-offset:3px!important;
+}
+body.exam-mode-highschool .page input:focus-visible,
+body.exam-mode-highschool .page select:focus-visible,
+body.exam-mode-highschool .page textarea:focus-visible{
+  outline:0!important;border-color:#8b95a4!important;
+  box-shadow:0 0 0 3px rgba(92,112,143,.13)!important;
+}
+body.exam-mode-highschool .page.active{
+  animation:folioPageArrive .24s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes folioPageArrive{
+  from{opacity:.55;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body.exam-mode-highschool .page .panel,
+body.exam-mode-highschool .page .unified-result-card,
+body.exam-mode-highschool .page .home-launch,
+body.exam-mode-highschool .page .home-stat{
+  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.exam-mode-highschool *,
+  body.exam-mode-highschool *:before,
+  body.exam-mode-highschool *:after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}
