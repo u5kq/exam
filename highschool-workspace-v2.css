@@ -2518,3 +2518,101 @@ body.exam-mode-highschool #page-school-detail .school-topic-grid{grid-template-c
 body.exam-mode-highschool #page-school-detail .school-topic-card{padding:14px}
 body.exam-mode-highschool #page-school-detail .school-section-title{margin-top:28px}
 }
+
+/* folio.exam school detail — restrained color system */
+body.exam-mode-highschool #page-school-detail{
+  --school-ink:#20242b;
+  --school-muted:#737d89;
+  --school-line:#e5e9ee;
+  --school-paper:#ffffff;
+  --school-soft:#f5f7f9;
+  --school-accent:#71869a;
+  --school-accent-soft:#edf2f6;
+  color:var(--school-ink);
+  background:#f7f8fa;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-hero.school-hero-redesign{
+  background:linear-gradient(145deg,#242a31 0%,#15191e 72%,#202832 100%)!important;
+  color:#f8fafc;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-label,
+body.exam-mode-highschool #page-school-detail .school-hero-status,
+body.exam-mode-highschool #page-school-detail .school-detail-meta{color:#d5dce3}
+body.exam-mode-highschool #page-school-detail .school-detail-index{
+  border-color:#e4e8ed;background:rgba(255,255,255,.94);
+}
+body.exam-mode-highschool #page-school-detail .school-detail-index a{color:#354454}
+body.exam-mode-highschool #page-school-detail .school-detail-index a:hover,
+body.exam-mode-highschool #page-school-detail .school-detail-index a:focus-visible{
+  background:var(--school-accent-soft);color:#425b70;outline:none;
+}
+body.exam-mode-highschool #page-school-detail .school-detail-index a span{color:#8799a9}
+body.exam-mode-highschool #page-school-detail .school-detail-card{
+  border-color:var(--school-line);background:var(--school-paper);
+}
+body.exam-mode-highschool #page-school-detail .school-overview{
+  background:linear-gradient(145deg,#fff 0%,#f9fbfc 100%);
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card h2,
+body.exam-mode-highschool #page-school-detail .school-section-title h2{
+  color:#252c34;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tile{
+  background:#f5f7f9;border-color:#e9edf1;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-highlight{
+  background:#edf2f6;border-color:#dce5ec;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-label{
+  color:#778491;
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tile strong{
+  color:#293541;
+}
+body.exam-mode-highschool #page-school-detail .school-admission-card{
+  border-top-color:#7d91a4;
+}
+body.exam-mode-highschool #page-school-detail .school-source-status{
+  background:#f5f7f9;
+}
+body.exam-mode-highschool #page-school-detail .school-source-status-grid article{
+  border:1px solid #e8edf1;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-card{
+  background:#f8fafb;border-color:#e8edf1;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-card:hover{
+  background:#fff;border-color:#cbd7e1;
+}
+body.exam-mode-highschool #page-school-detail .school-topic-heading{
+  color:#536b80;border-bottom-color:#e3e9ee;
+}
+body.exam-mode-highschool #page-school-detail .school-section-intro,
+body.exam-mode-highschool #page-school-detail .school-detail-card p{
+  color:#626d79;
+}
+body.exam-mode-highschool #page-school-detail a:not(.school-detail-index a){
+  text-decoration-color:#b6c3ce;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-actions .btn{
+  border-color:#ffffff36;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-actions .btn-primary{
+  background:#e8eef3;color:#253747;border-color:#e8eef3;
+}
+body.exam-mode-highschool #page-school-detail .school-hero-actions .btn-primary:hover{
+  background:#dce6ee;
+}
+body.exam-mode-highschool #page-school-detail .school-edit-accordion{
+  border-color:#e3e8ed;background:#fff;
+}
+body.exam-mode-highschool #page-school-detail .school-edit-accordion>summary{
+  color:#354454;background:#f7f9fa;
+}
+@media(prefers-reduced-motion:reduce){
+ body.exam-mode-highschool #page-school-detail *,
+ body.exam-mode-highschool #page-school-detail *:before,
+ body.exam-mode-highschool #page-school-detail *:after{
+  transition:none!important;scroll-behavior:auto!important;
+ }
+}
