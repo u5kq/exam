@@ -2013,3 +2013,26 @@ body.exam-mode-highschool .fh-mode-badge{
     animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important;
   }
 }
+
+/* Final UI polish — consistent rhythm, hierarchy and touch feedback */
+body.exam-mode-highschool .fh-workspace{color:#17191f}
+body.exam-mode-highschool .fh-header{box-shadow:0 1px 0 rgba(20,22,28,.045)}
+body.exam-mode-highschool .fh-sidebar{border-right-color:#e8e9eb}
+body.exam-mode-highschool .fh-nav-link{min-height:42px;border-radius:10px}
+body.exam-mode-highschool .fh-nav-link.active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+body.exam-mode-highschool .page.active{will-change:opacity,transform}
+body.exam-mode-highschool .page :where(.panel,.card,.fh-card,.compare-option,.unified-result-card){border-radius:15px}
+body.exam-mode-highschool .page :where(h1,h2,h3){letter-spacing:-.025em;line-height:1.45}
+body.exam-mode-highschool .page :where(input,select,textarea){min-height:44px;border-radius:10px}
+body.exam-mode-highschool .page :where(button,.fh-button){min-height:40px;border-radius:10px}
+body.exam-mode-highschool .page :where(button,.fh-button):disabled{opacity:.45;cursor:not-allowed;transform:none}
+body.exam-mode-highschool .fh-mode-badge{white-space:nowrap}
+body.exam-mode-highschool :where(.fh-dialog,.app-dialog,.command-modal){border:1px solid rgba(30,32,36,.08);box-shadow:0 24px 70px rgba(15,17,22,.18)}
+@media(max-width:760px){
+ body.exam-mode-highschool .page.active{animation-duration:190ms}
+ body.exam-mode-highschool .page :where(.panel,.card){border-radius:13px}
+ body.exam-mode-highschool .page :where(input,select,textarea){font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.exam-mode-highschool .page.active{will-change:auto}
+}
