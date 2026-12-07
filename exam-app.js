@@ -2700,6 +2700,47 @@ function bindSchoolSearchControls(){
   });
  }
 }
+/* Reliable delegated search controls: keep working after mode/page re-renders. */
+(function bindSchoolSearchDelegates(){
+ if(window.__folioSchoolSearchDelegatesBound)return;
+ window.__folioSchoolSearchDelegatesBound=true;
+ const isSchoolPage=()=>!!document.getElementById('page-schools');
+ document.addEventListener('input',event=>{
+  const target=event.target;
+  if(target&&target.id==='schoolSearch'&&isSchoolPage())scheduleSchoolSearch();
+ },true);
+ document.addEventListener('change',event=>{
+  const target=event.target;
+  if(target&&['prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].includes(target.id)&&isSchoolPage()){
+   scheduleSchoolSearch();
+  }
+ },true);
+ document.addEventListener('keydown',event=>{
+  const target=event.target;
+  if(target&&target.id==='schoolSearch'&&event.key==='Enter'){
+   event.preventDefault();runSchoolSearchNow();
+  }else if(target&&target.id==='schoolSearch'&&event.key==='Escape'&&target.value){
+   target.value='';runSchoolSearchNow();
+  }
+ },true);
+ document.addEventListener('click',event=>{
+  const target=event.target;
+  const submit=target&&target.closest&&target.closest('#schoolSearchSubmit');
+  const clear=target&&target.closest&&target.closest('#schoolSearchClear');
+  const chip=target&&target.closest&&target.closest('#schoolSearchSuggestions [data-school-query]');
+  if(submit){event.preventDefault();runSchoolSearchNow()}
+  else if(clear){
+   event.preventDefault();
+   const input=document.getElementById('schoolSearch');
+   if(input)input.value='';
+   runSchoolSearchNow();
+   input?.focus();
+  }else if(chip){
+   const input=document.getElementById('schoolSearch');
+   if(input){input.value=chip.dataset.schoolQuery||'';runSchoolSearchNow()}
+  }
+ },true);
+})();
 function initExamLab(){const q=document.getElementById('dailyQuote');if(q)q.textContent=dailyNotes[Math.floor((Date.now()/86400000)%dailyNotes.length)];paintFocus();renderCommandResults();bindSchoolSearchControls();bindCompareControls()}
 initExamLab();
 
