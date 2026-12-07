@@ -1794,3 +1794,45 @@ body.exam-mode-highschool #page-compare .compare-remove{display:block;margin-top
  body.exam-mode-highschool #page-compare .compare-actions button{flex:1 1 auto}
 }
 @media(max-width:370px){body.exam-mode-highschool #page-compare .compare-search-row{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* Final overlap and duplicate-control audit */
+body.exam-mode-highschool .fh-header,
+body.exam-mode-highschool .fh-header-actions,
+body.exam-mode-highschool .fh-brand{min-width:0}
+body.exam-mode-highschool .fh-header-actions{flex:0 0 auto}
+body.exam-mode-highschool .fh-brand-name,
+body.exam-mode-highschool .fh-header-button{white-space:nowrap}
+body.exam-mode-highschool .page,
+body.exam-mode-highschool .page .panel,
+body.exam-mode-highschool .page .card,
+body.exam-mode-highschool .unified-result-card,
+body.exam-mode-highschool .compare-option{min-width:0;max-width:100%}
+body.exam-mode-highschool .page h1,
+body.exam-mode-highschool .page h2,
+body.exam-mode-highschool .page h3,
+body.exam-mode-highschool .page p,
+body.exam-mode-highschool .page label,
+body.exam-mode-highschool .page td,
+body.exam-mode-highschool .page th,
+body.exam-mode-highschool .page .small,
+body.exam-mode-highschool .page .notice{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+body.exam-mode-highschool #page-compare .compare-intro-copy{min-width:0;flex:1}
+body.exam-mode-highschool #page-compare .compare-intro-count{flex-shrink:0}
+body.exam-mode-highschool #page-compare .compare-chip{max-width:100%;min-width:0}
+body.exam-mode-highschool #page-compare .compare-chip span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:400px){
+  body.exam-mode-highschool .fh-header{gap:7px;padding-left:10px;padding-right:10px}
+  body.exam-mode-highschool .fh-header-actions{gap:4px}
+  body.exam-mode-highschool .fh-header-button{min-height:32px;padding:0 7px;font-size:9px}
+  body.exam-mode-highschool #fhCommand span{display:none}
+  body.exam-mode-highschool .fh-brand{gap:6px}
+  body.exam-mode-highschool .fh-brand-name{font-size:13px;letter-spacing:-.4px}
+}
+@media(max-width:350px){
+  body.exam-mode-highschool .fh-header-button.logout{font-size:8px;padding:0 5px}
+  body.exam-mode-highschool #fhSchoolSearch{font-size:8px;padding:0 6px}
+}
