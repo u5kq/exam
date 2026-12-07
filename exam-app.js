@@ -226,7 +226,14 @@ function showPage(name){
     await ensureSchoolCatalog();
    }
    if(name==='schedule'){const selected=schools.filter(s=>s.firstChoice||s.role);await ensureSchoolCatalogForSchools(selected)}
-   if(name==='schools')renderSchools();
+   if(name==='schools'){
+    const rows=document.getElementById('schoolRows');
+    const count=document.getElementById('schoolCount');
+    if(rows)rows.innerHTML='<div class="notice" role="status" aria-live="polite">全国の高校データベースを読み込んでいます…</div>';
+    if(count)count.textContent='高校データベースを準備しています…';
+    await ensureSchoolCatalog();
+    if(window.__folioExamRenderToken===token&&target.classList.contains('active'))renderSchoolsAsync(true);
+   }
    else if(name==='analysis')renderAnalysis();
    else if(name==='admission')renderAdmissionInputs();
    else if(name==='schedule'){renderEventSchoolOptions();renderEvents()}
@@ -2460,9 +2467,14 @@ function compareResearchGroupsFor(s){
  const facts=basicLabels.map(label=>({label,value:compareValue(school,label)})).filter(item=>item.value);
  const groups=compareResearchGroupsFor(school);
  const order=['学科・コース・学び','入試・募集','学費・支援制度','部活動','学校生活・行事','学校の特色・その他'];
+ const research=compareResearchFor(school),links=Array.isArray(research.links)?research.links.filter(item=>Array.isArray(item)&&item[1]&&/^https:\/\//i.test(String(item[1]))):[];
  const basic=facts.length?'<section class="school-db-detail-group"><h4>基本情報</h4><dl>'+facts.map(item=>'<div><dt>'+esc(item.label)+'</dt><dd>'+esc(String(item.value))+'</dd></div>').join('')+'</dl></section>':'';
- const research=order.filter(group=>groups[group]).map(group=>'<section class="school-db-detail-group"><h4>'+esc(group)+'</h4><p>'+esc(groups[group])+'</p></section>').join('');
- return basic||research?basic+research:'<p class="school-db-no-detail">この学校の個別登録データはまだありません。学校基本情報や公式サイトも確認してください。</p>';
+ const sections=order.filter(group=>groups[group]).map(group=>'<section class="school-db-detail-group"><h4>'+esc(group)+'</h4><p>'+esc(groups[group])+'</p></section>').join('');
+ const sources=links.length?'<section class="school-db-detail-group"><h4>公式・参考リンク</h4><ul class="school-db-source-list">'+links.map(item=>'<li><a href="'+esc(String(item[1]))+'" target="_blank" rel="noopener noreferrer">'+esc(String(item[0]||'情報を確認する'))+' ↗</a></li>').join('')+'</ul></section>':'';
+ const checked=research.checkedAt?'<p class="school-db-checked">個別調査の確認日：'+esc(research.checkedAt)+'</p>':'';
+ const actions='<div class="school-db-detail-actions"><button type="button" class="btn light" onclick="openSchoolDetailByCode(\''+esc(school.schoolCode||'')+'\',\''+esc(school.name||'').replace(/'/g,'&#39;')+'\')">学校詳細ページを開く</button><button type="button" class="btn compare-school-add" onclick="toggleCompareBySchoolCode(this)" data-school-code="'+esc(school.schoolCode||'')+'" data-school-name="'+esc(school.name||'')+'">'+(compareIds.some(id=>String(id)===String(school.id))?'比較から外す':'＋ 志望校比較に追加')+'</button></div>';
+ const content=basic+sections+sources+checked;
+ return (content||'<p class="school-db-no-detail">この学校の個別登録データはまだありません。未登録項目は公式サイトで確認してください。</p>')+actions;
 }
 function loadSchoolDatabaseDetails(details,code,name){
  if(!details||!details.open||details.dataset.loaded==='true')return;
