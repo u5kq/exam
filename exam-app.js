@@ -404,20 +404,25 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
    return null;
   });
  }
+ // Narrow the source before the expensive search pass. The previous version
+ // walked every national record even when a prefecture was selected.
  const schoolSource=getSchoolDirectoryOrder(sort).filter(s=>{
   if(!prefecture)return true;
-  const research=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[s.schoolCode]:null)||schoolResearch[schoolKey(s.name)]||{};
   const code=String(s.schoolCode||'');
   const codePrefecture=code.startsWith('D1')?(schoolCatalogPrefectureCodes[code.slice(2,4)]||''):'';
-  return codePrefecture===prefecture||[s.place,s.address,research.profile?.address].filter(Boolean).some(value=>String(value).includes(prefecture));
+  if(codePrefecture===prefecture)return true;
+  const place=String(s.place||'')+' '+String(s.address||'');
+  if(place.includes(prefecture))return true;
+  const research=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[s.schoolCode]:null)||schoolResearch[schoolKey(s.name)]||{};
+  return String(research.profile?.address||'').includes(prefecture);
  });
  if(progressCount)progressCount.textContent=(prefecture||'全国')+'の高校データを確認中… 0 / '+schoolSource.length+'件';
  for(let schoolIndex=0;schoolIndex<schoolSource.length;schoolIndex++){
   if(renderToken!==window.__folioSchoolSearchToken)return;
-  if(schoolIndex>0&&schoolIndex%160===0){
+  if(schoolIndex>0&&schoolIndex%96===0){
    const count=document.getElementById('schoolCount');
    if(count)count.textContent=(prefecture||'全国')+'の高校データを確認中… '+schoolIndex+' / '+schoolSource.length+'件';
-   await new Promise(resolve=>setTimeout(resolve,0));
+   await new Promise(resolve=>setTimeout(resolve,12));
    if(renderToken!==window.__folioSchoolSearchToken)return;
   }
   const s=schoolSource[schoolIndex];
