@@ -1836,3 +1836,36 @@ body.exam-mode-highschool #page-compare .compare-chip span{min-width:0;overflow-
   body.exam-mode-highschool .fh-header-button.logout{font-size:8px;padding:0 5px}
   body.exam-mode-highschool #fhSchoolSearch{font-size:8px;padding:0 6px}
 }
+
+
+/* High School Mode identity — persistent, unmistakable mode indicator */
+body.exam-mode-highschool .fh-header-center{display:flex;align-items:center;justify-content:center;margin:0 auto;min-width:0}
+body.exam-mode-highschool .fh-mode-badge{
+  display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 13px;
+  border:1px solid #e1e3e6;border-radius:999px;background:#f7f8f9;color:#292c31;
+}
+body.exam-mode-highschool .fh-mode-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#596b87;box-shadow:0 0 0 3px #e8edf4}
+body.exam-mode-highschool .fh-mode-ja{font-size:12px;font-weight:850;letter-spacing:.04em;white-space:nowrap}
+body.exam-mode-highschool .fh-mode-en{padding-left:8px;border-left:1px solid #d9dce0;color:#858a92;font-size:8px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+body.exam-mode-highschool .fh-sidebar-mode{
+  display:flex;align-items:center;gap:10px;margin:0 2px 23px;padding:0 8px 16px;
+  border-bottom:1px solid var(--fh-line);
+}
+body.exam-mode-highschool .fh-sidebar-mode-mark{
+  display:grid;place-items:center;width:30px;height:30px;border-radius:9px;
+  background:#202226;color:#fff;font-size:14px;font-weight:850;
+}
+body.exam-mode-highschool .fh-sidebar-mode strong{display:block;color:#25272c;font-size:12px;font-weight:850;letter-spacing:.03em}
+body.exam-mode-highschool .fh-sidebar-mode small{display:block;margin-top:2px;color:#969aa1;font-size:8px;font-weight:800;letter-spacing:.13em}
+@media(max-width:680px){
+  body.exam-mode-highschool .fh-header{gap:8px}
+  body.exam-mode-highschool .fh-header-center{margin:0 auto}
+  body.exam-mode-highschool .fh-mode-badge{min-height:29px;padding:0 9px;gap:6px}
+  body.exam-mode-highschool .fh-mode-ja{font-size:11px}
+  body.exam-mode-highschool .fh-mode-en{display:none}
+}
+@media(max-width:400px){
+  body.exam-mode-highschool .fh-mode-badge{padding:0 7px}
+  body.exam-mode-highschool .fh-mode-dot{width:6px;height:6px;flex-basis:6px}
+  body.exam-mode-highschool .fh-mode-ja{font-size:10px}
+}
