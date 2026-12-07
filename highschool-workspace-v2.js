@@ -81,7 +81,7 @@
       '<span class="fh-brand-mark">f.</span><span class="fh-brand-name">folio<span>.exam</span></span></a>' +
       '<div class="fh-header-center"><span class="fh-header-caption">HIGH SCHOOL WORKSPACE</span></div>' +
       '<div class="fh-header-actions">' +
-      '<button class="fh-header-button" id="fhCommand" type="button">⌕ 機能検索</button>' +
+      '<button class="fh-header-button" id="fhCommand" type="button" aria-label="機能検索">⌕ <span>機能検索</span></button>' +
       '<button class="fh-header-button primary" id="fhSchoolSearch" type="button">高校を探す ↗</button>' +
       '<button class="fh-header-button logout" id="fhLogout" type="button">ログアウト</button></div>';
     header.querySelector('.fh-brand').addEventListener('click', e => {e.preventDefault();navigate('home');});
@@ -152,7 +152,14 @@
       section.append(heading,links);grid.appendChild(section);
     });
     more.setAttribute('aria-controls','fhMorePanel');
-    panel.append(title,hint,grid);document.body.appendChild(panel);
+    const panelFooter=document.createElement('div');panelFooter.className='fh-more-footer';
+    const logout=document.createElement('button');logout.type='button';logout.className='fh-more-logout';
+    logout.textContent='ログアウト';logout.addEventListener('click',()=>{
+      closeMore();
+      if(typeof window.logoutHighSchoolMode==='function')window.logoutHighSchoolMode();
+    });
+    panelFooter.appendChild(logout);
+    panel.append(title,hint,grid,panelFooter);document.body.appendChild(panel);
 
     const observer = new MutationObserver(() => {
       const active = document.querySelector('.page.active')?.id.replace('page-','');
