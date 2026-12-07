@@ -365,7 +365,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  const renderToken=(window.__folioSchoolSearchToken||0)+1;
  window.__folioSchoolSearchToken=renderToken;
  const rawQuery=(document.getElementById('schoolSearch')?.value||'').trim().toLowerCase();
- const queryTokens=rawQuery.split(/[\s　]+)/).map(normalizeSchoolQueryToken).filter(Boolean);
+ const queryTokens=rawQuery.split(/[\s　]+/).map(normalizeSchoolQueryToken).filter(Boolean);
  const q=rawQuery,type=document.getElementById('schoolFilter')?.value||'';
  const schoolCategory=document.getElementById('schoolCategoryFilter')?.value||'';
  const prefecture=document.getElementById('prefectureFilter')?.value||'';
