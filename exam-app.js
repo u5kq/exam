@@ -2344,7 +2344,7 @@ const kanagawaGuideHtml=isKanagawaPublic?'<section id="school-kanagawa-guide" cl
     title:'神奈川県公立高校 共通選抜',
     items:[
       {title:'神奈川県公立高等学校 入学試験問題集 2027年春受験用',publisher:'教英出版',years:'過去3年分',detail:'実際の問題用紙・解答用紙に近いプリント形式。全教科の解説を掲載し、購入者向けの付録・リスニング音声にも対応。',image:'https://kyoei-syuppan.net/_books_img/9784290198876.jpg',links:[['出版社の商品詳細','https://kyoei-syuppan.net/books-h/?isbn=978-4-290-19887-6']]},
-      {title:'神奈川県公立高校 2027年度版',publisher:'東京学参',years:'最近6年間＋DL版1年間',detail:'2021〜2026年度の5教科を中心に収録。詳しい解説、出題傾向分析、解答用紙・リスニング音声のダウンロードに対応。',links:[['出版社の商品詳細・購入','https://www.gakusan.co.jp/神奈川県公立高校-2027年度版/'],['学参ドットコムの商品情報','https://www.gakusan.com/home/info.php?code=0000010419557'],['楽天ブックス','https://books.rakuten.co.jp/rb/18596305/']]}
+      {title:'神奈川県公立高校 2027年度版',publisher:'東京学参',years:'最近6年間＋DL版1年間',detail:'2021〜2026年度の5教科を中心に収録。詳しい解説、出題傾向分析、解答用紙・リスニング音声のダウンロードに対応。',image:'https://shop.r10s.jp/book/cabinet/0527/9784814140527_1_4.jpg?composite-to=%2A%2C%2A%7C560%3A400&fitin=560%3A400',links:[['出版社の商品詳細・購入','https://www.gakusan.co.jp/神奈川県公立高校-2027年度版/'],['学参ドットコムの商品情報','https://www.gakusan.com/home/info.php?code=0000010419557'],['楽天ブックス','https://books.rakuten.co.jp/rb/18596305/']]}
     ],
     officialLinks:[['神奈川県教育委員会・無料公開問題／正答','https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/gakuryokukensa/mondai.html']]
   },
