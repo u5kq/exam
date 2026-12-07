@@ -1894,3 +1894,122 @@ body.exam-mode-highschool .fh-header-button{white-space:nowrap!important}
  body.exam-mode-highschool .fh-header-button.logout{display:none!important}
  body.exam-mode-highschool .fh-header-actions{gap:4px!important}
 }
+
+
+/* =========================================================
+   folio.exam — High School Mode motion system
+   Restrained, consistent transitions across the workspace.
+   ========================================================= */
+body.exam-mode-highschool{
+  --fh-motion-fast:140ms;
+  --fh-motion-base:210ms;
+  --fh-motion-slow:300ms;
+  --fh-motion-ease:cubic-bezier(.2,.75,.25,1);
+  --fh-motion-soft:cubic-bezier(.22,1,.36,1);
+}
+body.exam-mode-highschool :where(
+  button,a,input,select,textarea,
+  .fh-nav-link,.fh-mobile-link,.fh-header-button,
+  .panel,.card,.unified-result-card,.compare-option,
+  .compare-chip,.fh-mode-badge,.fh-more-panel,
+  .mobile-more-panel,.app-dialog,.command-modal
+){
+  transition:
+    color var(--fh-motion-base) var(--fh-motion-ease),
+    background-color var(--fh-motion-base) var(--fh-motion-ease),
+    border-color var(--fh-motion-base) var(--fh-motion-ease),
+    box-shadow var(--fh-motion-base) var(--fh-motion-ease),
+    opacity var(--fh-motion-base) var(--fh-motion-ease),
+    transform var(--fh-motion-base) var(--fh-motion-soft);
+}
+body.exam-mode-highschool :where(button,.fh-nav-link,.fh-mobile-link,.fh-header-button){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+body.exam-mode-highschool :where(button,.fh-nav-link,.fh-mobile-link,.fh-header-button):not(:disabled):active{
+  transform:scale(.975);
+  transition-duration:90ms;
+}
+body.exam-mode-highschool :where(button,a):focus-visible,
+body.exam-mode-highschool :where(input,select,textarea):focus-visible{
+  outline:2px solid rgba(93,111,139,.72);
+  outline-offset:3px;
+}
+body.exam-mode-highschool .fh-header{
+  transition:box-shadow var(--fh-motion-slow) var(--fh-motion-ease),
+             background-color var(--fh-motion-slow) var(--fh-motion-ease);
+}
+body.exam-mode-highschool .fh-brand-mark,
+body.exam-mode-highschool .fh-sidebar-mode-mark{
+  transition:transform var(--fh-motion-base) var(--fh-motion-soft),
+             background-color var(--fh-motion-base) var(--fh-motion-ease);
+}
+body.exam-mode-highschool .fh-brand:hover .fh-brand-mark{transform:rotate(-5deg) scale(1.045)}
+body.exam-mode-highschool .fh-nav-link,
+body.exam-mode-highschool .fh-mobile-link{
+  position:relative;
+  transition:color var(--fh-motion-base) var(--fh-motion-ease),
+             background-color var(--fh-motion-base) var(--fh-motion-ease),
+             box-shadow var(--fh-motion-base) var(--fh-motion-ease),
+             transform var(--fh-motion-fast) var(--fh-motion-soft);
+}
+body.exam-mode-highschool .fh-nav-link.active,
+body.exam-mode-highschool .fh-mobile-link.active{transition-duration:var(--fh-motion-slow)}
+body.exam-mode-highschool .fh-nav-icon,
+body.exam-mode-highschool .fh-mobile-link b{
+  transition:transform var(--fh-motion-base) var(--fh-motion-soft),
+             opacity var(--fh-motion-base) var(--fh-motion-ease);
+}
+body.exam-mode-highschool .fh-nav-link:hover .fh-nav-icon,
+body.exam-mode-highschool .fh-mobile-link:hover b{transform:translateY(-1px)}
+body.exam-mode-highschool .fh-mobile-nav{
+  transition:transform var(--fh-motion-slow) var(--fh-motion-soft),
+             box-shadow var(--fh-motion-slow) var(--fh-motion-ease);
+}
+body.exam-mode-highschool .page.active{animation:fh-page-enter 260ms var(--fh-motion-soft) both}
+@keyframes fh-page-enter{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body.exam-mode-highschool .page :where(.panel,.card,.unified-result-card,.compare-option){
+  transition:border-color var(--fh-motion-base) var(--fh-motion-ease),
+             box-shadow var(--fh-motion-base) var(--fh-motion-ease),
+             background-color var(--fh-motion-base) var(--fh-motion-ease),
+             transform var(--fh-motion-base) var(--fh-motion-soft);
+}
+body.exam-mode-highschool .page :where(.panel,.card,.unified-result-card,.compare-option):hover{border-color:#d8dce2}
+body.exam-mode-highschool .page :where(input,select,textarea){
+  transition:border-color var(--fh-motion-base) var(--fh-motion-ease),
+             box-shadow var(--fh-motion-base) var(--fh-motion-ease),
+             background-color var(--fh-motion-base) var(--fh-motion-ease);
+}
+body.exam-mode-highschool :where(.command-backdrop,.dialog-backdrop,.mobile-more-backdrop){
+  transition:opacity var(--fh-motion-slow) var(--fh-motion-ease),
+             visibility var(--fh-motion-slow) var(--fh-motion-ease);
+}
+body.exam-mode-highschool :where(.command-modal,.app-dialog,.mobile-more-panel){
+  transition:opacity var(--fh-motion-slow) var(--fh-motion-ease),
+             transform var(--fh-motion-slow) var(--fh-motion-soft),
+             visibility var(--fh-motion-slow) var(--fh-motion-ease);
+}
+body.exam-mode-highschool .fh-mode-badge{
+  transition:background-color var(--fh-motion-base) var(--fh-motion-ease),
+             border-color var(--fh-motion-base) var(--fh-motion-ease),
+             box-shadow var(--fh-motion-base) var(--fh-motion-ease);
+}
+@media(hover:hover) and (pointer:fine){
+  body.exam-mode-highschool .page :where(.panel,.card,.unified-result-card,.compare-option):hover{
+    transform:translateY(-2px);box-shadow:0 8px 22px rgba(24,30,39,.055);
+  }
+  body.exam-mode-highschool .fh-header-button:hover,
+  body.exam-mode-highschool .fh-nav-link:hover,
+  body.exam-mode-highschool .fh-mobile-link:hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.exam-mode-highschool *,
+  body.exam-mode-highschool *::before,
+  body.exam-mode-highschool *::after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important;
+  }
+}
