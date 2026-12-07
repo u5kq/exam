@@ -2036,3 +2036,17 @@ body.exam-mode-highschool :where(.fh-dialog,.app-dialog,.command-modal){border:1
 @media(prefers-reduced-motion:reduce){
  body.exam-mode-highschool .page.active{will-change:auto}
 }
+
+/* School detail — clear source coverage and status */
+body.exam-mode-highschool .school-source-status{border:1px solid #e5e7eb;border-radius:16px;background:#fff;padding:clamp(16px,2.5vw,24px);margin:18px 0}
+body.exam-mode-highschool .school-source-status h2{margin:4px 0 14px;font-size:18px;letter-spacing:-.02em}
+body.exam-mode-highschool .school-source-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.exam-mode-highschool .school-source-status-grid article{min-width:0;padding:13px;border:1px solid #eceef1;border-radius:12px;background:#fafafa}
+body.exam-mode-highschool .school-source-status-grid article span,
+body.exam-mode-highschool .school-source-status-grid article small{display:block;color:#737782;font-size:11px;line-height:1.6}
+body.exam-mode-highschool .school-source-status-grid article strong{display:block;margin:5px 0;color:#24262b;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+body.exam-mode-highschool .school-source-status-grid article small{overflow-wrap:anywhere}
+body.exam-mode-highschool .school-source-status .school-research-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+body.exam-mode-highschool .school-source-status .school-research-links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 11px;border:1px solid #e5e7eb;border-radius:9px;color:#333943;text-decoration:none;font-size:11px;font-weight:650}
+body.exam-mode-highschool .school-source-status .school-research-links a:hover{background:#f4f5f6;border-color:#cfd3d9}
+@media(max-width:640px){body.exam-mode-highschool .school-source-status-grid{grid-template-columns:1fr}body.exam-mode-highschool .school-source-status-grid article{padding:11px}}
