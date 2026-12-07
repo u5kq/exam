@@ -232,7 +232,7 @@ function showPage(name){
     if(rows)rows.innerHTML='<div class="notice" role="status" aria-live="polite">全国の高校データベースを読み込んでいます…</div>';
     if(count)count.textContent='高校データベースを準備しています…';
     await ensureSchoolCatalog();
-    if(window.__folioExamRenderToken===token&&target.classList.contains('active'))renderSchoolsAsync(true);
+    if(window.__folioExamRenderToken===token&&target.classList.contains('active'))await renderSchoolsAsync(true);
    }
    else if(name==='analysis')renderAnalysis();
    else if(name==='admission')renderAdmissionInputs();
