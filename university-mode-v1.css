@@ -31,3 +31,9 @@
 @media(max-width:760px){#folioUniversityPortal .tabs{top:56px}#folioUniversityPortal .hero{min-height:230px}#folioUniversityPortal .filters{gap:8px}#folioUniversityPortal .panel{border-radius:15px}}
 @media(max-width:480px){#folioUniversityPortal .top{height:56px;padding-inline:13px}#folioUniversityPortal .brand{font-size:16px}#folioUniversityPortal .brand i{display:none}#folioUniversityPortal .back{min-height:40px;padding:8px 11px}#folioUniversityPortal .wrap{width:calc(100% - 22px);padding-top:16px}#folioUniversityPortal .hero{border-radius:16px;min-height:220px;padding:24px 20px}#folioUniversityPortal .hero p{font-size:12px}#folioUniversityPortal .tabs{margin-inline:-2px}#folioUniversityPortal .tab{padding:9px 12px;font-size:10px}#folioUniversityPortal .filters{grid-template-columns:1fr 1fr}#folioUniversityPortal .filters .wide{grid-column:1/-1}#folioUniversityPortal .actions{flex-wrap:wrap}#folioUniversityPortal .actions button{min-width:0}#folioUniversityPortal .score input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#folioUniversityPortal{animation:none;opacity:1}#folioUniversityPortal .detail-card{animation:none}}
+
+/* Public beta status label */
+#folioUniversityPortal .hero-status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:17px;padding:7px 11px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;position:relative;z-index:1}
+#folioUniversityPortal .hero-status small{font-size:8px;letter-spacing:1.1px;color:#d1c5e0;font-weight:700;border-left:1px solid #ffffff45;padding-left:8px}
+#folioUniversityPortal .status-dot{width:7px;height:7px;border-radius:50%;background:#c8b7e2;box-shadow:0 0 0 3px #c8b7e225}
+@media(max-width:480px){#folioUniversityPortal .hero-status{margin-bottom:13px;padding:6px 9px}}
