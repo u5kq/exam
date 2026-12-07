@@ -247,7 +247,13 @@ function showPage(name){
    if(message){message.hidden=false;message.textContent='この画面の表示中にエラーが発生しました。ほかの機能は引き続き利用できます。'}
    if(name==='schools'){
     const rows=document.getElementById('schoolRows');
-    if(rows)rows.innerHTML='<div class="notice" role="alert"><strong>高校データベースを表示できませんでした。</strong><p>読み込み処理でエラーが発生しました。再読み込み後も続く場合は、運営側で修正が必要です。</p></div>';
+    if(rows)rows.innerHTML='<div class="notice" role="alert"><strong>高校データベースを表示できませんでした。</strong><p>読み込み処理でエラーが発生しました。通信状態を確認して再試行してください。</p><button type="button" class="btn light" onclick="renderSchools()">もう一度読み込む</button></div>';
+   }
+   if(name==='compare'){
+    const status=document.getElementById('compareResultMeta');
+    const box=document.getElementById('compareChecks');
+    if(status)status.textContent='高校データを読み込めませんでした';
+    if(box)box.innerHTML='<div class="notice" role="alert"><strong>高校データを取得できませんでした。</strong><p>通信状態を確認して、もう一度読み込んでください。</p><button type="button" class="btn light" onclick="showPage(\'compare\')">再読み込み</button></div>';
    }
   }
  },20);
