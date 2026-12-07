@@ -1,8 +1,8 @@
 {
   "prefecture": "神奈川県",
-  "scope": "小学校受験の募集・選考対象として受験情報サイトに掲載されている学校の初期リスト。公立一般校は含めない。",
-  "school_count": 23,
-  "updated_at": "2026-12-06",
+  "scope": "全国の私立・国立小学校のうち、小学校受験対象として公開一覧に掲載されている学校を対象に段階的に収録。現行の学校別詳細データは神奈川県を先行拡張中。公立一般校は含めない。",
+  "school_count": 32,
+  "updated_at": "2026-12-07",
   "verification_policy": "学校公式の当該年度募集要項で入学者選考の実施を確認してから「公式確認済み」に変更する。集約サイト掲載のみの場合は確認中と表示する。",
   "sources": [
     {
@@ -16,6 +16,11 @@
     {
       "name": "インターエデュ 2027年度一都三県私立小学校一覧",
       "url": "https://www.inter-edu.com/special/ps-list/"
+    },
+    {
+      "name": "お受験.jp 全国の私立・国立小学校一覧（321校掲載）",
+      "url": "https://ojyuken.jp/schools",
+      "checked_at": "2026-12-07"
     }
   ],
   "schools": [
@@ -573,6 +578,213 @@
       "tuition": null,
       "crest_url": "https://fujisawa.es.nihon-u.ac.jp/wp/wp-content/themes/fujisawa/assets/imgs/about/schoolbadge/img1.webp",
       "crest_source_url": "https://fujisawa.es.nihon-u.ac.jp/about/schoolbadge"
+    },
+    {
+      "record_key": "kanagawa-24",
+      "name": "横浜三育小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市旭区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-25",
+      "name": "聖ヨゼフ学園小学校",
+      "prefecture": "神奈川県",
+      "city": "横浜市鶴見区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-26",
+      "name": "平和学園小学校",
+      "prefecture": "神奈川県",
+      "city": "茅ヶ崎市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-27",
+      "name": "七沢希望の丘初等学校",
+      "prefecture": "神奈川県",
+      "city": "厚木市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-28",
+      "name": "聖マリア小学校",
+      "prefecture": "神奈川県",
+      "city": "逗子市",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-29",
+      "name": "大西学園小学校",
+      "prefecture": "神奈川県",
+      "city": "川崎市中原区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-30",
+      "name": "シュタイナー学園初等部",
+      "prefecture": "神奈川県",
+      "city": "相模原市緑区",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-31",
+      "name": "恵明学園小学校",
+      "prefecture": "神奈川県",
+      "city": "足柄下郡箱根町",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
+    },
+    {
+      "record_key": "kanagawa-32",
+      "name": "聖ステパノ学園小学校",
+      "prefecture": "神奈川県",
+      "city": "中郡大磯町",
+      "ownership": "私立",
+      "gender": "共学",
+      "type": "小学校受験対象候補",
+      "admissions_status": "全国受験校一覧に掲載。2027年度の学校公式募集要項との照合が必要",
+      "verification": "aggregated-list",
+      "source_refs": [
+        "https://ojyuken.jp/schools",
+        "https://nichishishoren.com/member.html"
+      ],
+      "official_url": null,
+      "admissions_year": 2027,
+      "recruitment": null,
+      "application_period": null,
+      "exam_date": null,
+      "selection_method": null,
+      "exam_fee": null,
+      "tuition": null
     }
   ],
   "verified_count": 4,
