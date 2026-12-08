@@ -1447,3 +1447,23 @@
 .faculty-department-type-badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#eef1f4;color:#39434d;font-size:11px;font-weight:700;line-height:1.4}
 .faculty-department-type-description{margin:9px 0 0!important;color:var(--muted,#666);font-size:13px;line-height:1.75}
 @media(max-width:640px){.faculty-department-type-list{grid-template-columns:1fr;gap:9px}.faculty-department-type-item{padding:13px!important}.faculty-department-type-head strong{font-size:14px}}
+
+/* VER.7.8 UNIVERSITY EXPERIENCE — learning landscape */
+.uni-learning-map{margin-top:18px;padding:19px;border:1px solid var(--line,#e5e7eb);border-radius:17px;background:linear-gradient(145deg,#fbfbfc,#f4f5f7)}
+.uni-learning-map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.uni-learning-map-head h4{margin:5px 0 0;font-size:17px;letter-spacing:-.35px}
+.uni-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.uni-learning-tile{min-width:0;padding:13px;border:1px solid #e5e6e9;border-radius:12px;background:#fff}
+.uni-learning-tile-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.uni-learning-count{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#202124;color:#fff;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.uni-learning-tile-head b{font-size:12px;line-height:1.5}
+.uni-learning-names{display:flex;flex-wrap:wrap;gap:6px}
+.uni-learning-chip{padding:5px 8px;border:1px solid #e9eaec;border-radius:7px;background:#f8f8f9;color:#42454b;font-size:10px;line-height:1.4}
+.uni-learning-departments{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding-top:9px;border-top:1px solid #eee}
+.uni-learning-subtitle{flex-basis:100%;font-size:9px;font-weight:800;letter-spacing:.5px;color:#777c84}
+.uni-learning-department{font-size:9px;color:#555b64;background:#f0f1f3;border-radius:6px;padding:4px 6px;line-height:1.45}
+.uni-learning-foot{margin:11px 0 0;color:#777c84;font-size:10px;line-height:1.7}
+.uni-discovery-video-panel{overflow:hidden}
+.uni-discovery-video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#111}
+@media(max-width:640px){.uni-learning-map{padding:14px;border-radius:14px}.uni-learning-map-head h4{font-size:15px}.uni-learning-grid{grid-template-columns:1fr;gap:8px}.uni-learning-tile{padding:12px}.uni-learning-chip{font-size:10px}.uni-discovery-video{border-radius:9px}}
+@media(prefers-reduced-motion:reduce){.uni-learning-tile{transition:none!important}}
