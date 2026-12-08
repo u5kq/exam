@@ -240,6 +240,90 @@ const identityFooter=el('div','uni-identity-notice');
 identityFooter.append(el('b','','掲載・公開状況について'),el('p','','創設者の写真や公式動画、校歌の音源は、大学によって公開状況・利用条件が異なります。校歌の歌詞や音源は著作権等に配慮し、ページ内へ無断転載せず、大学が公開する公式ページへのリンクで案内します。学長・総長の氏名や任期は更新されるため、最新の公式情報を参照してください。'));
 identity.append(identityFooter);
 c.append(identity);
+
+const storyProfiles={
+"明治大学":{
+ founder:"岸本辰雄・宮城浩蔵・矢代操",
+ founderNote:"1881年、明治法律学校を創立した3人",
+ founderImage:"https://www.meiji.ac.jp/koho/information/history/6t5h7p000000mgnz-img/ph_meiji.jpg",
+ founderImageAlt:"明治大学の創立者・岸本辰雄、宮城浩蔵、矢代操の肖像写真",
+ founderSource:"https://www.meiji.ac.jp/koho/information/history/index.html",
+ about:"https://www.meiji.ac.jp/koho/about/index.html",
+ leader:"https://www.meiji.ac.jp/gakucho/profile/ueno_masao.html",
+ song:"https://www.meiji.ac.jp/koho/about/meiji/index.html",
+ video:"https://www.meiji.ac.jp/koho/about/meiji/index.html",
+ description:"創立者3人による明治法律学校の創立から続く歴史、建学の精神、校歌、学長室の情報を公式サイトで確認できます。"
+},
+"東洋大学":{
+ founder:"井上円了",
+ founderNote:"1887年、哲学館を創立",
+ founderImage:"https://www.toyo.ac.jp/assets/about/enryo02-1.jpg",
+ founderImageAlt:"東洋大学創立者・井上円了の肖像写真",
+ founderSource:"https://www.toyo.ac.jp/about/founder/about/",
+ about:"https://www.toyo.ac.jp/about/introducing/",
+ leader:"https://www.toyo.ac.jp/about/president_vicepresidents/president_message/",
+ song:"https://www.toyo.ac.jp/about/introducing/",
+ video:"https://www.toyo.ac.jp/about/founder/about/",
+ description:"哲学館の創立者・井上円了の思想と、建学の精神「諸学の基礎は哲学にあり」などを公式資料で紹介しています。"
+},
+"立教大学":{
+ founder:"ウィリアムズ主教",
+ founderNote:"1874年に築地で立教学校を創設",
+ founderSource:"https://www.rikkyo.ac.jp/about/introduction/",
+ about:"https://www.rikkyo.ac.jp/about/introduction/",
+ leader:"https://www.rikkyo.ac.jp/about/",
+ song:"https://www.rikkyo.ac.jp/about/introduction/",
+ video:"https://www.rikkyo.ac.jp/about/introduction/movie/",
+ videoId:"0CbiCGVqx-k",
+ description:"創立者と建学の精神、校歌・応援歌、大学紹介やキャンパス紹介の公式動画をまとめて確認できます。"
+},
+"日本大学":{
+ founder:"山田顕義",
+ founderNote:"1889年、日本法律学校を創立",
+ about:"https://www.nihon-u.ac.jp/about/",
+ leader:"https://www.nihon-u.ac.jp/about/message/",
+ song:"https://www.nihon-u.ac.jp/about/",
+ description:"学祖・山田顕義の志を受け継ぐ大学の沿革、理事長・学長メッセージなどを公式サイトで確認できます。"
+}
+};
+const story=storyProfiles[x[0]];
+const mediaSection=el('section','uni-detail-section uni-official-media');
+mediaSection.append(el('div','eyebrow','OFFICIAL STORY & MEDIA'),el('h3','','大学の歴史・人物・公式メディア'));
+if(story){
+ const intro=el('p','uni-identity-intro',story.description);mediaSection.append(intro);
+ const featureGrid=el('div','uni-story-feature-grid');
+ if(story.founderImage){
+  const figure=el('figure','uni-founder-figure');
+  const img=el('img','uni-founder-image');img.src=story.founderImage;img.alt=story.founderImageAlt||story.founder;img.loading='lazy';img.referrerPolicy='strict-origin-when-cross-origin';
+  img.onerror=()=>{figure.classList.add('uni-image-unavailable');img.remove();figure.append(el('div','uni-image-fallback','公式写真を読み込めませんでした'))};
+  figure.append(img,el('figcaption','',story.founder+' · '+story.founderNote));
+  const source=el('a','uni-media-source','写真・人物紹介の公式出典 ↗');source.href=story.founderSource;source.target='_blank';source.rel='noopener noreferrer';figure.append(source);featureGrid.append(figure);
+ }else{
+  const founder=el('article','uni-story-text-card');founder.append(el('span','eyebrow','FOUNDER'),el('h4','',story.founder),el('p','',story.founderNote));const a=el('a','uni-media-source','創立者・歴史の公式資料 ↗');a.href=story.founderSource||story.about;a.target='_blank';a.rel='noopener noreferrer';founder.append(a);featureGrid.append(founder);
+ }
+ if(story.videoId){
+  const video=el('div','uni-official-video');
+  const iframe=el('iframe','uni-video-frame');iframe.src='https://www.youtube-nocookie.com/embed/'+story.videoId;iframe.title=x[0]+' 公式大学紹介動画';iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;
+  video.append(iframe);const caption=el('div','uni-video-caption');caption.append(el('b','', '大学紹介・キャンパス動画'),el('a','uni-media-source','公式動画一覧・出典 ↗'));caption.querySelector('a').href=story.video;caption.querySelector('a').target='_blank';caption.querySelector('a').rel='noopener noreferrer';video.append(caption);featureGrid.append(video);
+ }else{
+  const video=el('article','uni-story-text-card');video.append(el('span','eyebrow','OFFICIAL VIDEO'),el('h4','','大学紹介・歴史映像'),el('p','','大学公式サイトで公開されている動画・映像コンテンツを確認できます。'));const a=el('a','uni-media-source','公式動画・紹介ページ ↗');a.href=story.video||story.about;a.target='_blank';a.rel='noopener noreferrer';video.append(a);featureGrid.append(video);
+ }
+ mediaSection.append(featureGrid);
+ const resources=el('div','uni-official-resource-grid');
+ [['大学の理念・沿革',story.about],['学長・総長紹介',story.leader],['校歌・大学歌',story.song],['公式動画',story.video||story.about]].forEach(([label,url])=>{if(!url)return;const a=el('a','uni-official-resource');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',label+' ↗'),el('span','','大学公式サイトで確認'));resources.append(a)});
+ mediaSection.append(resources);
+}else{
+ mediaSection.append(el('p','uni-identity-intro','この大学の創立者・学長・校歌・動画などの公式資料は、現在個別確認中です。未確認の写真や動画を推測で表示せず、公式資料の確認後に順次追加します。'));
+ const searchLinks=[
+ ['創立者・沿革','創立者・創立の経緯・歴史',officialSearch('創立者 創立の経緯 沿革')],
+ ['学長・総長','現職の学長・総長のプロフィール',officialSearch('学長 総長 プロフィール')],
+ ['校歌・大学歌','校歌・大学歌・音源',officialSearch('校歌 大学歌')],
+ ['大学公式動画','大学紹介・キャンパス動画',officialSearch('大学紹介 動画')]
+ ];
+ const resources=el('div','uni-official-resource-grid');searchLinks.forEach(([label,desc,url])=>{const a=el('a','uni-official-resource');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',label+' ↗'),el('span','',desc));resources.append(a)});mediaSection.append(resources);
+}
+mediaSection.append(el('p','uni-data-note','写真・映像・音源は大学公式の公開資料を優先しています。画像の権利・利用条件は各大学の案内に従い、校歌の歌詞や音源は無断転載しません。学長等の役職・氏名は変更されるため、掲載情報の基準日と公式ページを必ず確認してください。'));
+c.append(mediaSection);
 const data=F[x[0]],section=el('section','uni-detail-section faculty-section');const head=el('div','faculty-section-head');head.append(el('div','eyebrow','FACULTY DIRECTORY'),el('h3','',data?'学部・学群・学院から、学びを探す':'学部情報を準備中'));section.append(head,el('p','muted',data?'掲載組織を選択すると、分野・公式情報・自分用メモを確認できます。':'この大学の学部一覧は現在準備中です。大学公式サイトで最新の学部・学科情報をご確認ください。'));
 if(data){const grid=el('div','faculty-grid');data.items.forEach(([n,field],i)=>{const card=el('article','faculty-card v3-faculty-card');card.append(el('span','faculty-index',String(i+1).padStart(2,'0')),el('span','faculty-field',field),el('b','',n),el('span','faculty-open','学部詳細へ　↗'));const b=el('button','faculty-hit','');b.type='button';b.setAttribute('aria-label',x[0]+' '+n+'の詳細を開く');b.dataset.faculty=n;b.dataset.university=x[0];card.append(b);grid.append(card)});section.append(grid)}c.append(section);
 const books=el('section','uni-detail-section uni-redbook-section');books.append(el('div','eyebrow','PAST EXAM / RED BOOK'),el('h3','','赤本・大学入試の過去問'),el('p','uni-redbook-intro','大学名で刊行状況・対象学部・収載年度を確認できます。掲載・販売状況は学部や方式によって異なるため、購入前に必ず書籍詳細を確認してください。'));
