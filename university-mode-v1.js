@@ -177,7 +177,7 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.0 COMPLETE UI REFINEMENT</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.1 UNIVERSITY DISCOVERY</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
@@ -432,6 +432,54 @@ const storyProfiles={
 }
 };
 const story=storyProfiles[x[0]];
+/* VER.6.1 — rich in-page university discovery */
+const discovery=el('div','uni-discovery-story');
+const discoveryHead=el('div','uni-discovery-heading');
+discoveryHead.append(el('span','eyebrow','DISCOVER THIS UNIVERSITY'),el('h4','','この大学の歩み・人物・魅力'));
+discovery.append(discoveryHead);
+const discoveryGrid=el('div','uni-discovery-grid');
+if(story){
+ const storyCard=el('article','uni-discovery-copy');
+ storyCard.append(el('span','uni-discovery-label','HISTORY & PHILOSOPHY'),el('h5','',story.founder||'大学の成り立ち'));
+ storyCard.append(el('p','',story.description||'大学の歴史や教育理念を公式資料から確認できます。'));
+ if(story.founderNote)storyCard.append(el('p','uni-discovery-detail',story.founderNote));
+ const source=el('a','uni-discovery-source','創立者・沿革の公式資料を読む ↗');source.href=story.founderSource||story.about||x[4];source.target='_blank';source.rel='noopener noreferrer';storyCard.append(source);
+ discoveryGrid.append(storyCard);
+ if(story.founderImage){
+  const figure=el('figure','uni-discovery-figure');
+  const img=el('img','uni-discovery-image');img.src=story.founderImage;img.alt=story.founderImageAlt||story.founder||x[0]+'の歴史資料';img.loading='lazy';img.referrerPolicy='strict-origin-when-cross-origin';
+  img.onerror=()=>{figure.classList.add('is-unavailable');img.remove();figure.append(el('div','uni-discovery-image-fallback','公式画像を読み込めませんでした'))};
+  figure.append(img,el('figcaption','',story.founder+' · '+(story.founderNote||'大学の歴史資料')));
+  const credit=el('a','uni-discovery-source','画像・情報の公式出典 ↗');credit.href=story.founderSource||story.about||x[4];credit.target='_blank';credit.rel='noopener noreferrer';figure.append(credit);discoveryGrid.append(figure);
+ }
+}else{
+ const storyCard=el('article','uni-discovery-copy');
+ storyCard.append(el('span','uni-discovery-label','UNIVERSITY STORY'),el('h5','',x[0]+'の歴史と教育'));
+ storyCard.append(el('p','','大学の成り立ち、建学の精神、教育方針、学長メッセージ、校歌、キャンパスの特色を公式資料から確認できます。個別に確認できていない人物名・年号・映像は推測で掲載していません。'));
+ const source=el('a','uni-discovery-source','大学公式サイトを見る ↗');source.href=x[4];source.target='_blank';source.rel='noopener noreferrer';storyCard.append(source);discoveryGrid.append(storyCard);
+}
+discovery.append(discoveryGrid);
+if(story&&story.videoId){
+ const videoPanel=el('section','uni-discovery-video-panel');
+ videoPanel.append(el('span','uni-discovery-label','OFFICIAL YOUTUBE'),el('h5','','大学公式動画をこのページで見る'));
+ const frame=el('iframe','uni-discovery-video');
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(story.videoId);
+ frame.title=x[0]+'の公式紹介動画';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;
+ videoPanel.append(frame);
+ const videoSource=el('a','uni-discovery-source','YouTubeで公式動画を開く ↗');videoSource.href=story.video||('https://www.youtube.com/watch?v='+encodeURIComponent(story.videoId));videoSource.target='_blank';videoSource.rel='noopener noreferrer';videoPanel.append(videoSource);
+ discovery.append(videoPanel);
+}else{
+ const videoPanel=el('section','uni-discovery-video-panel uni-discovery-video-empty');
+ videoPanel.append(el('span','uni-discovery-label','OFFICIAL VIDEO'),el('h5','','大学紹介・キャンパス動画'));
+ videoPanel.append(el('p','','動画IDと公式チャンネルを確認できた大学から、YouTube動画をこのページ内に埋め込みます。未確認の動画は誤掲載を避けるため、現時点では表示していません。'));
+ const videoSource=el('a','uni-discovery-source','大学公式動画を探す ↗');videoSource.href=story?.video||('https://www.youtube.com/results?search_query='+encodeURIComponent(x[0]+' 公式 大学紹介'));videoSource.target='_blank';videoSource.rel='noopener noreferrer';videoPanel.append(videoSource);discovery.append(videoPanel);
+}
+const discoveryLinks=el('div','uni-discovery-links');
+[['建学の精神・教育理念',story?.about||x[4]],['学長・総長メッセージ',story?.leader||x[4]],['校歌・大学歌',story?.song||x[4]],['大学公式動画',story?.video||('https://www.youtube.com/results?search_query='+encodeURIComponent(x[0]+' 公式 大学紹介'))]].forEach(([label,url])=>{const a=el('a','uni-discovery-link');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';discoveryLinks.append(a)});
+discovery.append(discoveryLinks);
+identity.append(discovery);
+
 const mediaSection=el('section','uni-detail-section uni-official-media');mediaSection.id='udetail-media';
 mediaSection.append(el('div','eyebrow','OFFICIAL STORY & MEDIA'),el('h3','','大学の歴史・人物・公式メディア'));
 if(story){
