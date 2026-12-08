@@ -177,7 +177,7 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.2 COMPLETE 38 UNIVERSITY DATA</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.3 UNIVERSITY DATA EXPANSION</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
@@ -250,7 +250,7 @@ const quick=el('div','uni-official-links');[['学部・学科','academics'],['�
 const sourceLinks=el('div','uni-official-links');
 [['大学公式サイト',x[4]],['学部・学科の公式情報',F[x[0]]?.url||x[4]],['入試・募集要項',profile.admission||x[4]],['大学ポートレート','https://jpcup.niad.ac.jp/']].forEach(([label,url])=>{const a=el('a','uni-source-link',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';sourceLinks.append(a)});
 summary.append(el('div','uni-source-heading','公式情報・掲載データの確認先'),sourceLinks);
-summary.append(el('p','uni-data-note','38校すべてに大学基本情報・学部／学群等の一覧・大学公式サイト・学部案内へのリンクを連携済みです。この大学には'+(F[x[0]]?F[x[0]].items.length+'組織を登録しています':'学部一覧の個別登録は準備中です')+'。ただし、学科・専攻・コースの全件、学部別キャンパス配置、年度別の学費・偏差値・進路統計まで全校分が検証済みという意味ではありません。確認できない数値や組織名は推測で補わず、大学公式の最新資料を確認する設計です。入試科目・配点・学費・日程は年度で変わるため、出願前に必ず最新の募集要項をご確認ください。'));const quality=el('section','uni-detail-section uni-data-quality');quality.id='udetail-quality';quality.append(el('div','eyebrow','DATA COVERAGE / SOURCE GUIDE'),el('h3','','掲載データと確認先'));const qgrid=el('div','uni-data-quality-grid');[['大学基本情報','設置区分・所在地・公式サイト',x[4]],['学部・学群等',F[x[0]]?'掲載 '+F[x[0]].items.length+' 組織':'個別一覧は準備中',F[x[0]]?.url||x[4]],['入試・募集要項','募集区分・科目・配点・日程',profile.admission||x[4]],['難易度の目安','2027年度・予備校公表資料','https://www.keinet.ne.jp/exam/ranking/'],['教育・学費・進路','大学ポートレートの公開情報','https://jpcup.niad.ac.jp/']].forEach(([a,b,url])=>{const card=el('a','uni-data-quality-card');card.href=url;card.target='_blank';card.rel='noopener noreferrer';card.append(el('b','',a+' ↗'),el('span','',b));qgrid.append(card)});quality.append(qgrid,el('p','uni-data-note','掲載している学部等の一覧は、学科・専攻・コースを含む全組織の完全な一覧とは限りません。偏差値・共通テスト得点率は大学公式値ではなく、掲載元・年度・方式により異なります。最新の募集要項と大学公式ページを最優先で確認してください。'));c.append(summary,quality);
+summary.append(el('p','uni-data-note','38校すべてに大学基本情報・学部／学群等の一覧・大学公式サイト・学部案内へのリンクを連携済みです。この大学には'+(F[x[0]]?F[x[0]].items.length+'組織を登録しています':'学部一覧の個別登録は準備中です')+'。ただし、学科・専攻・コースの全件、学部別キャンパス配置、年度別の学費・偏差値・進路統計まで全校分が検証済みという意味ではありません。確認できない数値や組織名は推測で補わず、大学公式の最新資料を確認する設計です。入試科目・配点・学費・日程は年度で変わるため、出願前に必ず最新の募集要項をご確認ください。'));const quality=el('section','uni-detail-section uni-data-quality');quality.id='udetail-quality';quality.append(el('div','eyebrow','DATA COVERAGE / SOURCE GUIDE'),el('h3','','掲載データと確認先'));const qgrid=el('div','uni-data-quality-grid');[['大学基本情報','設置区分・所在地・公式サイト',x[4]],['学部・学群・学院',F[x[0]]?'掲載 '+F[x[0]].items.length+' 組織':'個別一覧は準備中',F[x[0]]?.url||x[4]],['学科・専攻・コース','公式の組織一覧・専攻案内',UNIVERSITY_DATA_INDEX[x[0]]?.sources.departments||x[4]],['2027年度入試','募集区分・科目・配点・日程',UNIVERSITY_DATA_INDEX[x[0]]?.sources.admissions||x[4]],['2027年度学費・奨学金','学部別の授業料・納付金・支援制度',UNIVERSITY_DATA_INDEX[x[0]]?.sources.tuition||x[4]],['学部別キャンパス','所在地・学年別配置',UNIVERSITY_DATA_INDEX[x[0]]?.sources.campus||x[4]],['偏差値・難易度','予備校公表の年度別資料','https://www.keinet.ne.jp/exam/ranking/'],['進路・就職','大学・学部別の公開情報',UNIVERSITY_DATA_INDEX[x[0]]?.sources.career||'https://jpcup.niad.ac.jp/'],['学部別過去問','大学公式の公開問題・入試案内',UNIVERSITY_DATA_INDEX[x[0]]?.sources.pastQuestions||x[4]],['教育情報・学修成果','大学ポートレートの公開情報','https://jpcup.niad.ac.jp/']].forEach(([a,b,url])=>{const card=el('a','uni-data-quality-card');card.href=url;card.target='_blank';card.rel='noopener noreferrer';card.append(el('b','',a+' ↗'),el('span','',b));qgrid.append(card)});quality.append(qgrid,el('p','uni-data-note','学部・学群・学院の一覧と、学科・専攻・コース、学部別キャンパス、2027年度学費・奨学金、入試科目・配点、進路・就職、過去問は別々に確認が必要です。未検証項目を登録済みと表示せず、大学公式ページまたは公的情報への調査入口を設けています。偏差値は大学公式値ではなく、掲載元・年度・方式により異なる目安です。'));c.append(summary,quality);
 
 const guide=el('section','uni-detail-section uni-written-guide');guide.id='udetail-guide';
 guide.append(el('div','eyebrow','UNIVERSITY GUIDE / READ THE PROFILE'),el('h3','','この大学を文章で知る'));
@@ -460,6 +460,34 @@ D.forEach(row=>{
   careerSourceStatus:existing.career?"career-source-registered":"official-career-data-required"
  };
 });
+D.forEach(row=>{
+ const name=row[0],entry=UNIVERSITY_DATA_INDEX[name],profile=PROFILE[name]||{};
+ let host='';try{host=new URL(row[4]).hostname.replace(/^www\\./,'')}catch(e){}
+ const onSite=(terms)=>facultySearchUrl('site:'+host+' '+name+' '+terms);
+ entry.sources={
+  academics:entry.academics,
+  admissions:profile.admission||row[4],
+  campus:onSite('キャンパス 学部 所在地'),
+  tuition:onSite('2027年度 学費 授業料 奨学金'),
+  career:onSite('進路 就職状況 学部別'),
+  departments:onSite('学科 専攻 コース 学部'),
+  pastQuestions:onSite('入試問題 過去問 学部'),
+  history:storyProfiles[name]?.founderSource||storyProfiles[name]?.about||row[4],
+  portrait:'https://jpcup.niad.ac.jp/',
+  deviation:'https://www.keinet.ne.jp/exam/ranking/'
+ };
+ entry.coverage={
+  facultyDirectory:'registered',
+  departments:'not-verified',
+  campusByFaculty:(name in {明治大学:1,青山学院大学:1,立教大学:1,中央大学:1,法政大学:1})?'partial':'not-verified',
+  tuition2027:profile.tuition?'source-linked':'not-verified',
+  admission2027:profile.admission?'official-page-linked':'official-page-required',
+  deviation2027:'external-reference-required',
+  careerByFaculty:'not-verified',
+  pastQuestionsByFaculty:'not-verified',
+  history:storyProfiles[name]?.founderNote?'partially-registered':'official-source-linked'
+ };
+});
 Object.keys(UNIVERSITY_DATA_INDEX).forEach(name=>{
  if(!storyProfiles[name]){
   storyProfiles[name]={
@@ -473,6 +501,15 @@ Object.keys(UNIVERSITY_DATA_INDEX).forEach(name=>{
 });
 const story=storyProfiles[x[0]];
 /* VER.6.1 — rich in-page university discovery */
+/* Source-backed 2027 reference links: verified official publication pages */
+if(x[0]==='明治大学'){
+ PROFILE[x[0]].tuition='https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf';
+ PROFILE[x[0]].tuitionNote='2027年度一般選抜要項・学費等一覧（大学公式PDF）';
+}
+if(x[0]==='日本大学'){
+ PROFILE[x[0]].academics2027='https://www.nihon-u.ac.jp/admission_info/guideline/digital_pamphlet/';
+ PROFILE[x[0]].academics2027Note='2027年度各学部デジタルパンフレット（大学公式）';
+}
 const discovery=el('div','uni-discovery-story');
 const discoveryHead=el('div','uni-discovery-heading');
 discoveryHead.append(el('span','eyebrow','DISCOVER THIS UNIVERSITY'),el('h4','','この大学の歩み・人物・魅力'));
@@ -685,7 +722,17 @@ const learning=facultyLearning(university,name,item[1]);
 const campus=facultyCampus(university,name);
 const hero=el('div','faculty-summary-v41');hero.append(el('span','eyebrow','FIELD OVERVIEW'),el('p','',learning.study));c.append(hero);
 const info=el('div','faculty-info-grid faculty-info-grid-v41');
-[['学びの分野',item[1]],['主なキャンパス',campus],['学科・専攻・コース','学科・専攻の最新一覧は大学公式ページで確認'],['授業・研究のイメージ','講義・演習・実験・実習・ゼミなど。具体的な構成は学科・年度により異なる'],['卒業後の進路の例',learning.career],['入試・募集要項','選抜方式・科目・配点・日程は入試年度の公式要項を確認']].forEach(([a,b])=>{const cell=el('div','faculty-info');cell.append(el('span','eyebrow',a),el('p','',b));info.append(cell)});c.append(info);
+[['学びの分野',item[1]],['主なキャンパス',campus],['学科・専攻・コース',Array.isArray(item[2])&&item[2].length?item[2].join('・'):'学科・専攻・コースの個別データは未登録。公式学部案内で確認してください'],['授業・研究のイメージ','講義・演習・実験・実習・ゼミなど。具体的な構成は学科・年度により異なる'],['卒業後の進路の例',learning.career],['入試・募集要項','選抜方式・科目・配点・日程は入試年度の公式要項を確認']].forEach(([a,b])=>{const cell=el('div','faculty-info');cell.append(el('span','eyebrow',a),el('p','',b));info.append(cell)});c.append(info);
+const subunits=Array.isArray(item[2])?item[2]:[];
+const departmentSection=el('section','faculty-next-v41 faculty-department-catalog');
+departmentSection.append(el('span','eyebrow','DEPARTMENTS / MAJORS / COURSES'),el('h3','','学科・専攻・コース'));
+if(subunits.length){
+ const list=el('ul','');subunits.forEach(v=>list.append(el('li','',typeof v==='string'?v:(v.name||''))));departmentSection.append(list);
+}else{
+ departmentSection.append(el('p','faculty-exam-intro','この学部の学科・専攻・コースは、まだ個別の検証済みデータとして登録されていません。名称や組織改編を誤掲載しないため、大学公式の最新学部案内を一次資料として確認してください。'));
+}
+const deptLink=el('a','faculty-official-primary','公式の学科・専攻・コース案内を確認 ↗');deptLink.href=data.url;deptLink.target='_blank';deptLink.rel='noopener noreferrer';departmentSection.append(deptLink);
+c.append(departmentSection);
 const examSection=el('section','faculty-next-v41 faculty-exam-v49');
 examSection.append(el('span','eyebrow','FACULTY ADMISSIONS DATA'),el('h3','','学部別の偏差値・過去問'));
 examSection.append(el('p','faculty-exam-intro','学部・学科・入試方式ごとに確認できる情報へ直接アクセスできます。偏差値は大学公式の数値ではなく、予備校・模試会社が年度や方式ごとに公表する目安です。'));
