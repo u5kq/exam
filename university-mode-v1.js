@@ -11,7 +11,7 @@ const K={fav:'folio.univ.fav.v1',cmp:'folio.univ.compare.v1',score:'folio.univ.s
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},readObj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let root=null,tab='home',q='',pref='all',kind='all';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
-const btn=(label,attr)=>{const b=el('button','action',label);Object.entries(attr).forEach(([k,v])=>b.dataset[k]=v);return b};
+const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
 root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.3.0 PREVIEW</i></div><button class="back" data-back>← モード選択</button></header>
