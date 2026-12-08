@@ -15,7 +15,7 @@ const MEDIA={
 
 const CAMPUS_MEDIA={
 "北海道大学":{photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ginkgo_tree-lined_avenue_in_Hokkaido_University_01.jpg/1280px-Ginkgo_tree-lined_avenue_in_Hokkaido_University_01.jpg",photoTitle:"札幌キャンパス・イチョウ並木",credit:"Wikimedia Commons",creditUrl:"https://commons.wikimedia.org/wiki/File:Ginkgo_tree-lined_avenue_in_Hokkaido_University_01.jpg"},
-"東北大学":{photo:"https://www.tohoku.ac.jp/japanese/profile/campus/01/aobayama/",photoTitle:"青葉山キャンパス",credit:"東北大学公式キャンパス案内",creditUrl:"https://www.tohoku.ac.jp/japanese/profile/campus/01/aobayama/"},
+"東北大学":{photoTitle:"青葉山キャンパス",credit:"東北大学公式キャンパス案内",creditUrl:"https://www.tohoku.ac.jp/japanese/profile/campus/01/aobayama/"},
 "東京大学":{photo:"https://www.u-tokyo.ac.jp/content/100116096.png",photoTitle:"本郷キャンパス",credit:"東京大学公式サイト",creditUrl:"https://www.u-tokyo.ac.jp/ja/society/facilities/b07_11.html"},
 "東京科学大学":{photo:"https://www.isct.ac.jp/cms/contents/data/1/2740/a4baafa47cbd84f2317b93df22c53d1b.webp",photoTitle:"大岡山キャンパス",credit:"東京科学大学公式サイト",creditUrl:"https://www.isct.ac.jp/ja/news/fsuf97vhpicx"},
 "慶應義塾大学":{photo:"https://www-keio.wsrvs.keio.ac.jp/en/assets/images/about/campus/hiyoshi/modal/pic_08.jpg",photoTitle:"日吉キャンパス",credit:"慶應義塾大学公式サイト",creditUrl:"https://www.keio.ac.jp/en/maps/visit/"}
