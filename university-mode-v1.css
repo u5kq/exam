@@ -1149,3 +1149,11 @@
 #folioUniversityPortal .uni-discovery-link{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid #e5e5ea;border-radius:999px;background:#fff;color:#55505f;font-size:10px;font-weight:700;text-decoration:none}
 #folioUniversityPortal .uni-discovery-link:hover{background:#f2f0f5;border-color:#d4cddd}
 @media(max-width:620px){#folioUniversityPortal .uni-discovery-grid{grid-template-columns:1fr}#folioUniversityPortal .uni-discovery-story{padding:14px}#folioUniversityPortal .uni-discovery-copy,#folioUniversityPortal .uni-discovery-figure{padding:15px}#folioUniversityPortal .uni-discovery-video-panel{padding:12px}#folioUniversityPortal .uni-discovery-video{border-radius:8px}}
+
+/* VER.6.3 — consistent data coverage and department catalogue */
+.faculty-department-catalog{margin:18px 0;padding:18px;border:1px solid var(--line,#dedede);border-radius:16px;background:var(--surface,#fff)}
+.faculty-department-catalog ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;padding-left:20px}
+.faculty-department-catalog .faculty-official-primary{display:inline-flex;margin-top:12px}
+.uni-data-quality-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.uni-data-quality-card{min-width:0}
+@media(max-width:600px){.faculty-department-catalog ul{grid-template-columns:1fr}.faculty-department-catalog{padding:14px}}
