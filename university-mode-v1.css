@@ -1467,3 +1467,25 @@
 .uni-discovery-video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#111}
 @media(max-width:640px){.uni-learning-map{padding:14px;border-radius:14px}.uni-learning-map-head h4{font-size:15px}.uni-learning-grid{grid-template-columns:1fr;gap:8px}.uni-learning-tile{padding:12px}.uni-learning-chip{font-size:10px}.uni-discovery-video{border-radius:9px}}
 @media(prefers-reduced-motion:reduce){.uni-learning-tile{transition:none!important}}
+
+/* VER.7.9 — deep university detail guide */
+.uni-field-detail-section{margin-top:20px;padding:20px;border:1px solid var(--line,#e5e7eb);border-radius:17px;background:#fbfbfc}
+.uni-field-detail-intro{max-width:850px;color:#737780;font-size:12px;line-height:1.85}
+.uni-field-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.uni-field-detail-card{position:relative;min-width:0;padding:16px;border:1px solid #e7e8eb;border-radius:13px;background:#fff}
+.uni-field-detail-index{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#22252a;color:#fff;font-size:10px;font-weight:800}
+.uni-field-detail-card h5{margin:10px 0 7px;font-size:14px;letter-spacing:-.2px}
+.uni-field-detail-card p{margin:0;color:#555b64;font-size:11px;line-height:1.9}
+.uni-field-related{margin-top:11px;padding-top:9px;border-top:1px solid #eee;color:#777d86;font-size:10px;line-height:1.6}
+.uni-field-method{margin-top:13px;padding:14px;border-radius:11px;background:#f0f1f3}
+.uni-field-method b{font-size:12px}
+.uni-field-method p{margin:6px 0 0;color:#5f646d;font-size:11px;line-height:1.9}
+.uni-decision-guide{margin-top:20px;padding:20px;border:1px solid #e5e6e9;border-radius:16px;background:linear-gradient(145deg,#fafafa,#f1f2f4)}
+.uni-decision-guide h4{margin:5px 0 14px;font-size:17px}
+.uni-decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.uni-decision-item{display:grid;grid-template-columns:28px 1fr;gap:4px 9px;align-items:start;padding:12px;border:1px solid #e6e7e9;border-radius:11px;background:#fff}
+.uni-decision-number{grid-row:span 2;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#25282d;color:white;font-size:10px;font-weight:800}
+.uni-decision-item b{font-size:12px}
+.uni-decision-item p{margin:0;color:#686e77;font-size:10px;line-height:1.7}
+.uni-decision-note{margin:12px 0 0;color:#777c84;font-size:10px;line-height:1.75}
+@media(max-width:640px){.uni-field-detail-section,.uni-decision-guide{padding:14px;border-radius:13px}.uni-field-detail-grid,.uni-decision-grid{grid-template-columns:1fr}.uni-field-detail-card{padding:13px}.uni-field-detail-card p{font-size:11px}.uni-decision-item{padding:11px}}
