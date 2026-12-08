@@ -178,7 +178,7 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.7.6 VERIFIED UNIVERSITY DATA</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.7.7 DEPARTMENT FIELD GUIDE</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
@@ -703,6 +703,32 @@ const group=(groups[university]||[]).find(g=>g.slice(1).includes(name));
 return group?group[0]+"キャンパス（学部別の年次・学科配置は公式案内を確認）":"学部公式案内で確認";
 }
 function facultySearchUrl(query){return 'https://www.google.com/search?q='+encodeURIComponent(query)}
+function classifyDepartment(university,faculty,department){
+ const n=String(department||''),f=String(faculty||'');
+ const rules=[
+  [/医学|医療|看護|保健|臨床|放射線|検査|リハビリ|口腔|歯学|薬学|薬科学/,'医療・保健系','人の健康や病気の予防・診断・治療、医薬品、看護・検査などを学ぶ分野'],
+  [/獣医|畜産|動物|水産|海洋生物|森林|農|生物資源|園芸|応用生命|生命科学|生物科学|生物学|バイオ/,'農学・生命科学系','生物・生命の仕組みや、食料・動植物・環境・資源への応用を学ぶ分野'],
+  [/機械|航空|宇宙工|電気|電子|情報工|土木|建築|材料|応用化学|化学工|システム工|環境工|社会工|デザイン工|工学/,'工学系','科学や数学の知識を使い、機械・建物・情報システム・社会基盤などを設計・開発する分野'],
+  [/数学|物理|化学|地球|地圏|地学|天文|宇宙地球|理学|自然科学/,'理学系','自然界の法則や物質・生命・地球を観察・実験・数理的手法で探究する分野'],
+  [/経済|経営|商学|会計|金融|マーケティング/,'経済・経営系','企業や市場、お金の流れ、経営・会計・政策など社会経済の仕組みを学ぶ分野'],
+  [/法学|法律|政治|公共政策/,'法・政治系','法律や政治制度、行政、公共政策と社会のルールを学ぶ分野'],
+  [/社会|福祉|コミュニティ|観光|メディア|新聞|文化情報/,'社会・地域系','人と社会の関係、地域、福祉、観光、メディアなどの課題を調査・分析する分野'],
+  [/文学|人文|哲学|史学|歴史|国文|日本文化|外国語|英語|言語|中国語|ドイツ|文化/,'人文・言語文化系','言語・文学・歴史・哲学・文化など、人間の思想や表現を探究する分野'],
+  [/心理|人間科学|行動科学|認知/,'心理・人間科学系','心や行動、人間関係、発達などを心理学・関連分野から探究する分野'],
+  [/教育|教員|学校|教育科学/,'教育系','学びや発達、教育制度・方法を研究し、教育の現場や支援に生かす分野'],
+  [/芸術|美術|音楽|映画|写真|演劇|デザイン|造形|表現/,'芸術・デザイン系','作品制作や表現の理論・技術を通じて、美術・音楽・映像・デザインなどを学ぶ分野'],
+  [/スポーツ|体育|健康|ウエルネス/,'スポーツ・健康系','身体活動や競技、健康づくり、スポーツ文化・指導法などを学ぶ分野'],
+  [/国際|グローバル|地域研究|総合政策|総合人間|総合科学|教養|環境学|情報科学|情報コミュニケーション/,'国際・総合・情報系','複数の学問を横断し、国際社会・情報・環境など複合的な課題を扱う分野']
+ ];
+ for(const [re,label,description] of rules)if(re.test(n)||(!n&&re.test(f)))return {label,description};
+ if(/文学部|人文学部/.test(f))return {label:'人文・言語文化系',description:'言語・文学・歴史・哲学・文化など、人間の思想や表現を探究する分野'};
+ if(/法学部/.test(f))return {label:'法・政治系',description:'法律や政治制度、行政、公共政策と社会のルールを学ぶ分野'};
+ if(/経済学部|経営学部|商学部/.test(f))return {label:'経済・経営系',description:'企業や市場、お金の流れ、経営・会計・政策など社会経済の仕組みを学ぶ分野'};
+ if(/理学部/.test(f))return {label:'理学系',description:'自然界の法則や物質・生命・地球を観察・実験・数理的手法で探究する分野'};
+ if(/工学部|理工学部/.test(f))return {label:'工学系',description:'科学や数学の知識を使い、技術や社会基盤を設計・開発する分野'};
+ if(/農学部|水産学部|獣医学部/.test(f))return {label:'農学・生命科学系',description:'生物・生命の仕組みや、食料・動植物・環境・資源への応用を学ぶ分野'};
+ return {label:'総合・学際系',description:'複数の学問分野を組み合わせて幅広いテーマを探究する分野。具体的な専門領域は大学公式のカリキュラムで確認'};
+}
 function facultyDetail(university,name){
 const x=D.find(v=>v[0]===university),data=F[university],item=data?.items.find(v=>v[0]===name),profile=PROFILE[university]||{};if(!x||!item)return;
 const box=root.querySelector('#udetail');box.replaceChildren();
@@ -720,7 +746,18 @@ const departmentSection=el('section','faculty-next-v41 faculty-department-catalo
 departmentSection.append(el('span','eyebrow','DEPARTMENTS / MAJORS / COURSES'),el('h3','','学科・専攻・コース'));
 if(data.dataAsOf)departmentSection.append(el('p','faculty-exam-note','出典・基準日：'+data.dataAsOf+'。組織改編により変更される場合があります。'));
 if(subunits.length){
- const list=el('ul','');subunits.forEach(v=>list.append(el('li','',typeof v==='string'?v:(v.name||''))));departmentSection.append(list);
+ const list=el('ul','faculty-department-type-list');
+  subunits.forEach(v=>{
+   const deptName=typeof v==='string'?v:(v.name||'');
+   const kind=classifyDepartment(university,name,deptName);
+   const li=el('li','faculty-department-type-item');
+   const head=el('div','faculty-department-type-head');
+   head.append(el('strong','',deptName),el('span','faculty-department-type-badge',kind.label));
+   li.append(head,el('p','faculty-department-type-description',kind.description));
+   list.append(li);
+  });
+  departmentSection.append(list);
+  departmentSection.append(el('p','faculty-exam-note','学問系統は学科名・学部名をもとにした進路検討用の目安です。学際的な学科は複数分野にまたがる場合があり、実際の授業・専攻内容は公式カリキュラムで確認してください。'));
 }else{
  departmentSection.append(el('p','faculty-exam-intro','この学部の学科・専攻・コースは、まだ個別の検証済みデータとして登録されていません。名称や組織改編を誤掲載しないため、大学公式の最新学部案内を一次資料として確認してください。'));
 }
