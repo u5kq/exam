@@ -178,7 +178,7 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.7.5.1 UNIVERSITY DETAIL HOTFIX</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.7.5.2 UNIVERSITY DATA INITIALIZATION FIX</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
@@ -240,7 +240,27 @@ function records(key,id,empty,format){const box=root.querySelector(id);box.repla
 function mocks(){records(K.mock,'#umockList','模試記録はまだありません。',x=>(x.name||'模試')+'　'+safeDate(x.date)+'　'+(x.score?x.score+'点':''))}
 function schedule(){records(K.plan,'#uplanList','予定はまだ登録されていません。',x=>safeDate(x.date)+'　'+(x.type||'予定')+'｜'+x.name)}
 function papers(){records(K.paper,'#upaperList','過去問の記録はまだありません。',x=>(x.school||'')+'　'+(x.year||'年度未設定')+'　'+(x.subject||'')+'　'+(x.status||''))}
-function detail(name){const x=D.find(v=>v[0]===name);if(!x)return;const box=root.querySelector('#udetail');box.replaceChildren();const c=el('article','detail-card university-profile v3-detail');const hero=el('header','uni-detail-hero');const top=el('div','uni-detail-topline');top.append(el('span','uni-detail-kicker','UNIVERSITY PROFILE / FOLIO.EXAM'),btn('閉じる ×','close','1'));hero.append(top,mediaNode(x[0],'detail'));const actions=el('div','uni-detail-actions');const official=el('a','uni-official-link','公式サイトを訪問 ↗');official.href=x[4];official.target='_blank';official.rel='noopener noreferrer';actions.append(official,btn(read(K.fav).includes(x[0])?'★ お気に入り済み':'☆ お気に入り','fav',x[0]),btn(read(K.cmp).includes(x[0])?'比較候補から解除':'＋ 比較候補に追加','compare',x[0]),btn('印刷 / PDF保存','print','detail'));hero.append(actions);c.append(hero);
+function detail(name){const x=D.find(v=>v[0]===name);if(!x)return;/* VER.7.5.2 — initialize index before any detail reads */
+PROFILE["明治大学"].tuition="https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf";
+PROFILE["日本大学"].academics2027="https://www.nihon-u.ac.jp/admission_info/guideline/digital_pamphlet/";
+const UNIVERSITY_DATA_INDEX=Object.create(null);
+try{
+ D.forEach(row=>{
+  const name=row[0],faculty=F[name],existing=PROFILE[name]||{},items=faculty?.items||[];
+  const fields=[...new Set(items.map(item=>item[1]).filter(Boolean))],facultyNames=items.map(item=>item[0]);
+  const generatedFeature=items.length?name+"は、"+facultyNames.slice(0,5).join("・")+(facultyNames.length>5?"など":"")+"を含む学部・学群等を設置。登録された組織情報を入口に、各分野の教育・研究内容を確認できます。学科・専攻・コースの最新構成は公式案内を参照してください。":name+"の学部・学群等の個別データは確認中です。";
+  PROFILE[name]={...existing,feature:existing.feature||generatedFeature,campus:existing.campus||"学部別のキャンパス所在地・通学年次は、大学公式のキャンパス案内で確認してください。",admission:existing.admission||row[4]};
+  UNIVERSITY_DATA_INDEX[name]={name,prefecture:row[1],establishment:row[2],category:row[3],officialHome:row[4],academics:faculty?.url||row[4],admission:PROFILE[name].admission,facultyCount:items.length,facultyNames,fieldCategories:fields,profileSourceStatus:existing.feature?"profile-description-registered":"generated-from-registered-faculty-data",campusSourceStatus:existing.campus?"campus-description-registered":"official-campus-page-required",tuitionSourceStatus:existing.tuition?"tuition-source-registered":"official-tuition-data-required",careerSourceStatus:existing.career?"career-description-registered":"official-career-data-required"};
+ });
+ D.forEach(row=>{
+  const name=row[0],entry=UNIVERSITY_DATA_INDEX[name],profile=PROFILE[name]||{};let host="";
+  try{host=new URL(row[4]).hostname.replace(/^www\\./,'')}catch(e){}
+  const onSite=terms=>facultySearchUrl('site:'+host+' '+name+' '+terms);
+  entry.sources={academics:entry.academics,academics2027:profile.academics2027||entry.academics,admissions:(profile.admission&&profile.admission!==row[4])?profile.admission:onSite('2027年度 入試要項 募集要項'),campus:onSite('キャンパス 学部 所在地'),tuition:profile.tuition||onSite('2027年度 学費 授業料 奨学金'),career:onSite('進路 就職状況 学部別'),departments:onSite('学科 専攻 コース 学部'),pastQuestions:onSite('入試問題 過去問 学部'),history:row[4],portrait:'https://jpcup.niad.ac.jp/',deviation:'https://www.keinet.ne.jp/exam/ranking/'};
+  entry.coverage={facultyDirectory:'registered',departments:'not-verified',campusByFaculty:['明治大学','青山学院大学','立教大学','中央大学','法政大学'].includes(name)?'partial':'not-verified',tuition2027:profile.tuition?'official-2027-document-linked':'not-verified',academics2027:profile.academics2027?'official-2027-brochure-linked':'official-current-page-linked',admission2027:(profile.admission&&profile.admission!==row[4])?'official-page-linked':'not-verified',deviation2027:'external-reference-required',careerByFaculty:'not-verified',pastQuestionsByFaculty:'not-verified',history:'official-source-linked'};
+ });
+}catch(dataIndexError){console.error('[folio.exam] university data index initialization failed',dataIndexError)}
+const box=root.querySelector('#udetail');box.replaceChildren();const c=el('article','detail-card university-profile v3-detail');const hero=el('header','uni-detail-hero');const top=el('div','uni-detail-topline');top.append(el('span','uni-detail-kicker','UNIVERSITY PROFILE / FOLIO.EXAM'),btn('閉じる ×','close','1'));hero.append(top,mediaNode(x[0],'detail'));const actions=el('div','uni-detail-actions');const official=el('a','uni-official-link','公式サイトを訪問 ↗');official.href=x[4];official.target='_blank';official.rel='noopener noreferrer';actions.append(official,btn(read(K.fav).includes(x[0])?'★ お気に入り済み':'☆ お気に入り','fav',x[0]),btn(read(K.cmp).includes(x[0])?'比較候補から解除':'＋ 比較候補に追加','compare',x[0]),btn('印刷 / PDF保存','print','detail'));hero.append(actions);c.append(hero);
 const detailNav=el('nav','uni-detail-nav');detailNav.setAttribute('aria-label','大学詳細ページ内メニュー');[['overview','概要'],['quality','掲載情報'],['guide','大学紹介'],['identity','理念・歴史'],['deep','総合ガイド'],['faculty','学部・学科'],['papers','過去問'],['notes','メモ']].forEach(([id,label])=>{const b=el('button','',label);b.type='button';b.dataset.detailJump=id;detailNav.append(b)});c.append(detailNav);
 const reading=el('div','uni-reading-progress');reading.setAttribute('aria-label','詳細ページの読み進み状況');reading.append(el('span',''));c.append(reading);
 const updateReading=()=>{const scroller=c.scrollHeight>c.clientHeight+4?c:box;const max=scroller.scrollHeight-scroller.clientHeight;const pct=max>0?Math.min(100,Math.max(0,scroller.scrollTop/max*100)):0;reading.firstElementChild.style.width=pct+'%';};
@@ -446,79 +466,14 @@ const storyProfiles={
  description:"4人の創立者と1880年の専修学校開学、日本語による経済学・法律学教育の先駆けとなった歴史、現職学長、校歌の誕生秘話を紹介します。"
 }
 };
-/* VER.6.2 — complete 38-university data linkage */
-/* 2027年度の公式一次資料を確認できたものから明示登録 */
-PROFILE["明治大学"].tuition="https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf";
-PROFILE["日本大学"].academics2027="https://www.nihon-u.ac.jp/admission_info/guideline/digital_pamphlet/";
-const UNIVERSITY_DATA_INDEX=Object.create(null);
-try{D.forEach(row=>{
- const name=row[0],faculty=F[name],existing=PROFILE[name]||{};
- const items=faculty?.items||[];
- const fields=[...new Set(items.map(item=>item[1]).filter(Boolean))];
- const facultyNames=items.map(item=>item[0]);
- const generatedFeature=items.length
-  ? name+"は、"+facultyNames.slice(0,5).join("・")+(facultyNames.length>5?"など":"")+"を含む学部・学群等を設置。登録された組織情報を入口に、各分野の教育・研究内容を確認できます。学科・専攻・コースの最新構成は公式案内を参照してください。"
-  : name+"の学部・学群等の個別データは確認中です。";
- PROFILE[name]={
-  ...existing,
-  feature:existing.feature||generatedFeature,
-  campus:existing.campus||"学部別のキャンパス所在地・通学年次は、大学公式のキャンパス案内で確認してください。",
-  admission:existing.admission||row[4]
- };
- UNIVERSITY_DATA_INDEX[name]={
-  name, prefecture:row[1], establishment:row[2], category:row[3],
-  officialHome:row[4], academics:faculty?.url||row[4],
-  admission:PROFILE[name].admission,
-  facultyCount:items.length,
-  facultyNames,
-  fieldCategories:fields,
-  profileSourceStatus:existing.feature?"profile-description-registered":"generated-from-registered-faculty-data",
-  campusSourceStatus:existing.campus?"campus-description-registered":"official-campus-page-required",
-  tuitionSourceStatus:existing.tuition?"tuition-source-registered":"official-tuition-data-required",
-  careerSourceStatus:existing.career?"career-source-registered":"official-career-data-required"
- };
-});
-D.forEach(row=>{
- const name=row[0],entry=UNIVERSITY_DATA_INDEX[name],profile=PROFILE[name]||{};
- let host='';try{host=new URL(row[4]).hostname.replace(/^www\\./,'')}catch(e){}
- const onSite=(terms)=>facultySearchUrl('site:'+host+' '+name+' '+terms);
- entry.sources={
-  academics:entry.academics,
-  academics2027:profile.academics2027||entry.academics,
-  admissions:(profile.admission&&profile.admission!==row[4])?profile.admission:onSite('2027年度 入試要項 募集要項'),
-  campus:onSite('キャンパス 学部 所在地'),
-  tuition:profile.tuition||onSite('2027年度 学費 授業料 奨学金'),
-  career:onSite('進路 就職状況 学部別'),
-  departments:onSite('学科 専攻 コース 学部'),
-  pastQuestions:onSite('入試問題 過去問 学部'),
-  history:storyProfiles[name]?.founderSource||storyProfiles[name]?.about||row[4],
-  portrait:'https://jpcup.niad.ac.jp/',
-  deviation:'https://www.keinet.ne.jp/exam/ranking/'
- };
- entry.coverage={
-  facultyDirectory:'registered',
-  departments:'not-verified',
-  campusByFaculty:(name in {明治大学:1,青山学院大学:1,立教大学:1,中央大学:1,法政大学:1})?'partial':'not-verified',
-  tuition2027:profile.tuition?'official-2027-document-linked':'not-verified',
-  academics2027:profile.academics2027?'official-2027-brochure-linked':'official-current-page-linked',
-  admission2027:(profile.admission&&profile.admission!==row[4])?'official-page-linked':'not-verified',
-  deviation2027:'external-reference-required',
-  careerByFaculty:'not-verified',
-  pastQuestionsByFaculty:'not-verified',
-  history:storyProfiles[name]?.founderNote?'partially-registered':'official-source-linked'
- };
+
+Object.keys(UNIVERSITY_DATA_INDEX).forEach(name=>{
+ if(!storyProfiles[name])storyProfiles[name]={founder:"大学の沿革・建学の精神",founderNote:"創立者名・創立年・建学の精神は、大学公式の沿革資料で確認してください。",founderSource:UNIVERSITY_DATA_INDEX[name].officialHome,about:UNIVERSITY_DATA_INDEX[name].officialHome,description:name+"の創立者・沿革・建学の精神について、個別の記述は未登録です。誤った情報を掲載しないため、大学公式サイトを一次資料として確認できるようにしています。"};
 });
 Object.keys(UNIVERSITY_DATA_INDEX).forEach(name=>{
- if(!storyProfiles[name]){
-  storyProfiles[name]={
-   founder:"大学の沿革・建学の精神",
-   founderNote:"創立者名・創立年・建学の精神は、大学公式の沿革資料で確認してください。",
-   founderSource:UNIVERSITY_DATA_INDEX[name].officialHome,
-   about:UNIVERSITY_DATA_INDEX[name].officialHome,
-   description:name+"の創立者・沿革・建学の精神について、現時点で確認できる個別記述は未登録です。誤った人物名や創立年を掲載しないため、大学公式サイトを一次資料として確認できるようにしています。"
-  };
- }
-});}catch(dataIndexError){console.error('[folio.exam] university data index error',dataIndexError)}
+ UNIVERSITY_DATA_INDEX[name].sources.history=storyProfiles[name]?.founderSource||storyProfiles[name]?.about||UNIVERSITY_DATA_INDEX[name].officialHome;
+ UNIVERSITY_DATA_INDEX[name].coverage.history=storyProfiles[name]?.founderNote?'partially-registered':'official-source-linked';
+});
 const story=storyProfiles[x[0]];
 /* VER.6.1 — rich in-page university discovery */
 /* Source-backed 2027 reference links: verified official publication pages */
