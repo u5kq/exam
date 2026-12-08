@@ -263,7 +263,7 @@ return group?group[0]+"キャンパス（学部別の年次・学科配置は公
 }
 function facultySearchUrl(query){return 'https://www.google.com/search?q='+encodeURIComponent(query)}
 function facultyDetail(university,name){
-const x=D.find(v=>v[0]===university),data=F[university],item=data?.items.find(v=>v[0]===name);if(!x||!item)return;
+const x=D.find(v=>v[0]===university),data=F[university],item=data?.items.find(v=>v[0]===name),profile=PROFILE[university]||{};if(!x||!item)return;
 const box=root.querySelector('#udetail');box.replaceChildren();
 const c=el('article','detail-card faculty-profile faculty-profile-v41');
 const backBtn=btn('← '+university+' の学部一覧','facultyBack',university);
