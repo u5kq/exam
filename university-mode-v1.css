@@ -308,3 +308,68 @@
 @media(max-width:760px){#folioUniversityPortal .wrap{width:calc(100% - 30px)}#folioUniversityPortal .hero{min-height:320px}#folioUniversityPortal .uni-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#folioUniversityPortal .top{height:60px;padding:0 13px}#folioUniversityPortal .brand{font-size:16px}#folioUniversityPortal .brand small{font-size:7px;letter-spacing:1px}#folioUniversityPortal .brand i{font-size:7px;padding:5px 7px}#folioUniversityPortal .wrap{width:calc(100% - 20px);padding-top:16px}#folioUniversityPortal .hero{min-height:285px;padding:23px 19px;border-radius:21px}#folioUniversityPortal .hero h1{font-size:36px;letter-spacing:-1.7px}#folioUniversityPortal .hero p{font-size:12px}#folioUniversityPortal .hero:before{font-size:175px;right:0}#folioUniversityPortal .tabs{top:60px;gap:6px;padding-top:9px}#folioUniversityPortal .tab{min-height:43px;padding:0 12px;border-radius:13px;font-size:10px;gap:6px}#folioUniversityPortal .tab-icon{width:19px;height:19px;font-size:13px}#folioUniversityPortal .panel{padding:16px;border-radius:19px}#folioUniversityPortal .dash-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#folioUniversityPortal .stat-card{padding:14px}#folioUniversityPortal .stat-card b{font-size:22px}#folioUniversityPortal .dash-grid,#folioUniversityPortal .results{grid-template-columns:1fr}#folioUniversityPortal .school{padding:16px}#folioUniversityPortal .detail{padding:9px;align-items:flex-end}#folioUniversityPortal .detail-card{max-height:94vh;border-radius:22px}#folioUniversityPortal .uni-detail-topline{margin-bottom:26px}#folioUniversityPortal .uni-detail-hero h2{font-size:34px}#folioUniversityPortal .uni-fact-grid{gap:8px}#folioUniversityPortal .uni-fact{padding:12px}#folioUniversityPortal .uni-fact b{font-size:12px}#folioUniversityPortal .faculty-grid{grid-template-columns:1fr}#folioUniversityPortal .v3-faculty-card{min-height:118px}#folioUniversityPortal .uni-detail-section{padding:22px 17px}#folioUniversityPortal .foot{padding:17px}}
 @media(prefers-reduced-motion:reduce){#folioUniversityPortal .view-enter,#folioUniversityPortal .detail-enter{animation:none}#folioUniversityPortal *{scroll-behavior:auto!important;transition:none!important}}
+
+/* VER.3.5 — refined visual system */
+#folioUniversityPortal{--v35-ink:#24212b;--v35-muted:#827c89;--v35-line:#e8e3ec;--v35-lilac:#8c79a2;--v35-paper:#f7f6f8}
+#folioUniversityPortal .top{height:76px;padding-inline:clamp(18px,5vw,76px);background:rgba(252,251,253,.88);border-bottom:1px solid #e9e5ed;box-shadow:0 8px 30px #24212b08;backdrop-filter:blur(22px)}
+#folioUniversityPortal .brand{letter-spacing:-.65px}
+#folioUniversityPortal .brand i{background:#f0ebf5;color:#766487;border:1px solid #e5dceB;border-radius:999px;padding:6px 10px;letter-spacing:.9px}
+#folioUniversityPortal .back{border:1px solid #e7e2eb;background:#fff;color:#514a59;padding:0 15px;box-shadow:0 3px 12px #28233308}
+#folioUniversityPortal .wrap{max-width:1180px;padding-top:36px}
+#folioUniversityPortal .hero{min-height:405px;border:1px solid #ffffff1c;box-shadow:0 28px 75px #29233322}
+#folioUniversityPortal .hero-status{background:#ffffff12;border-color:#ffffff35;box-shadow:inset 0 1px #ffffff12}
+#folioUniversityPortal .hero .kicker{font-weight:800}
+#folioUniversityPortal .hero-meta span{backdrop-filter:blur(8px)}
+#folioUniversityPortal .tabs{margin-inline:-12px;padding-inline:12px;top:76px}
+#folioUniversityPortal .tab{border-radius:999px;min-height:46px;padding-inline:16px;box-shadow:0 3px 12px #29263107}
+#folioUniversityPortal .tab-icon{border-radius:50%;width:24px;height:24px}
+#folioUniversityPortal .tab.active{box-shadow:0 9px 24px #29263127}
+#folioUniversityPortal .section-head{align-items:flex-end;gap:20px}
+#folioUniversityPortal .section-head h2,#folioUniversityPortal [data-view] > h2{letter-spacing:-1.1px}
+#folioUniversityPortal .panel{box-shadow:0 18px 55px #28233309;border-color:#e7e2eb}
+#folioUniversityPortal .dash-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#folioUniversityPortal .stat-card{position:relative;overflow:hidden;min-height:108px}
+#folioUniversityPortal .stat-card:after{content:"";position:absolute;width:74px;height:74px;right:-24px;bottom:-32px;border:1px solid #a997bc35;border-radius:50%;box-shadow:0 0 0 12px #a997bc0a}
+#folioUniversityPortal .stat-card b{display:block;margin-top:9px}
+#folioUniversityPortal .dash-card{position:relative;overflow:hidden}
+#folioUniversityPortal .dash-card .eyebrow{letter-spacing:1.6px}
+#folioUniversityPortal .text-link{display:inline-flex;align-items:center;gap:8px;padding:9px 0}
+#folioUniversityPortal .filters{background:linear-gradient(135deg,#faf9fb,#f4f1f7);box-shadow:inset 0 1px #fff}
+#folioUniversityPortal .filters label,#folioUniversityPortal .entry-form label{font-weight:750;color:#696270}
+#folioUniversityPortal input,#folioUniversityPortal select,#folioUniversityPortal textarea{min-height:46px;padding:11px 13px;font-size:14px}
+#folioUniversityPortal input::placeholder,#folioUniversityPortal textarea::placeholder{color:#aaa4b0}
+#folioUniversityPortal .results{gap:14px}
+#folioUniversityPortal .school{min-height:190px;padding:22px;display:flex;flex-direction:column}
+#folioUniversityPortal .school h3{font-size:18px;line-height:1.5;margin:13px 0 6px}
+#folioUniversityPortal .school p{line-height:1.8}
+#folioUniversityPortal .school .actions{margin-top:auto;padding-top:16px;gap:8px}
+#folioUniversityPortal .action{font-weight:750}
+#folioUniversityPortal .school .action:first-child{box-shadow:0 7px 17px #29263120}
+#folioUniversityPortal .release-chip{white-space:nowrap}
+#folioUniversityPortal .detail{overscroll-behavior:contain}
+#folioUniversityPortal .detail-card{overscroll-behavior:contain}
+#folioUniversityPortal .uni-detail-hero{isolation:isolate}
+#folioUniversityPortal .uni-detail-hero:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;right:-100px;bottom:-190px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05}
+#folioUniversityPortal .uni-detail-actions .action{min-height:46px}
+#folioUniversityPortal .uni-fact{box-shadow:0 5px 18px #29263106;transition:transform .2s,border-color .2s}
+#folioUniversityPortal .v3-faculty-card{overflow:hidden;background:linear-gradient(145deg,#fff 0%,#f8f5fa 100%);box-shadow:0 7px 22px #29263107}
+#folioUniversityPortal .v3-faculty-card:after{content:"";position:absolute;width:76px;height:76px;right:-31px;bottom:-35px;border:1px solid #a997bc30;border-radius:50%;pointer-events:none}
+#folioUniversityPortal .faculty-field{position:relative;z-index:1}
+#folioUniversityPortal .faculty-hit{z-index:2}
+#folioUniversityPortal .faculty-profile{padding:clamp(22px,4vw,38px);background:linear-gradient(180deg,#fff,#fbfafc)}
+#folioUniversityPortal .faculty-profile>.back{margin-bottom:22px}
+#folioUniversityPortal .faculty-profile h2{letter-spacing:-1px}
+#folioUniversityPortal .faculty-profile>a{border-radius:12px;background:#292631;color:#fff;padding:13px 16px;text-decoration:none}
+#folioUniversityPortal .entry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#folioUniversityPortal .entry-form label{display:flex;flex-direction:column;gap:7px;font-size:11px}
+#folioUniversityPortal .entry-form .primary{grid-column:1/-1}
+#folioUniversityPortal .record-card{display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 5px 18px #29263106}
+#folioUniversityPortal .record-main{min-width:0}
+#folioUniversityPortal .record-main b{line-height:1.7}
+#folioUniversityPortal .empty{padding:34px 20px;background:linear-gradient(135deg,#fbfafc,#f5f2f8)}
+#folioUniversityPortal .primary{box-shadow:0 8px 20px #29263120;font-weight:800}
+#folioUniversityPortal button:focus-visible,#folioUniversityPortal a:focus-visible,#folioUniversityPortal input:focus-visible,#folioUniversityPortal select:focus-visible,#folioUniversityPortal textarea:focus-visible{outline:3px solid #b8a8c9;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){#folioUniversityPortal .uni-fact:hover{transform:translateY(-2px);border-color:#d1c5dc}#folioUniversityPortal .record-card:hover{border-color:#d4c9df;box-shadow:0 10px 26px #2926310c}#folioUniversityPortal .back:hover{background:#f5f2f7}}
+@media(max-width:760px){#folioUniversityPortal .top{height:66px;padding-inline:15px}#folioUniversityPortal .tabs{top:66px}#folioUniversityPortal .dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#folioUniversityPortal .entry-form{grid-template-columns:1fr}#folioUniversityPortal .entry-form .primary{grid-column:auto}}
+@media(max-width:520px){#folioUniversityPortal .wrap{padding-top:15px}#folioUniversityPortal .hero{min-height:300px}#folioUniversityPortal .section-head{align-items:flex-start;flex-direction:column}#folioUniversityPortal .release-chip{align-self:flex-start}#folioUniversityPortal .tabs{margin-inline:-7px;padding-inline:7px}#folioUniversityPortal .record-card{align-items:flex-start;flex-direction:column}#folioUniversityPortal .record-card .action{width:100%}#folioUniversityPortal .uni-detail-hero{padding:25px 19px}#folioUniversityPortal .uni-detail-actions{display:grid;grid-template-columns:1fr}#folioUniversityPortal .uni-detail-actions>*{justify-content:center}#folioUniversityPortal .faculty-profile{padding:21px 17px}}
+@media(prefers-reduced-motion:reduce){#folioUniversityPortal .uni-fact,#folioUniversityPortal .record-card{transition:none}}
