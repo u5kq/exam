@@ -641,3 +641,27 @@
  #folioUniversityPortal #udetail textarea{border:1px solid #bbb!important;color:#111!important;min-height:70px!important;white-space:pre-wrap!important}
  #folioUniversityPortal #udetail .uni-detail-visual{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+
+/* VER.5.0 — university research workspace and side-by-side candidate comparison */
+#folioUniversityPortal .research-summary{display:grid;gap:14px;margin-top:18px}
+#folioUniversityPortal .research-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid var(--line,#e6e8eb);border-radius:14px;background:#fafbfc}
+#folioUniversityPortal .research-count{font-size:13px;font-weight:700}
+#folioUniversityPortal .research-card{padding:18px;border:1px solid var(--line,#e6e8eb);border-radius:17px;background:#fff;display:grid;gap:14px}
+#folioUniversityPortal .research-card-head{display:grid;gap:6px}
+#folioUniversityPortal .research-card-head h3{font-size:19px;letter-spacing:-.03em;margin:0}
+#folioUniversityPortal .research-card-head p{margin:0}
+#folioUniversityPortal .research-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+#folioUniversityPortal .research-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#folioUniversityPortal .research-fact{padding:12px;border-radius:11px;background:#f7f8fa;min-width:0}
+#folioUniversityPortal .research-fact p{font-size:12px;line-height:1.7;margin:5px 0 0}
+#folioUniversityPortal .research-note{width:100%;min-height:92px;resize:vertical}
+#folioUniversityPortal .compare-matrix-wrap{margin-top:22px;padding:18px;border:1px solid var(--line,#e6e8eb);border-radius:16px;background:#fafbfc}
+#folioUniversityPortal .compare-matrix-wrap h3{font-size:17px;margin:5px 0 13px}
+#folioUniversityPortal .compare-table-scroll{overflow-x:auto;max-width:100%;border:1px solid #e5e8ec;border-radius:12px;background:#fff}
+#folioUniversityPortal .compare-table{border-collapse:collapse;width:100%;min-width:560px;font-size:12px}
+#folioUniversityPortal .compare-table th,#folioUniversityPortal .compare-table td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #edf0f2;line-height:1.65}
+#folioUniversityPortal .compare-table thead th{background:#f3f5f7;font-weight:700}
+#folioUniversityPortal .compare-table tbody th{white-space:nowrap;background:#fafbfc}
+#folioUniversityPortal .compare-table a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){#folioUniversityPortal .research-facts{grid-template-columns:1fr}#folioUniversityPortal .research-topline{align-items:flex-start;flex-direction:column}#folioUniversityPortal .research-card{padding:14px}}
