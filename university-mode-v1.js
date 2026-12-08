@@ -182,7 +182,7 @@ root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
-<section class="panel" data-view="home"><div class="section-head"><div><div class="eyebrow">YOUR ADMISSIONS HUB</div><h2>受験準備ダッシュボード</h2><p class="muted">候補校・得点・予定をまとめて確認できます。</p></div><span class="release-chip">VER.7.8 UNIVERSITY EXPERIENCE</span></div><div class="dash-stats" id="udashStats"></div><div class="dash-grid"><div class="dash-card"><div class="eyebrow">MY UNIVERSITY LIST</div><h3>志望校リスト</h3><div id="udashSchools"></div><button class="text-link" data-go="compare">志望校を確認 →</button></div><div class="dash-card"><div class="eyebrow">UPCOMING</div><h3>直近の予定</h3><div id="udashEvents"></div><button class="text-link" data-go="schedule">予定を管理 →</button></div><div class="dash-card"><div class="eyebrow">COMMON TEST</div><h3>共通テスト得点</h3><div id="udashScore"></div><button class="text-link" data-go="scores">得点を記録 →</button></div><div class="dash-card"><div class="eyebrow">STUDY LOG</div><h3>過去問の取り組み</h3><div id="udashPapers"></div><button class="text-link" data-go="papers">記録を追加 →</button></div></div></section>
+<section class="panel" data-view="home"><div class="section-head"><div><div class="eyebrow">YOUR ADMISSIONS HUB</div><h2>受験準備ダッシュボード</h2><p class="muted">候補校・得点・予定をまとめて確認できます。</p></div><span class="release-chip">VER.7.9 UNIVERSITY DETAIL DEEP GUIDE</span></div><div class="dash-stats" id="udashStats"></div><div class="dash-grid"><div class="dash-card"><div class="eyebrow">MY UNIVERSITY LIST</div><h3>志望校リスト</h3><div id="udashSchools"></div><button class="text-link" data-go="compare">志望校を確認 →</button></div><div class="dash-card"><div class="eyebrow">UPCOMING</div><h3>直近の予定</h3><div id="udashEvents"></div><button class="text-link" data-go="schedule">予定を管理 →</button></div><div class="dash-card"><div class="eyebrow">COMMON TEST</div><h3>共通テスト得点</h3><div id="udashScore"></div><button class="text-link" data-go="scores">得点を記録 →</button></div><div class="dash-card"><div class="eyebrow">STUDY LOG</div><h3>過去問の取り組み</h3><div id="udashPapers"></div><button class="text-link" data-go="papers">記録を追加 →</button></div></div></section>
 <section class="panel hidden" data-view="search"><div class="section-head"><div><div class="eyebrow">UNIVERSITY DIRECTORY</div><h2>大学データベース</h2><p class="muted">大学名・地域・設置区分・分野から検索できます。</p></div><span class="release-chip">掲載校 <b id="ucount">38</b></span></div><div class="filters"><div class="wide"><label>大学名・地域・分野</label><input id="uq" type="search" placeholder="例：横浜、理工、東京大学"></div><div><label>地域</label><select id="up"><option value="all">すべて</option><option>北海道</option><option>宮城県</option><option>茨城県</option><option>東京都</option><option>神奈川県</option><option>愛知県</option><option>京都府</option><option>大阪府</option><option>福岡県</option><option>埼玉県</option><option>群馬県</option><option>兵庫県</option><option>滋賀県</option><option>千葉県</option><option>福島県</option></select></div><div><label>設置区分</label><select id="uk"><option value="all">すべて</option><option>国立</option><option>公立</option><option>私立</option></select></div><button class="action" data-reset>リセット</button></div><div class="quick-filters" aria-label="クイック検索"><button type="button" class="quick-filter" data-march>MARCH 5校</button><button type="button" class="quick-filter" data-group="日東駒専">日東駒専</button><button type="button" class="quick-filter" data-group="成成明学獨國武">成成明学獨國武</button><button type="button" class="quick-filter" data-group="関関同立">関関同立</button><button type="button" class="quick-filter" data-group="理工系">理工系大学</button><button type="button" class="quick-filter" data-filter="理工">理工系</button><button type="button" class="quick-filter" data-filter="国際">国際系</button><button type="button" class="quick-filter" data-filter="医">医療系</button><button type="button" class="quick-filter" data-filter="all">すべて表示</button></div><div class="advanced-filters" aria-label="詳細な検索条件">
 <div class="advanced-heading"><div><span class="eyebrow">REFINE YOUR SEARCH</span><b>条件を追加して絞り込む</b></div><span class="advanced-hint">複数条件の組み合わせに対応</span></div>
 <div class="advanced-grid">
@@ -368,6 +368,67 @@ addGuide('04 / COST','学費・奨学金',tuitionText,'学費・奨学金の公�
 addGuide('05 / CAREER','卒業後の進路・資格',careerText,'進路・キャリア情報',x[4]);
 addGuide('06 / HOW TO CHOOSE','志望校として比較したいポイント','大学名や偏差値だけで決めず、学びたい分野があるか、授業や実習の内容が自分の関心に合うか、通学時間やキャンパス環境は現実的か、入試科目と配点が自分の得意分野に合うかを一つずつ確認しましょう。オープンキャンパスや模擬授業、在学生向けの学修情報も参考になります。','大学公式サイト',x[4]);
 guide.append(guideGrid);
+/* VER.7.9 — detailed academic field explainer, generated only from registered faculty fields */
+const fieldExplain={
+ '人文科学':'言語・文学・歴史・哲学・文化など、人間が生み出してきた思想や表現、社会の記録を読み解く領域です。文献講読、史資料の分析、語学、作品研究、討論、論文作成などを通じて、物事を多角的に解釈し、根拠を示して説明する力を養います。',
+ '人文・文化':'言語・文学・歴史・思想・文化表現などを横断し、人間の営みや文化の成り立ちを考える領域です。文献や史資料の読解、フィールド調査、語学、作品分析などを組み合わせて学びます。',
+ '教育':'教育の仕組み、学習・発達、学校や地域の教育課題を扱う領域です。教育学・心理学の理論に加え、授業づくり、教材研究、観察・実習などを通じて、学びを支える方法を考えます。教員免許や資格の取得条件は学科・課程ごとに確認が必要です。',
+ '法律・政治':'法律の解釈・適用、政治制度、行政、社会のルールや公共課題を扱う領域です。条文・判例・政策資料の読解、事例研究、討論、模擬裁判や政策分析などを通じて、論理的に問題を整理する力を養います。',
+ '法律':'法律の基本原理や制度、判例、現代社会の法的課題を学ぶ領域です。条文・判例の読解や事例分析を重ね、複数の立場から問題を検討する力を身につけます。',
+ '経済・経営':'経済活動や企業・組織の運営、会計、金融、マーケティングなどを扱う領域です。理論学習に加えて、統計・データ分析、企業事例、調査、グループワークなどを通じて社会や組織の動きを分析します。',
+ '経済':'市場・物価・雇用・金融・財政・国際経済など、社会の資源配分や経済活動を分析する領域です。経済理論、統計、データ分析、政策評価などを学びます。',
+ '経営・会計':'企業や組織の戦略、会計、マーケティング、人材・組織、経営情報などを扱います。企業事例や財務情報の分析、企画立案、演習などを通じて組織運営を考えます。',
+ '社会科学':'社会の制度・集団・人間関係・政策・地域課題などを、複数の学問的方法から分析する領域です。調査設計、統計、インタビュー、資料分析、フィールドワークなどを組み合わせます。',
+ '社会・国際':'社会の構造や地域課題、国際関係、異文化間の課題を幅広く扱う領域です。社会調査、統計、語学、現地調査、国際比較などを通じて複雑な課題を考えます。',
+ '自然科学':'数学・物理・化学・生物・地球科学など、自然現象の仕組みを理論と観察・実験から解明する領域です。基礎科目、実験、データ解析、研究室での探究を段階的に深めます。',
+ '理学・工学':'自然現象の原理を探究する理学と、その知識を技術や社会課題の解決に応用する工学にまたがる領域です。数学・物理・化学などの基礎、実験・演習、設計・開発型の学修を組み合わせます。',
+ '工学':'機械・電気電子・材料・化学・建築・土木など、科学技術を社会で使える形にする領域です。数学や自然科学を基礎に、実験、設計、プログラミング、製作、チーム型課題などを行います。',
+ '情報科学':'情報の表現・処理・通信、ソフトウェア、データ、人工知能などを扱う領域です。プログラミング、アルゴリズム、数学、データ解析、システム設計などを学び、実装と検証を重ねます。',
+ '医学・保健':'人体の仕組み、疾病の予防・診断・治療、健康支援などを扱う領域です。基礎医学・専門科目・演習・実習などを通じて学びます。医師・看護師等の資格や実習要件は学科・課程で異なります。',
+ '歯学':'口腔の構造・機能、疾病の予防・診断・治療を学ぶ専門領域です。基礎医学、歯科専門科目、模型実習や臨床実習など、段階的な学修が組まれます。',
+ '薬学・創薬':'医薬品の性質・作用・安全性、薬物治療、創薬や生命科学を扱う領域です。化学・生物・薬理などの基礎に加え、実験や実務実習を行う課程があります。薬剤師国家試験の受験資格は課程により異なります。',
+ '薬学':'医薬品の創製・品質・作用・適正使用などを学ぶ領域です。薬学科と薬科学系課程では修業年限や資格要件が異なるため、大学の課程説明を確認します。',
+ '生命・環境':'生物の仕組み、生態系、環境変化、資源や食料などを扱う領域です。実験・観察・野外調査・データ解析などを通じ、生命と環境の関係を多面的に学びます。',
+ '農学・生命科学':'植物・動物・微生物・食料生産・生命現象などを研究する領域です。実験、栽培・飼育、フィールドワーク、分析、研究室での卒業研究などが学びの柱になります。',
+ '獣医学':'動物の疾病の診断・治療・予防に加え、人と動物、食品衛生、公衆衛生などを扱う専門領域です。基礎獣医学、臨床実習、動物病院等での実習を含む長期の専門教育が行われます。',
+ '水産科学':'水圏の生物・環境、水産資源、養殖、食品・流通などを扱う領域です。実験・実習、海や河川での調査、資源管理や食品科学などを学びます。',
+ '芸術・デザイン':'美術・デザイン・表現・制作などを、技術と理論の両面から学ぶ領域です。作品制作、講評、演習、歴史・理論研究、ポートフォリオ制作などを通じて表現力と構想力を磨きます。',
+ '体育・スポーツ':'身体運動・スポーツ科学・健康・指導法・競技文化などを扱う領域です。実技、運動生理・心理・社会学、測定・分析、指導実習などを組み合わせます。',
+ '国際・地域':'国際関係や地域社会、文化・言語、観光・交流などを複眼的に学ぶ領域です。語学、地域研究、国際比較、調査・実習などを通じて異なる背景を持つ人々や社会を理解します。',
+ '総合・教養':'特定の専門分野に早期に限定せず、複数領域の基礎を学びながら関心を深める領域です。少人数演習、横断型科目、探究・研究などを通じて専門分野を選びます。',
+ '総合選抜・分野選択':'入学時点で専門を固定せず、複数の学問領域を学んだうえで所属先や専門を選ぶ仕組みです。選択時期・要件・進級条件は大学の制度ごとに確認が必要です。',
+ 'データサイエンス・社会課題':'統計・数学・情報技術を用いて、社会や企業の課題をデータから分析する領域です。プログラミング、統計モデリング、データ可視化、実社会の課題を扱う演習などを行います。',
+ '都市・建築・環境':'都市・建築・交通・防災・環境など、人々が暮らす空間や地域の仕組みを扱います。設計演習、測量・調査、環境分析、政策・計画づくりなどを組み合わせます。',
+ '医学・看護':'医学・看護学・保健医療など、人の健康と医療を扱う領域です。基礎科学、専門科目、演習、医療現場での実習などを通じて学びます。学科ごとに取得できる資格と実習要件が異なります。',
+ '人文・社会':'人間の思想・文化・歴史と、社会制度・経済・人間関係などを横断的に考える領域です。文献・資料の読解、社会調査、データ分析、討論など多様な方法を用います。',
+ '教育・心理':'人の発達・学習・心理と教育のあり方を学ぶ領域です。心理学・教育学の理論、調査・実験、学校や地域での観察・実習などを通じて理解を深めます。',
+ '理学・自然科学':'数学・物理・化学・生物などの基礎科学を中心に、自然界の原理や現象を解明する領域です。講義、実験、演習、研究室での探究を通じて専門性を高めます。',
+ '生命科学':'細胞・遺伝子・生物個体・生態系など、生命現象を分子から環境まで幅広く研究する領域です。実験技術、データ解析、研究倫理などを学びます。',
+ '法学・政治':'法制度や政治・行政の仕組み、公共政策や国際関係を扱う領域です。法令・判例・政策文書の分析や討論を通じて、社会課題への解決策を考えます。',
+ '経済・社会':'経済活動と社会構造の関係を、理論・統計・調査などから分析する領域です。地域・企業・国際社会など、複数のスケールで課題を捉えます。',
+ '情報・工学':'情報技術と工学的な設計・開発を組み合わせる領域です。プログラミング、回路・システム、データ処理、設計演習や実験などを行います。',
+ '建築・デザイン':'建築・都市空間・プロダクト・視覚表現などを、機能性・安全性・文化・環境の観点から考えます。設計スタジオ、模型・制作、構造・環境の基礎、作品講評などを学びます。',
+ '人間科学':'人間の行動・心理・身体・社会環境などを学際的に扱う領域です。心理・社会・健康など複数の方法を用いて、人や生活に関わる課題を研究します。',
+ '国際・外国語':'外国語運用能力と、言語圏・地域・国際社会への理解を深める領域です。語学演習、文化・地域研究、翻訳・通訳、留学や実践型学修などを組み合わせます。',
+ '経営・商学':'企業活動、会計、流通、マーケティング、金融、組織運営などを学ぶ領域です。企業事例、財務分析、データ、企画・プレゼンテーションなどを扱います。'
+};
+const fieldDetail=el('section','uni-field-detail-section');
+fieldDetail.append(el('div','eyebrow','ACADEMIC FIELDS / IN-DEPTH'),el('h4','','登録学部の学問領域を詳しく読む'));
+fieldDetail.append(el('p','uni-field-detail-intro','以下はこの大学の登録済み学部・学群に付与した分野ラベルをもとに、学問領域の内容と代表的な学び方を解説したものです。大学固有の授業科目や研究室一覧ではありません。'));
+const fieldDetailGrid=el('div','uni-field-detail-grid');
+facultyFields.forEach((field,index)=>{
+ const card=el('article','uni-field-detail-card');
+ card.append(el('span','uni-field-detail-index',String(index+1).padStart(2,'0')),el('h5','',field));
+ card.append(el('p','',fieldExplain[field]||'この領域では、基礎理論・専門科目・演習・実習・研究などを通じて専門性を深めます。具体的な授業科目や研究内容は、所属学部・学科の最新カリキュラムとシラバスで確認してください。'));
+ const related=facultyItems.filter(item=>item[1]===field).map(item=>item[0]);
+ card.append(el('div','uni-field-related','関連する登録組織：'+related.join('・')));
+ fieldDetailGrid.append(card);
+});
+fieldDetail.append(fieldDetailGrid);
+const fieldMethod=el('div','uni-field-method');
+fieldMethod.append(el('b','','入学後の学びを具体的に調べるポイント'),el('p','','①1年次の基礎科目、②2年次以降の専門科目、③ゼミ・研究室への配属時期、④実験・実習・フィールドワークの有無、⑤卒業研究・卒業制作、⑥取得可能な資格と必要条件、⑦学部・学科ごとのキャンパス配置を確認しましょう。科目名だけでなく、シラバスの到達目標・授業計画・評価方法まで見ると、学びの実態を比較できます。'));
+fieldDetail.append(fieldMethod);
+guide.append(fieldDetail);
 const guideNote=el('p','uni-data-note','この文章は登録済みの大学プロフィール・学部データと、大学選びで確認すべき一般的な観点を整理したものです。入試科目・学費・就職実績など、年度や学部で変わる具体的な数値は推測で補っていません。出願前には必ず最新の公式資料を確認してください。');
 guide.append(guideNote);
 c.append(guide);
@@ -687,6 +748,25 @@ deepCard('12','大学の規模・公開データ',
  ['入学者数・在籍学生数・収容定員','教員数・教員組織・研究者情報','卒業者数・進学者数・就職者数','自己点検・認証評価・財務等の公開情報'],
  portrait,'大学ポートレートで公開データを確認 ↗');
 deep.append(deepGrid);
+/* VER.7.9 — detailed evaluation checklist for a real university comparison */
+const decision=el('section','uni-decision-guide');
+decision.append(el('div','eyebrow','BEFORE YOU APPLY / DEEP CHECKLIST'),el('h4','','志望校を決める前の詳細チェック'));
+const decisionRows=[
+ ['学びの一致','学科名だけでなく、必修科目・専門科目・ゼミ・研究テーマが自分の関心に合うか'],
+ ['入試の相性','必要教科・科目、配点、共通テスト利用割合、記述・面接・小論文の有無'],
+ ['学修環境','授業規模、少人数教育、実験・実習設備、図書館、学修支援'],
+ ['通学と生活','学年ごとのキャンパス、通学時間、交通費、学生寮・住居費'],
+ ['費用全体','入学金・授業料だけでなく、施設費・実習費・教材費・通学費を含む総額'],
+ ['資格と進路','資格取得の条件、実習要件、大学院進学、学部別の卒業後の進路'],
+ ['支援と制度','奨学金、授業料減免、留学、障害学生支援、相談体制'],
+ ['情報の鮮度','資料の年度、改組・新設予定、募集人員や入試科目の変更の有無']
+];
+const decisionGrid=el('div','uni-decision-grid');
+decisionRows.forEach(([title,desc],i)=>{const item=el('article','uni-decision-item');item.append(el('span','uni-decision-number',String(i+1).padStart(2,'0')),el('b','',title),el('p','',desc));decisionGrid.append(item)});
+decision.append(decisionGrid);
+const decisionNote=el('p','uni-decision-note','このチェックリストは比較の観点です。実際の制度・科目・費用・資格要件は大学・学部・年度ごとに異なります。必ず最新の公式募集要項・カリキュラム・学費資料で確認してください。');
+decision.append(decisionNote);
+deep.append(decision);
 const sourceNote=el('div','uni-deep-source-note');
 sourceNote.append(el('b','','データの読み方'),el('p','','このページの大学名・設置区分・所在地・登録済み学部数は folio.exam の登録データを表示しています。各大学の詳細な数値や制度は、大学公式サイト・大学ポートレート等で最新年度の資料を確認してください。検索リンクは公式ドメイン内の資料を探す入口であり、検索結果自体を確定情報として扱わないでください。'));
 deep.append(sourceNote);
