@@ -331,7 +331,7 @@ if(story){
  }
  mediaSection.append(featureGrid);
  const resources=el('div','uni-official-resource-grid');
- [['大学の理念・沿革',story.about],['学長・総長紹介',story.leader],['校歌・大学歌',story.song],['公式動画',story.video||story.about]].forEach(([label,url])=>{if(!url)return;const a=el('a','uni-official-resource');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',label+' ↗'),el('span','','大学公式サイトで確認'));resources.append(a)});
+ [['大学の理念・沿革',story.about],['学長・総長紹介',story.leader],['校歌・大学歌',story.song],['公式動画',story.video||story.about]].forEach(([label,url])=>{if(!url)return;const a=el('a','uni-official-resource');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',label+' ↗'),el('span','',label==='学長・総長紹介'&&story.leaderName?'現職として公式ページに掲載：'+story.leaderName:'大学公式サイトで確認'));resources.append(a)});
  mediaSection.append(resources);
 }else{
  mediaSection.append(el('p','uni-identity-intro','この大学の創立者・学長・校歌・動画などの公式資料は、現在個別確認中です。未確認の写真や動画を推測で表示せず、公式資料の確認後に順次追加します。'));
