@@ -124,9 +124,59 @@ const data=F[x[0]],section=el('section','uni-detail-section faculty-section');co
 if(data){const grid=el('div','faculty-grid');data.items.forEach(([n,field],i)=>{const card=el('article','faculty-card v3-faculty-card');card.append(el('span','faculty-index',String(i+1).padStart(2,'0')),el('span','faculty-field',field),el('b','',n),el('span','faculty-open','学部詳細へ　↗'));const b=el('button','faculty-hit','');b.type='button';b.setAttribute('aria-label',x[0]+' '+n+'の詳細を開く');b.dataset.faculty=n;b.dataset.university=x[0];card.append(b);grid.append(card)});section.append(grid)}c.append(section);
 const noteSection=el('section','uni-detail-section uni-note-section');noteSection.append(el('div','eyebrow','MY NOTES'),el('h3','','この大学についてのメモ'));const notes=readObj(K.notes),ta=el('textarea','note-area');ta.placeholder='気になる学部、入試方式、オープンキャンパス、調べたいことなど';ta.value=notes[x[0]]||'';ta.dataset.note=x[0];noteSection.append(ta);c.append(noteSection);
 c.append(el('p','foot','大学概要・学部情報は掲載範囲に限りがあります。学科・専攻・入試方式・募集要項・学費などは、必ず大学の最新公式情報をご確認ください。'));box.append(c);box.classList.remove('hidden');box.classList.remove('detail-enter');void box.offsetWidth;box.classList.add('detail-enter')}
-function facultyDetail(university,name){const x=D.find(v=>v[0]===university),data=F[university],item=data?.items.find(v=>v[0]===name);if(!x||!item)return;const box=root.querySelector('#udetail');box.replaceChildren();const c=el('div','detail-card faculty-profile');const backBtn=btn('← '+university+' の学部一覧','faculty-back',university);c.append(backBtn,el('div','kicker','FACULTY PROFILE / '+university),el('span','faculty-field',item[1]),el('h2','',item[0]),el('p','muted',university+' · 学部詳細'));const official=el('a','','大学公式の学部・学科情報を確認 ↗');official.href=data.url;official.target='_blank';official.rel='noopener noreferrer';c.append(official);
-const info=el('div','faculty-info-grid');[['学びの分野',item[1]],['学科・専攻・コース','大学公式ページで最新の構成を確認'],['カリキュラム・取得資格','学部公式ページで確認'],['入試・募集要項','年度ごとの選抜方法・科目・配点を確認']].forEach(([a,b])=>{const cell=el('div','faculty-info');cell.append(el('span','eyebrow',a),el('p','',b));info.append(cell)});c.append(info);
-const notes=readObj(K.facultyNotes),key=university+'::'+name,ta=el('textarea','note-area');ta.placeholder='気になる学科・学びたい内容・入試科目・オープンキャンパスなど';ta.value=notes[key]||'';ta.dataset.facultyNote=key;c.append(el('label','','この学部についての自分用メモ'),ta);c.append(el('p','foot','学科・専攻名やカリキュラムなど、未確認の情報は推測で掲載していません。大学公式ページで最新情報を確認してください。'));box.append(c);box.classList.remove('hidden')}
+const MARCH_GUIDE={
+"明治大学":{intro:"「個を強くする大学」を掲げ、幅広い教養と専門性を育てる総合大学。法律・政治経済・商・経営などの社会科学から、文学・国際日本・情報、理工・農・総合数理まで学問領域が広い。",campuses:"駿河台（主に文系学部の上級年次）／和泉（主に文系学部の初年次）／生田（理工・農）／中野（国際日本・総合数理）",focus:"専門分野を深めるだけでなく、他分野との接点をつくりやすい学部構成。学年や学部によって通学キャンパスが変わる場合があるため、学部別の案内を確認。",url:"https://www.meiji.ac.jp/koho/faculty/index.html"},
+"青山学院大学":{intro:"青山・相模原の2キャンパスを軸に、人文・社会・国際・理工・情報・地域系まで幅広い教育を行う総合大学。学部ごとに専門性を深めながら、教養や他者との協働も重視する。",campuses:"青山キャンパス（文・教育人間科学・経済・法・経営・国際政治経済・総合文化政策）／相模原キャンパス（理工・社会情報・地球社会共生・コミュニティ人間科学）",focus:"都心型の青山と、研究・実習環境を備える相模原で学びの環境が異なる。志望学部の4年間のキャンパス配置を確認。",url:"https://www.aoyama.ac.jp/"},
+"立教大学":{intro:"リベラルアーツ教育と国際性を特色とし、人文・社会・自然科学に加えて環境、観光、福祉、心理、スポーツ・ウェルネスまで学びを展開する総合大学。",campuses:"池袋キャンパス（主に文系学部・理学部など）／新座キャンパス（観光・コミュニティ福祉・現代心理・スポーツウエルネスなど）",focus:"学部の専門教育と、幅広い教養・外国語・異文化理解を組み合わせて学ぶ。学部・学科によるキャンパス配置を事前に確認。",url:"https://www.rikkyo.ac.jp/undergraduate/"},
+"中央大学":{intro:"法学をはじめ、経済・商・文学・政策・国際・情報・理工系までを備える総合大学。専門知識を社会課題や実務に結びつける学びを展開する。",campuses:"多摩（文・経済・商・総合政策・国際経営など）／茗荷谷（法）／後楽園（理工系）／市ヶ谷田町（国際情報）ほか。学部・学科により配置が異なる。",focus:"都心キャンパスと多摩キャンパスに学びの場が分かれる。2026年度以降の学部再編・名称・キャンパス情報は最新の公式案内を確認。",url:"https://www.chuo-u.ac.jp/academics/faculties/"},
+"法政大学":{intro:"「自由と進歩」の理念のもと、人文・社会・国際・福祉・スポーツ・デザイン・情報・理工・生命科学まで多彩な学部を展開する総合大学。",campuses:"市ケ谷（法・文・経営・国際文化・人間環境・キャリアデザイン・デザイン工・GISなど）／多摩（経済・社会・現代福祉・スポーツ健康）／小金井（情報科学・理工・生命科学）",focus:"3キャンパスに学部が分かれ、都心型・郊外型・理工系の研究環境に特色がある。学部・学科ごとの所在地と通学年次を確認。",url:"https://www.hosei.ac.jp/kyoiku/gakubu/"}
+};
+Object.assign(PROFILE,Object.fromEntries(Object.entries(MARCH_GUIDE).map(([n,g])=>[n,{...(PROFILE[n]||{}),feature:g.intro,campus:g.campuses,admission:({明治大学:"https://www.meiji.ac.jp/exam/",青山学院大学:"https://www.aoyama.ac.jp/admission/undergraduate/examination/",立教大学:"https://www.rikkyo.ac.jp/admissions/",中央大学:"https://www.chuo-u.ac.jp/admission/",法政大学:"https://nyushi.hosei.ac.jp/"})[n]}])));
+function facultyLearning(university,name,field){
+const f=(field||"").toLowerCase(),n=name;
+const rules=[
+[/法|法律/,"憲法・民法・刑法などの法分野や、社会のルールを支える制度、紛争の予防・解決について学ぶ。法的な考え方を身につけ、判例や具体的な事例を通じて論理的に考える力を養う。","法律・行政・企業法務・公共分野など"],
+[/政治|経済/,"政治制度、政策、経済の仕組み、企業や市場、地域・国際社会の動きを多角的に学ぶ。統計や資料を読み解き、社会の課題を分析する力を育てる。","行政・金融・企業・調査・政策関連など"],
+[/商|経営/,"企業活動、会計、マーケティング、組織運営、流通やビジネスの仕組みを学ぶ。データや事例を使って、組織や市場の課題を考える。","企業・会計・マーケティング・起業・公共分野など"],
+[/文|人文|歴史|心理|社会|異文化|国際|文化|観光|福祉|教育|キャリア|スポーツ/,"人間・文化・社会の成り立ちや変化を、資料・調査・実践を通じて探究する。専門領域に応じて、言語、歴史、心理、社会調査、教育、地域、国際関係などの視点を深める。","教育・文化・出版・観光・福祉・行政・一般企業など"],
+[/理工|情報|数理|科学|生命|農|デザイン工/,"数学・自然科学・情報・工学などの基礎を学び、実験・演習・設計・プログラミング等を通して専門的な課題解決力を養う。学科によって研究対象や実験内容は大きく異なる。","技術・研究開発・IT・製造・建築・環境・大学院進学など"],
+[/地球|環境|コミュニティ|人間環境/,"地域や環境、暮らしと社会の関係を学び、現地調査やデータ分析、政策・実践の視点から課題解決を考える。","地域・環境・行政・NPO・企業・教育など"],
+[/総合政策|政策|国際情報|社会情報/,"社会課題を複数の学問領域から捉え、政策・情報・データ・コミュニケーション等を組み合わせて解決策を考える。","政策・情報・企業・行政・調査・国際関連など"]
+];
+let selected=rules.find(r=>r[0].test(n+" "+f));
+if(!selected)selected=[null,"学部名が示す専門領域を中心に、基礎科目から専門科目へ段階的に学ぶ。講義・演習・実験・実習・ゼミなどの形式は学科や履修モデルによって異なるため、公式カリキュラムで確認する。","専門分野に関連する企業・団体・行政・研究機関・大学院など"];
+return {study:selected[1],career:selected[2]};
+}
+function facultyCampus(university,name){
+const groups={
+"明治大学":[["駿河台","法学部","商学部","政治経済学部","文学部","経営学部"],["和泉","法学部","商学部","政治経済学部","文学部","経営学部","情報コミュニケーション学部"],["生田","理工学部","農学部"],["中野","国際日本学部","総合数理学部"]],
+"青山学院大学":[["青山","文学部","教育人間科学部","経済学部","法学部","経営学部","国際政治経済学部","総合文化政策学部"],["相模原","理工学部","社会情報学部","地球社会共生学部","コミュニティ人間科学部"]],
+"立教大学":[["池袋","文学部","異文化コミュニケーション学部","経済学部","経営学部","理学部","社会学部","法学部"],["新座","観光学部","コミュニティ福祉学部","現代心理学部","スポーツウエルネス学部","環境学部"]],
+"中央大学":[["茗荷谷","法学部"],["後楽園","基幹理工学部","社会理工学部","先進理工学部"],["市ヶ谷田町","国際情報学部"],["多摩","経済学部","商学部","文学部","総合政策学部","国際経営学部"]],
+"法政大学":[["市ケ谷","法学部","文学部","経営学部","国際文化学部","人間環境学部","キャリアデザイン学部","デザイン工学部","グローバル教養学部（GIS）"],["多摩","経済学部","社会学部","現代福祉学部","スポーツ健康学部"],["小金井","情報科学部","理工学部","生命科学部"]]
+};
+const group=(groups[university]||[]).find(g=>g.slice(1).includes(name));
+return group?group[0]+"キャンパス（学部別の年次・学科配置は公式案内を確認）":"学部公式案内で確認";
+}
+function facultyDetail(university,name){
+const x=D.find(v=>v[0]===university),data=F[university],item=data?.items.find(v=>v[0]===name);if(!x||!item)return;
+const box=root.querySelector('#udetail');box.replaceChildren();
+const c=el('article','detail-card faculty-profile faculty-profile-v41');
+const backBtn=btn('← '+university+' の学部一覧','faculty-back',university);
+c.append(backBtn,el('div','kicker','FACULTY PROFILE / FOLIO.EXAM'),el('span','faculty-field',item[1]),el('h2','',item[0]),el('p','muted',university+' · 学部・組織ガイド'));
+const guide=MARCH_GUIDE[university],learning=facultyLearning(university,name,item[1]);
+const campus=facultyCampus(university,name);
+const hero=el('div','faculty-summary-v41');hero.append(el('span','eyebrow','FIELD OVERVIEW'),el('p','',learning.study));c.append(hero);
+const info=el('div','faculty-info-grid faculty-info-grid-v41');
+[['学びの分野',item[1]],['主なキャンパス',campus],['学科・専攻・コース','学科・専攻の最新一覧は大学公式ページで確認'],['授業・研究のイメージ','講義・演習・実験・実習・ゼミなど。具体的な構成は学科・年度により異なる'],['卒業後の進路の例',learning.career],['入試・募集要項','選抜方式・科目・配点・日程は入試年度の公式要項を確認']].forEach(([a,b])=>{const cell=el('div','faculty-info');cell.append(el('span','eyebrow',a),el('p','',b));info.append(cell)});c.append(info);
+const tip=el('section','faculty-next-v41');tip.append(el('h3','','志望校研究でチェックしたいこと'),el('ul','',''));const ul=tip.querySelector('ul');
+['学科・専攻ごとの必修科目と選択科目','1・2年次と3・4年次で学ぶ内容の変化','ゼミ・研究室、実験・実習、留学や資格支援の有無','卒業研究・卒業論文のテーマ例','入試方式ごとの受験科目・配点・出願条件'].forEach(v=>ul.append(el('li','',v)));c.append(tip);
+const links=el('div','faculty-official-actions');const official=el('a','faculty-official-primary','大学公式の学部・学科情報を確認 ↗');official.href=data.url;official.target='_blank';official.rel='noopener noreferrer';links.append(official);
+const guideLink=el('a','faculty-official-secondary','大学公式トップ ↗');guideLink.href=x[4];guideLink.target='_blank';guideLink.rel='noopener noreferrer';links.append(guideLink);c.append(links);
+const notes=readObj(K.facultyNotes),key=university+'::'+name,ta=el('textarea','note-area');ta.placeholder='気になる学科・学びたい内容・入試科目・オープンキャンパスなど';ta.value=notes[key]||'';ta.dataset.facultyNote=key;c.append(el('label','','この学部についての自分用メモ'),ta);
+c.append(el('p','foot','このページは学部選びのための概要ガイドです。学科・専攻・カリキュラム・取得資格・就職実績・入試情報は、学部・年度で異なります。最新の公式情報を必ず確認してください。'));
+box.append(c);box.classList.remove('hidden');box.classList.remove('detail-enter');void box.offsetWidth;box.classList.add('detail-enter');
+}
 function back(){root.remove();root=null;document.body.style.overflow='';const gate=document.getElementById('examAuthGate');if(gate)gate.style.visibility=''}
 document.addEventListener('click',e=>{const mode=e.target.closest('#examAuthGate [data-mode="university"]');if(mode){e.preventDefault();e.stopImmediatePropagation();mount();return}const b=e.target.closest('#folioUniversityPortal button');if(!b)return;if(b.hasAttribute('data-back')){back();return}if(b.dataset.tab){show(b.dataset.tab);return}if(b.dataset.go){show(b.dataset.go);return}if(b.hasAttribute('data-reset')){q='';pref=kind='all';root.querySelector('#uq').value='';root.querySelector('#up').value=root.querySelector('#uk').value='all';results();return}if(b.dataset.detail){detail(b.dataset.detail);return}if(b.dataset.faculty){facultyDetail(b.dataset.university,b.dataset.faculty);return}if(b.dataset.facultyBack){detail(b.dataset.facultyBack);return}if(b.dataset.fav){const a=read(K.fav),v=b.dataset.fav;save(K.fav,a.includes(v)?a.filter(x=>x!==v):[...a,v]);results();return}if(b.dataset.compare){const a=read(K.cmp),v=b.dataset.compare;save(K.cmp,a.includes(v)?a.filter(x=>x!==v):a.length<6?[...a,v]:a);results();return}if(b.dataset.unfav||b.dataset.uncmp){const k=b.dataset.unfav?K.fav:K.cmp,v=b.dataset.unfav||b.dataset.uncmp;save(k,read(k).filter(x=>x!==v));compare();return}if(b.hasAttribute('data-save-score')){const o={};root.querySelectorAll('[data-score]').forEach(i=>o[i.dataset.score]=i.value===''?'':Math.min(Number(i.dataset.max)||0,Math.max(0,Number(i.value)||0)));save(K.score,o);root.querySelector('#ustatus').textContent='得点をこの端末に保存しました。';home();return}if(b.dataset.deleteRecord){const [key,index]=b.dataset.deleteRecord.split(':');const a=read(key);a.splice(Number(index),1);save(key,a);({[K.mock]:mocks,[K.plan]:schedule,[K.paper]:papers}[key]||(()=>{}))();return}if(b.dataset.close)root.querySelector('#udetail').classList.add('hidden')},true);
 document.addEventListener('submit',e=>{if(!root||!root.contains(e.target))return;e.preventDefault();const f=e.target,fd=new FormData(f),v=Object.fromEntries(fd.entries());if(f.id==='mockForm'){const a=read(K.mock);a.push(v);save(K.mock,a);f.reset();mocks()}if(f.id==='planForm'){const a=read(K.plan);a.push(v);save(K.plan,a);f.reset();schedule();home()}if(f.id==='paperForm'){const a=read(K.paper);a.push(v);save(K.paper,a);f.reset();papers();home()}});
