@@ -1157,3 +1157,13 @@
 .uni-data-quality-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .uni-data-quality-card{min-width:0}
 @media(max-width:600px){.faculty-department-catalog ul{grid-template-columns:1fr}.faculty-department-catalog{padding:14px}}
+
+/* VER.6.4 — data completeness audit panel */
+.uni-coverage-panel{margin:16px 0 20px;padding:16px;border:1px solid var(--line,#dedede);border-radius:16px;background:var(--surface,#fff)}
+.uni-coverage-lead{margin:7px 0 12px;color:var(--muted,#666);font-size:.9rem;line-height:1.65}
+.uni-coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:9px}
+.uni-coverage-item{display:flex;flex-direction:column;gap:5px;padding:11px 12px;border-radius:11px;background:var(--surface-soft,#f6f6f6);min-width:0}
+.uni-coverage-item span{font-size:.82rem;color:var(--muted,#666)}
+.uni-coverage-item b{font-size:.86rem;font-weight:650}
+.uni-coverage-item b.is-linked{color:#27734a}
+.uni-coverage-item b.is-pending{color:#8a6428}
