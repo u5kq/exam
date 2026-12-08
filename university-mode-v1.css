@@ -456,3 +456,27 @@
 #folioUniversityPortal .faculty-profile-v41 .foot{font-size:11px;line-height:1.8;color:#777b83;margin-top:18px}
 @media(max-width:620px){#folioUniversityPortal .faculty-info-grid-v41{grid-template-columns:1fr}#folioUniversityPortal .faculty-summary-v41{padding:16px}#folioUniversityPortal .faculty-summary-v41 p{font-size:13px}#folioUniversityPortal .faculty-next-v41{padding:16px}#folioUniversityPortal .faculty-official-actions{display:grid;grid-template-columns:1fr}#folioUniversityPortal .faculty-official-actions a{width:100%}}
 @media(prefers-reduced-motion:reduce){#folioUniversityPortal .faculty-profile-v41 *{scroll-behavior:auto!important;transition:none!important}}
+
+/* University Mode VER.4.2 — navigation, discovery and candidate UX */
+#folioUniversityPortal .quick-filters{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 10px}
+#folioUniversityPortal .quick-filter{appearance:none;border:1px solid #e3e4e7;background:#fff;color:#41454d;border-radius:999px;padding:9px 14px;font:inherit;font-size:11px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+#folioUniversityPortal .quick-filter:first-child{background:#202329;color:#fff;border-color:#202329}
+#folioUniversityPortal .quick-filter:active{transform:scale(.97)}
+#folioUniversityPortal .quick-filter:focus-visible,#folioUniversityPortal button:focus-visible,#folioUniversityPortal a:focus-visible{outline:3px solid #9bb9e8;outline-offset:3px}
+#folioUniversityPortal .count{min-height:22px;font-size:12px;color:#737780;font-weight:700}
+#folioUniversityPortal .candidate-summary{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#folioUniversityPortal .candidate-summary b{display:inline-flex;padding:10px 13px;border-radius:12px;background:#f1f2f4;color:#3f4249;font-size:12px}
+#folioUniversityPortal .candidate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+#folioUniversityPortal .candidate-card{min-width:0;padding:18px;border:1px solid #e6e7e9;border-radius:17px;background:#fff;box-shadow:0 5px 18px #20242b08}
+#folioUniversityPortal .candidate-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#folioUniversityPortal .candidate-kind{font-size:10px;font-weight:800;letter-spacing:.04em;color:#525761;background:#f0f1f3;padding:6px 9px;border-radius:999px}
+#folioUniversityPortal .candidate-location{font-size:10px;color:#858a93}
+#folioUniversityPortal .candidate-card h3{font-size:17px;letter-spacing:-.035em;margin:15px 0 7px}
+#folioUniversityPortal .candidate-desc{font-size:12px;line-height:1.8;color:#737780;min-height:42px}
+#folioUniversityPortal .candidate-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+#folioUniversityPortal .candidate-actions .action{font-size:11px;min-height:38px}
+#folioUniversityPortal .empty{padding:26px;border:1px dashed #d9dce1;border-radius:16px;background:#fafbfc}
+#folioUniversityPortal .empty .muted{font-size:12px;line-height:1.7}
+#folioUniversityPortal .empty .action{margin-top:10px}
+@media(max-width:650px){#folioUniversityPortal .candidate-grid{grid-template-columns:1fr}#folioUniversityPortal .candidate-card{padding:15px}#folioUniversityPortal .candidate-desc{min-height:0}#folioUniversityPortal .quick-filters{gap:6px}#folioUniversityPortal .quick-filter{padding:8px 11px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){#folioUniversityPortal .quick-filter{transition:none}}
