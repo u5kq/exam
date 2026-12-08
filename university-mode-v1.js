@@ -480,7 +480,7 @@ D.forEach(row=>{
  entry.sources={
   academics:entry.academics,
   academics2027:profile.academics2027||entry.academics,
-  admissions:profile.admission||row[4],
+  admissions:(profile.admission&&profile.admission!==row[4])?profile.admission:onSite('2027年度 入試要項 募集要項'),
   campus:onSite('キャンパス 学部 所在地'),
   tuition:profile.tuition||onSite('2027年度 学費 授業料 奨学金'),
   career:onSite('進路 就職状況 学部別'),
@@ -496,7 +496,7 @@ D.forEach(row=>{
   campusByFaculty:(name in {明治大学:1,青山学院大学:1,立教大学:1,中央大学:1,法政大学:1})?'partial':'not-verified',
   tuition2027:profile.tuition?'official-2027-document-linked':'not-verified',
   academics2027:profile.academics2027?'official-2027-brochure-linked':'official-current-page-linked',
-  admission2027:profile.admission?'official-page-linked':'official-page-required',
+  admission2027:(profile.admission&&profile.admission!==row[4])?'official-page-linked':'not-verified',
   deviation2027:'external-reference-required',
   careerByFaculty:'not-verified',
   pastQuestionsByFaculty:'not-verified',
