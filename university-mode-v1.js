@@ -177,7 +177,7 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.5.8 ADVANCED SEARCH</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.5.9 UNIVERSITY DEEP DIVE</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
@@ -468,6 +468,78 @@ if(story){
 }
 mediaSection.append(el('p','uni-data-note','写真・映像・音源は大学公式の公開資料を優先しています。画像の権利・利用条件は各大学の案内に従い、校歌の歌詞や音源は無断転載しません。学長等の役職・氏名は変更されるため、掲載情報の基準日と公式ページを必ず確認してください。'));
 c.append(mediaSection);
+
+/* VER.5.9 — comprehensive university information center */
+const deep=el('section','uni-detail-section uni-deep-dive');
+deep.append(el('div','eyebrow','UNIVERSITY INTELLIGENCE / COMPLETE GUIDE'),el('h3','','大学を理解するための総合データ'));
+deep.append(el('p','uni-deep-lead','大学選びに必要な情報を、教育・入試・費用・環境・進路の順に整理しました。大学ごとに公開状況が異なるため、確認できる事実と公式資料で確認すべき項目を分けて掲載しています。'));
+const deepGrid=el('div','uni-deep-grid');
+const deepCard=(no,title,summary,checklist,url,label)=>{
+ const card=el('article','uni-deep-card');
+ card.append(el('span','uni-deep-no',no),el('h4','',title),el('p','',summary));
+ const ul=el('ul','');checklist.forEach(v=>ul.append(el('li','',v)));card.append(ul);
+ if(url){const a=el('a','uni-deep-link',label||'大学公式資料を確認 ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';card.append(a)}
+ deepGrid.append(card);
+};
+const hostDeep=(()=>{try{return new URL(x[4]).hostname.replace(/^www\./,'')}catch(e){return ''}})();
+const officialDeep=(words)=>'https://www.google.com/search?q='+encodeURIComponent('site:'+hostDeep+' '+x[0]+' '+words);
+const portrait='https://jpcup.niad.ac.jp/';
+const fCount=facultyItems.length;
+const fieldSummary=facultyFields.length?facultyFields.join('・'):'学部・学群ごとの専門分野';
+deepCard('01','大学の理念・教育方針',
+ profile.feature||x[0]+'の教育理念・特色は大学公式の案内で確認できます。',
+ ['建学の精神・大学の使命','ディプロマ・ポリシー（卒業認定・学位授与方針）','カリキュラム・ポリシー（教育課程編成方針）','アドミッション・ポリシー（入学者受入方針）'],
+ officialDeep('建学の精神 教育理念 3つのポリシー'),'理念・3つのポリシーを確認 ↗');
+deepCard('02','学部・学科・専攻',
+ fCount?('現在、学部・学群等を'+fCount+'組織登録。登録済みの学びの領域は'+fieldSummary+'などです。'): '学部・学群の個別登録は準備中です。大学公式の学士課程一覧を基準に確認してください。',
+ ['学部・学科・専攻・コースの正式名称','学べる専門分野と学位','学科ごとの定員・募集単位','学年ごとの所属キャンパス'],
+ F[x[0]]?.url||officialDeep('学部 学科 学士課程'),'学部・学科の公式一覧 ↗');
+deepCard('03','授業・カリキュラム・研究',
+ '学部名だけで判断せず、4年間の授業構成や研究テーマまで確認すると、入学後の学びを具体的にイメージできます。',
+ ['必修・選択科目と履修モデル','ゼミ・研究室・卒業研究のテーマ','実験・実習・フィールドワークの内容','シラバス・授業時間割・学修成果'],
+ officialDeep('カリキュラム シラバス 研究室 卒業研究'),'授業・研究内容を確認 ↗');
+deepCard('04','入試方式・出願条件',
+ '入試科目・配点・出願条件は、学部・学科・方式・年度によって異なります。最新の募集要項を基準にしてください。',
+ ['一般選抜・共通テスト利用方式','総合型選抜・学校推薦型選抜','教科・科目・配点・試験日程','出願資格・併願条件・検定料'],
+ profile.admission||x[4],'最新の入試情報・募集要項 ↗');
+deepCard('05','偏差値・入試難易度・過去問',
+ '偏差値や共通テスト得点率は大学公式の合格保証値ではなく、予備校・模試会社による年度・方式別の目安です。',
+ ['掲載元・年度・入試方式をそろえて比較','学部・学科・日程別のボーダーライン','大学が公開する過去の入試問題','赤本など市販過去問題集の収録年度'],
+ 'https://www.keinet.ne.jp/exam/ranking/','河合塾の入試難易予想 ↗');
+deepCard('06','学費・奨学金・経済支援',
+ '初年度納付金だけでなく、卒業までの総額や学部独自の実習費、通学・住居費も含めて検討します。',
+ ['入学金・授業料・施設設備費','実験・実習・教材・諸会費','給付型・貸与型奨学金と授業料減免','分納・延納・家計急変時の支援'],
+ profile.tuition||officialDeep('学費 授業料 奨学金 学生納付金'),'学費・奨学金の公式情報 ↗');
+deepCard('07','キャンパス・通学環境',
+ profile.campus||'キャンパスの所在地・アクセス・学部配置は大学公式の案内で確認してください。',
+ ['学部・学科ごとのキャンパスと通学年次','最寄り駅・バス・通学アクセス','図書館・実験施設・学習スペース','学生寮・周辺環境・バリアフリー'],
+ officialDeep('キャンパス アクセス 学生寮 施設'),'キャンパス・施設案内 ↗');
+deepCard('08','資格・免許・学びの支援',
+ '資格取得の可否は学科・履修条件・実習・国家試験受験資格などで異なります。取得可能と目指せる資格を区別して確認します。',
+ ['教員免許・学芸員などの課程','国家資格・受験資格・実習要件','語学・学修・レポート作成支援','障害学生支援・健康相談・修学相談'],
+ officialDeep('取得できる資格 教職課程 学修支援 学生支援'),'資格・学生支援を確認 ↗');
+deepCard('09','留学・国際交流',
+ '留学制度は、協定校・派遣期間・語学要件・費用負担・単位認定の条件まで確認します。',
+ ['交換留学・短期研修・海外実習','協定校と募集人数','奨学金・渡航費・現地費用','留学中の単位認定・卒業時期への影響'],
+ officialDeep('国際交流 留学 協定校 海外研修'),'留学・国際交流の公式案内 ↗');
+deepCard('10','学生生活・課外活動',
+ '授業以外の時間の過ごし方も、大学生活の満足度や学びの広がりに関わります。',
+ ['サークル・部活動・学生自治','学園祭・大学行事・ボランティア','学生相談・健康管理・食堂・購買','アルバイト・住居・生活サポート'],
+ officialDeep('学生生活 課外活動 サークル 学生寮'),'学生生活の公式案内 ↗');
+deepCard('11','就職・進路・卒業後',
+ '大学全体の就職率だけでなく、学部別の進路や大学院進学、就職者数の集計対象を確認します。',
+ ['学部・学科別の就職先・業界','大学院進学・資格試験・公務員','キャリアセンター・インターンシップ','就職率の分母・集計年度・進路未決定者'],
+ officialDeep('就職実績 進路状況 キャリア支援 卒業生'),'進路・キャリア情報 ↗');
+deepCard('12','大学の規模・公開データ',
+ '学生数・入学者数・教職員数・卒業後の進路など、大学の公表データを確認できます。年度と集計方法を必ず併記して読みます。',
+ ['入学者数・在籍学生数・収容定員','教員数・教員組織・研究者情報','卒業者数・進学者数・就職者数','自己点検・認証評価・財務等の公開情報'],
+ portrait,'大学ポートレートで公開データを確認 ↗');
+deep.append(deepGrid);
+const sourceNote=el('div','uni-deep-source-note');
+sourceNote.append(el('b','','データの読み方'),el('p','','このページの大学名・設置区分・所在地・登録済み学部数は folio.exam の登録データを表示しています。各大学の詳細な数値や制度は、大学公式サイト・大学ポートレート等で最新年度の資料を確認してください。検索リンクは公式ドメイン内の資料を探す入口であり、検索結果自体を確定情報として扱わないでください。'));
+deep.append(sourceNote);
+c.append(deep);
+
 const data=F[x[0]],section=el('section','uni-detail-section faculty-section');const head=el('div','faculty-section-head');head.append(el('div','eyebrow','FACULTY DIRECTORY'),el('h3','',data?'学部・学群・学院から、学びを探す':'学部情報を準備中'));section.append(head,el('p','muted',data?'掲載組織を選択すると、分野・公式情報・自分用メモを確認できます。':'この大学の学部一覧は現在準備中です。大学公式サイトで最新の学部・学科情報をご確認ください。'));
 if(data){const grid=el('div','faculty-grid');data.items.forEach(([n,field],i)=>{const card=el('article','faculty-card v3-faculty-card');card.append(el('span','faculty-index',String(i+1).padStart(2,'0')),el('span','faculty-field',field),el('b','',n),el('span','faculty-open','学部詳細へ　↗'));const b=el('button','faculty-hit','');b.type='button';b.setAttribute('aria-label',x[0]+' '+n+'の詳細を開く');b.dataset.faculty=n;b.dataset.university=x[0];card.append(b);grid.append(card)});section.append(grid)}c.append(section);
 const books=el('section','uni-detail-section uni-redbook-section');books.append(el('div','eyebrow','PAST EXAM / RED BOOK'),el('h3','','赤本・大学入試の過去問'),el('p','uni-redbook-intro','大学名で刊行状況・対象学部・収載年度を確認できます。掲載・販売状況は学部や方式によって異なるため、購入前に必ず書籍詳細を確認してください。'));
