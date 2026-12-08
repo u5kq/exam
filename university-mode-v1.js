@@ -182,7 +182,7 @@ root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
-<section class="panel" data-view="home"><div class="section-head"><div><div class="eyebrow">YOUR ADMISSIONS HUB</div><h2>受験準備ダッシュボード</h2><p class="muted">候補校・得点・予定をまとめて確認できます。</p></div><span class="release-chip">VER.7.6 VERIFIED UNIVERSITY DATA</span></div><div class="dash-stats" id="udashStats"></div><div class="dash-grid"><div class="dash-card"><div class="eyebrow">MY UNIVERSITY LIST</div><h3>志望校リスト</h3><div id="udashSchools"></div><button class="text-link" data-go="compare">志望校を確認 →</button></div><div class="dash-card"><div class="eyebrow">UPCOMING</div><h3>直近の予定</h3><div id="udashEvents"></div><button class="text-link" data-go="schedule">予定を管理 →</button></div><div class="dash-card"><div class="eyebrow">COMMON TEST</div><h3>共通テスト得点</h3><div id="udashScore"></div><button class="text-link" data-go="scores">得点を記録 →</button></div><div class="dash-card"><div class="eyebrow">STUDY LOG</div><h3>過去問の取り組み</h3><div id="udashPapers"></div><button class="text-link" data-go="papers">記録を追加 →</button></div></div></section>
+<section class="panel" data-view="home"><div class="section-head"><div><div class="eyebrow">YOUR ADMISSIONS HUB</div><h2>受験準備ダッシュボード</h2><p class="muted">候補校・得点・予定をまとめて確認できます。</p></div><span class="release-chip">VER.7.8 UNIVERSITY EXPERIENCE</span></div><div class="dash-stats" id="udashStats"></div><div class="dash-grid"><div class="dash-card"><div class="eyebrow">MY UNIVERSITY LIST</div><h3>志望校リスト</h3><div id="udashSchools"></div><button class="text-link" data-go="compare">志望校を確認 →</button></div><div class="dash-card"><div class="eyebrow">UPCOMING</div><h3>直近の予定</h3><div id="udashEvents"></div><button class="text-link" data-go="schedule">予定を管理 →</button></div><div class="dash-card"><div class="eyebrow">COMMON TEST</div><h3>共通テスト得点</h3><div id="udashScore"></div><button class="text-link" data-go="scores">得点を記録 →</button></div><div class="dash-card"><div class="eyebrow">STUDY LOG</div><h3>過去問の取り組み</h3><div id="udashPapers"></div><button class="text-link" data-go="papers">記録を追加 →</button></div></div></section>
 <section class="panel hidden" data-view="search"><div class="section-head"><div><div class="eyebrow">UNIVERSITY DIRECTORY</div><h2>大学データベース</h2><p class="muted">大学名・地域・設置区分・分野から検索できます。</p></div><span class="release-chip">掲載校 <b id="ucount">38</b></span></div><div class="filters"><div class="wide"><label>大学名・地域・分野</label><input id="uq" type="search" placeholder="例：横浜、理工、東京大学"></div><div><label>地域</label><select id="up"><option value="all">すべて</option><option>北海道</option><option>宮城県</option><option>茨城県</option><option>東京都</option><option>神奈川県</option><option>愛知県</option><option>京都府</option><option>大阪府</option><option>福岡県</option><option>埼玉県</option><option>群馬県</option><option>兵庫県</option><option>滋賀県</option><option>千葉県</option><option>福島県</option></select></div><div><label>設置区分</label><select id="uk"><option value="all">すべて</option><option>国立</option><option>公立</option><option>私立</option></select></div><button class="action" data-reset>リセット</button></div><div class="quick-filters" aria-label="クイック検索"><button type="button" class="quick-filter" data-march>MARCH 5校</button><button type="button" class="quick-filter" data-group="日東駒専">日東駒専</button><button type="button" class="quick-filter" data-group="成成明学獨國武">成成明学獨國武</button><button type="button" class="quick-filter" data-group="関関同立">関関同立</button><button type="button" class="quick-filter" data-group="理工系">理工系大学</button><button type="button" class="quick-filter" data-filter="理工">理工系</button><button type="button" class="quick-filter" data-filter="国際">国際系</button><button type="button" class="quick-filter" data-filter="医">医療系</button><button type="button" class="quick-filter" data-filter="all">すべて表示</button></div><div class="advanced-filters" aria-label="詳細な検索条件">
 <div class="advanced-heading"><div><span class="eyebrow">REFINE YOUR SEARCH</span><b>条件を追加して絞り込む</b></div><span class="advanced-hint">複数条件の組み合わせに対応</span></div>
 <div class="advanced-grid">
@@ -288,6 +288,38 @@ const facts=el('div','uni-fact-grid');
 [['設置区分',x[2]],['所在地',x[1]],['学部・学群等',F[x[0]]?F[x[0]].items.length+'組織':'公式情報を確認'],['データ登録','38校共通フォーマット']].forEach(([k,v])=>{const f=el('div','uni-fact');f.append(el('span','',k),el('b','',v));facts.append(f)});summary.append(facts);
 summary.append(el('p','uni-profile-description',profile.feature||'大学の教育・研究内容は公式情報をご確認ください。'));
 const campus=el('div','uni-campus-fact');campus.append(el('span','eyebrow','CAMPUS GUIDE'),el('p','',profile.campus||'キャンパス情報は大学公式サイトでご確認ください。'));summary.append(campus);
+/* VER.7.8 — visual learning map generated from each university's registered faculty structure */
+const learning=el('section','uni-learning-map');
+const learningHead=el('div','uni-learning-map-head');
+learningHead.append(el('span','eyebrow','LEARNING LANDSCAPE'),el('h4','','この大学で広がる学び'));
+learning.append(learningHead);
+const learningItems=F[x[0]]?.items||[];
+const groupedLearning=new Map();
+learningItems.forEach(item=>{const field=item[1]||'その他';if(!groupedLearning.has(field))groupedLearning.set(field,[]);groupedLearning.get(field).push(item)});
+const learningGrid=el('div','uni-learning-grid');
+groupedLearning.forEach((items,field)=>{
+ const tile=el('article','uni-learning-tile');
+ const tileHead=el('div','uni-learning-tile-head');
+ tileHead.append(el('span','uni-learning-count',String(items.length).padStart(2,'0')),el('b','',field));
+ tile.append(tileHead);
+ const names=el('div','uni-learning-names');
+ items.forEach(item=>{
+  const chip=el('span','uni-learning-chip',item[0]);names.append(chip);
+ });
+ tile.append(names);
+ const registeredDepartments=items.flatMap(item=>Array.isArray(item[2])?item[2].map(dep=>({faculty:item[0],name:dep})):[]);
+ if(registeredDepartments.length){
+  const depWrap=el('div','uni-learning-departments');
+  depWrap.append(el('span','uni-learning-subtitle','登録済み学科'));
+  registeredDepartments.forEach(dep=>depWrap.append(el('span','uni-learning-department',dep.faculty+' · '+dep.name)));
+  tile.append(depWrap);
+ }
+ learningGrid.append(tile);
+});
+learning.append(learningGrid);
+const learningFoot=el('p','uni-learning-foot',learningItems.some(item=>Array.isArray(item[2]))?'学部・学科名は大学公式資料で確認できた範囲を掲載。その他の学科・専攻・コースは各学部の詳細・公式案内で確認してください。':'ここでは登録済みの学部・学群等と学問領域を整理しています。学科・専攻・コースの全件一覧を意味するものではありません。最新の組織構成は大学公式の学部案内で確認してください。');
+learning.append(learningFoot);
+summary.append(learning);
 const quick=el('div','uni-official-links');[['学部・学科','academics'],['入試・募集要項','admission'],[profile.tuition?'学費・奨学金':'大学公式サイト',profile.tuition?'tuition':'home']].forEach(([label,key])=>{const a=el('a','uni-source-link',label+' ↗');a.href=key==='academics'?(F[x[0]]?.url||x[4]):key==='admission'?(profile.admission||x[4]):(profile.tuition||x[4]);a.target='_blank';a.rel='noopener noreferrer';quick.append(a)});summary.append(quick);
 const sourceLinks=el('div','uni-official-links');
 [['大学公式サイト',x[4]],['学部・学科の公式情報',F[x[0]]?.url||x[4]],['入試・募集要項',profile.admission||x[4]],['大学ポートレート','https://jpcup.niad.ac.jp/']].forEach(([label,url])=>{const a=el('a','uni-source-link',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';sourceLinks.append(a)});
@@ -480,6 +512,7 @@ const storyProfiles={
  leaderName:"学長・馬塲杉夫（任期：2025年9月～2028年8月）",
  song:"https://www.senshu-u.ac.jp/news/nid00012021.html",
  video:"https://www.senshu-u.ac.jp/about/introduction/",
+ videoId:"mXyqprW0JUk",
  description:"4人の創立者と1880年の専修学校開学、日本語による経済学・法律学教育の先駆けとなった歴史、現職学長、校歌の誕生秘話を紹介します。"
 }
 };
@@ -492,6 +525,7 @@ Object.keys(UNIVERSITY_DATA_INDEX).forEach(name=>{
  UNIVERSITY_DATA_INDEX[name].coverage.history=storyProfiles[name]?.founderNote?'partially-registered':'official-source-linked';
 });
 const story=storyProfiles[x[0]];
+/* VER.7.8 — verified media policy: use university-published video IDs only; campus images retain visible source credits */
 /* VER.6.1 — rich in-page university discovery */
 /* Source-backed 2027 reference links: verified official publication pages */
 if(x[0]==='明治大学'){
