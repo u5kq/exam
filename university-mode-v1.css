@@ -869,3 +869,22 @@
  #folioUniversityPortal #udetail.detail-enter{animation:none}
  #folioUniversityPortal .uni-identity-card{transition:none}
 }
+
+
+/* VER.5.6 — university detail pages are readable editorial profiles, not link directories */
+#folioUniversityPortal .uni-written-guide{background:#fff}
+#folioUniversityPortal .uni-guide-lead{max-width:900px;margin:0 0 19px;color:#343b45;font-size:14px;line-height:2.05;font-weight:550}
+#folioUniversityPortal .uni-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#folioUniversityPortal .uni-guide-card{min-width:0;padding:17px 18px;border:1px solid #e8eaee;border-radius:14px;background:#fafbfc}
+#folioUniversityPortal .uni-guide-card>.eyebrow{display:block;margin-bottom:8px;color:#858b95;font-size:9px;font-weight:800;letter-spacing:.12em}
+#folioUniversityPortal .uni-guide-card h4{margin:0 0 9px;color:#20252d;font-size:15px;line-height:1.5;letter-spacing:-.02em}
+#folioUniversityPortal .uni-guide-card p{margin:0;color:#515965;font-size:12px;line-height:2.05;overflow-wrap:anywhere}
+#folioUniversityPortal .uni-guide-link{display:inline-flex;margin-top:12px;padding-top:9px;border-top:1px solid #e6e8ec;color:#525d6b;font-size:10px;text-decoration:none}
+#folioUniversityPortal .uni-guide-link:hover{text-decoration:underline;text-underline-offset:3px}
+#folioUniversityPortal .uni-identity-card small{display:inline-block;margin-top:8px;color:#8b919a;font-size:9px}
+@media(max-width:650px){
+ #folioUniversityPortal .uni-guide-grid{grid-template-columns:1fr;gap:8px}
+ #folioUniversityPortal .uni-guide-card{padding:14px}
+ #folioUniversityPortal .uni-guide-lead{font-size:12px;line-height:1.95}
+ #folioUniversityPortal .uni-guide-card p{font-size:12px;line-height:1.95}
+}
