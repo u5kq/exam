@@ -177,11 +177,11 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.5.3 UNIVERSITY STORY EXPANSION</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.5.4 UNIVERSITY HISTORY & MEDIA</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
-<section class="panel" data-view="home"><div class="section-head"><div><div class="eyebrow">YOUR ADMISSIONS HUB</div><h2>受験準備ダッシュボード</h2><p class="muted">候補校・得点・予定をまとめて確認できます。</p></div><span class="release-chip">VER.5.3 UNIVERSITY STORY EXPANSION</span></div><div class="dash-stats" id="udashStats"></div><div class="dash-grid"><div class="dash-card"><div class="eyebrow">MY UNIVERSITY LIST</div><h3>志望校リスト</h3><div id="udashSchools"></div><button class="text-link" data-go="compare">志望校を確認 →</button></div><div class="dash-card"><div class="eyebrow">UPCOMING</div><h3>直近の予定</h3><div id="udashEvents"></div><button class="text-link" data-go="schedule">予定を管理 →</button></div><div class="dash-card"><div class="eyebrow">COMMON TEST</div><h3>共通テスト得点</h3><div id="udashScore"></div><button class="text-link" data-go="scores">得点を記録 →</button></div><div class="dash-card"><div class="eyebrow">STUDY LOG</div><h3>過去問の取り組み</h3><div id="udashPapers"></div><button class="text-link" data-go="papers">記録を追加 →</button></div></div></section>
+<section class="panel" data-view="home"><div class="section-head"><div><div class="eyebrow">YOUR ADMISSIONS HUB</div><h2>受験準備ダッシュボード</h2><p class="muted">候補校・得点・予定をまとめて確認できます。</p></div><span class="release-chip">VER.5.4 UNIVERSITY HISTORY & MEDIA</span></div><div class="dash-stats" id="udashStats"></div><div class="dash-grid"><div class="dash-card"><div class="eyebrow">MY UNIVERSITY LIST</div><h3>志望校リスト</h3><div id="udashSchools"></div><button class="text-link" data-go="compare">志望校を確認 →</button></div><div class="dash-card"><div class="eyebrow">UPCOMING</div><h3>直近の予定</h3><div id="udashEvents"></div><button class="text-link" data-go="schedule">予定を管理 →</button></div><div class="dash-card"><div class="eyebrow">COMMON TEST</div><h3>共通テスト得点</h3><div id="udashScore"></div><button class="text-link" data-go="scores">得点を記録 →</button></div><div class="dash-card"><div class="eyebrow">STUDY LOG</div><h3>過去問の取り組み</h3><div id="udashPapers"></div><button class="text-link" data-go="papers">記録を追加 →</button></div></div></section>
 <section class="panel hidden" data-view="search"><div class="section-head"><div><div class="eyebrow">UNIVERSITY DIRECTORY</div><h2>大学データベース</h2><p class="muted">大学名・地域・設置区分・分野から検索できます。</p></div><span class="release-chip">掲載校 <b id="ucount">38</b></span></div><div class="filters"><div class="wide"><label>大学名・地域・分野</label><input id="uq" type="search" placeholder="例：横浜、理工、東京大学"></div><div><label>地域</label><select id="up"><option value="all">すべて</option><option>北海道</option><option>宮城県</option><option>茨城県</option><option>東京都</option><option>神奈川県</option><option>愛知県</option><option>京都府</option><option>大阪府</option><option>福岡県</option><option>埼玉県</option><option>群馬県</option><option>兵庫県</option><option>滋賀県</option><option>千葉県</option><option>福島県</option></select></div><div><label>設置区分</label><select id="uk"><option value="all">すべて</option><option>国立</option><option>公立</option><option>私立</option></select></div><button class="action" data-reset>リセット</button></div><div class="quick-filters" aria-label="クイック検索"><button type="button" class="quick-filter" data-march>MARCH 5校</button><button type="button" class="quick-filter" data-group="日東駒専">日東駒専</button><button type="button" class="quick-filter" data-group="成成明学獨國武">成成明学獨國武</button><button type="button" class="quick-filter" data-group="関関同立">関関同立</button><button type="button" class="quick-filter" data-group="理工系">理工系大学</button><button type="button" class="quick-filter" data-filter="理工">理工系</button><button type="button" class="quick-filter" data-filter="国際">国際系</button><button type="button" class="quick-filter" data-filter="医">医療系</button><button type="button" class="quick-filter" data-filter="all">すべて表示</button></div><div class="count" id="uresultCount" aria-live="polite"></div><div class="results" id="uresults"></div></section>
 <section class="panel hidden" data-view="compare"><div class="eyebrow">MY CANDIDATES</div><h2>志望校リスト</h2><p class="muted">お気に入り・比較候補をまとめて管理。比較候補は最大6校です。</p><div id="ucompare"></div></section>
 <section class="panel hidden" data-view="scores"><div class="eyebrow">COMMON TEST TRACKER</div><h2>共通テスト 得点記録</h2><p class="muted">自己採点や模試の得点を入力。入力内容はこの端末に保存されます。</p><div class="scores" id="uscores"></div><div class="score-total" id="utotal">合計 0 / 1100</div><button class="primary" data-save-score>得点を保存</button><p class="muted" id="ustatus"></p></section>
@@ -305,6 +305,60 @@ const storyProfiles={
  leaderName:"学長・河合久",
  song:"https://www.chuo-u.ac.jp/aboutus/efforts/museum/internet_exhibition/140th/chapter03/material19/",
  description:"18人の創立者による英吉利法律学校の創立、建学の精神「實地應用ノ素ヲ養フ」、現職学長のメッセージ、校歌の歴史を公式資料で確認できます。"
+},
+"上智大学":{
+ founder:"聖フランシスコ・ザビエルの構想と3人のイエズス会神父",
+ founderNote:"1913年、イエズス会を設立母体として開学。準備に携わった3人はヨゼフ・ダールマン、アンリ・ブシェー、ジェームズ・ロックリフ",
+ founderSource:"https://www.sophia.ac.jp/jpn/aboutsophia/sophia_spirit/historical_record/",
+ about:"https://www.sophia.ac.jp/jpn/aboutsophia/sophia_spirit/sophia-idea/",
+ leader:"https://www.sophia.ac.jp/jpn/aboutsophia/message/",
+ song:"https://www.sophia.ac.jp/jpn/aboutsophia/sophiavi/",
+ video:"https://www.youtube.com/watch?v=UkVOeI0P0XA",
+ videoId:"UkVOeI0P0XA",
+ description:"ザビエルの構想から3人のイエズス会神父による創立へ至る歴史、建学の理念「叡智が世界をつなぐ」、校歌、大学公式の説明動画を紹介します。"
+},
+"青山学院大学":{
+ founder:"青山学院の源流となった3つの学校の創立者たち",
+ founderNote:"1874年の女子小学校（ドーラ・E・スクーンメーカー）、1878年の耕教学舎（ジュリアス・ソーパー）、1879年の美會神学校（ロバート・S・マクレイ）が源流",
+ founderSource:"https://www.aoyama.ac.jp/outline/history/",
+ about:"https://www.aoyama.ac.jp/outline/",
+ leader:"https://www.aoyama.ac.jp/outline/",
+ leaderName:"学長・稲積宏誠（役職員情報：2026年4月1日現在）",
+ song:"https://www.aoyamagakuin.jp/history/chronology",
+ video:"https://www.aoyama.ac.jp/admission/welcome/hub/movies/specialmovie/",
+ description:"青山学院の源流となった3つの学校と宣教師たちの歴史、教育方針、現職学長の情報、大学紹介ムービーを公式資料から確認できます。"
+},
+"法政大学":{
+ founder:"金丸鉄・伊藤修・薩埵正邦ら",
+ founderNote:"1880年、東京法学社を設立。自由と進歩の学風につながる歴史",
+ founderSource:"https://www.hosei.ac.jp/hosei/daigakugaiyo/daigaku_shi/episode/soritsu/",
+ about:"https://www.hosei.ac.jp/hosei/daigakugaiyo/daigaku_shi/",
+ leader:"https://www.hosei.ac.jp/hosei/daigakugaiyo/daigaku_shi/rekidai/",
+ leaderName:"第21代総長・Diana Khor（ダイアナ・コー、2025年3月～）",
+ song:"https://www.hosei.ac.jp/hosei/daigakugaiyo/symbol/koka/",
+ video:"https://www.hosei.ac.jp/hosei/daigakugaiyo/daigaku_shi/",
+ description:"東京法学社の設立者、1880年からの沿革、「自由と進歩」の学風、現職総長、校歌の由来・音源を公式資料で確認できます。"
+},
+"駒澤大学":{
+ founder:"曹洞宗の教育機関「旃檀林」を源流とする",
+ founderNote:"近代的な大学としては1882年に開校。学林の歴史は420年以上にさかのぼる",
+ founderSource:"https://www.komazawa-u.ac.jp/about/",
+ about:"https://www.komazawa-u.ac.jp/about/",
+ leader:"https://www.komazawa-u.ac.jp/hojin/message/president.html",
+ song:"https://www.komazawa-u.ac.jp/about/overview/school-song.html",
+ video:"https://www.komazawa-u.ac.jp/topics/2016/0518-3943.html",
+ description:"曹洞宗の学林を源流とする歴史、建学の理念「行学一如」、総長メッセージ、大学公式の校歌音源と大学紹介動画を案内します。"
+},
+"専修大学":{
+ founder:"相馬永胤・田尻稲次郎・目賀田種太郎・駒井重格",
+ founderNote:"1880年、経済学と法律学を日本語で学べる専修学校を創立",
+ founderSource:"https://www.senshu-u.ac.jp/history/founder.html",
+ about:"https://www.senshu-u.ac.jp/history/",
+ leader:"https://www.senshu-u.ac.jp/about/introduction/",
+ leaderName:"学長・馬塲杉夫（任期：2025年9月～2028年8月）",
+ song:"https://www.senshu-u.ac.jp/news/nid00012021.html",
+ video:"https://www.senshu-u.ac.jp/about/introduction/",
+ description:"4人の創立者と1880年の専修学校開学、日本語による経済学・法律学教育の先駆けとなった歴史、現職学長、校歌の誕生秘話を紹介します。"
 }
 };
 const story=storyProfiles[x[0]];
