@@ -6,7 +6,8 @@ const F={
 "早稲田大学":{url:"https://www.waseda.jp/top/academics",items:[["政治経済学部","政治・経済"],["法学部","法律"],["文化構想学部","文化・表象"],["文学部","人文科学"],["教育学部","教育"],["商学部","商・経営"],["基幹理工学部","理工"],["創造理工学部","理工・建築"],["先進理工学部","理工・生命科学"],["社会科学部","社会科学"],["人間科学部","人間科学"],["スポーツ科学部","スポーツ科学"],["国際教養学部","国際・教養"]]},
 "慶應義塾大学":{url:"https://www.keio.ac.jp/ja/academics/",items:[["文学部","人文科学"],["経済学部","経済"],["法学部","法律・政治"],["商学部","商・経営"],["医学部","医療・生命科学"],["理工学部","理工"],["総合政策学部","政策・社会"],["環境情報学部","情報・環境"],["看護医療学部","看護・医療"],["薬学部","薬学"]]}
 };
-\nconst K={fav:'folio.univ.fav.v1',cmp:'folio.univ.compare.v1',score:'folio.univ.scores.v1',mock:'folio.univ.mocks.v1',plan:'folio.univ.schedule.v1',paper:'folio.univ.papers.v1',notes:'folio.univ.notes.v1',facultyNotes:'folio.univ.facultyNotes.v1'};
+
+const K={fav:'folio.univ.fav.v1',cmp:'folio.univ.compare.v1',score:'folio.univ.scores.v1',mock:'folio.univ.mocks.v1',plan:'folio.univ.schedule.v1',paper:'folio.univ.papers.v1',notes:'folio.univ.notes.v1',facultyNotes:'folio.univ.facultyNotes.v1'};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let root=null,tab='home',q='',pref='all',kind='all';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
