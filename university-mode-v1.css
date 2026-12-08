@@ -606,3 +606,38 @@
 #folioUniversityPortal .uni-source-link{line-height:1.4;text-decoration:none}
 #folioUniversityPortal .uni-source-link:hover{background:#f4f6f8;border-color:#cbd1d9}
 #folioUniversityPortal .uni-photo-caption{line-height:1.6}
+
+
+/* University Mode VER.4.9 — print-ready detail pages and faculty admission references */
+#folioUniversityPortal .faculty-exam-v49{margin-top:16px;padding:clamp(17px,3vw,24px);border:1px solid #e5e8ec;border-radius:17px;background:#fbfcfd}
+#folioUniversityPortal .faculty-exam-v49 h3{font-size:clamp(18px,2.5vw,22px);margin:6px 0 9px;letter-spacing:-.035em}
+#folioUniversityPortal .faculty-exam-intro{font-size:12px;line-height:1.8;color:#656d78;margin:0 0 14px}
+#folioUniversityPortal .faculty-exam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#folioUniversityPortal .faculty-exam-card{display:flex;flex-direction:column;gap:7px;padding:14px;min-width:0;border:1px solid #e1e5ea;border-radius:12px;background:#fff;color:#303640;text-decoration:none}
+#folioUniversityPortal .faculty-exam-card b{font-size:12px}
+#folioUniversityPortal .faculty-exam-card span{font-size:11px;line-height:1.65;color:#737b86}
+#folioUniversityPortal .faculty-exam-card:hover{border-color:#aeb8c5;background:#f7f9fb}
+#folioUniversityPortal .faculty-exam-note{font-size:10px;line-height:1.8;color:#858c96;margin:13px 0 0}
+#folioUniversityPortal .uni-detail-actions .action[data-print],#folioUniversityPortal .faculty-print{background:#20242b;color:#fff;border-color:#20242b}
+#folioUniversityPortal .faculty-detail-toolbar{flex-wrap:wrap}
+@media(max-width:680px){#folioUniversityPortal .faculty-exam-grid{grid-template-columns:1fr}#folioUniversityPortal .faculty-detail-toolbar .faculty-print{order:3}}
+@media print{
+ @page{size:A4 portrait;margin:13mm}
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ body *{visibility:hidden!important}
+ #folioUniversityPortal,#folioUniversityPortal #udetail,#folioUniversityPortal #udetail *{visibility:visible!important}
+ #folioUniversityPortal{position:static!important;display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+ #folioUniversityPortal #udetail{position:absolute!important;inset:0!important;display:block!important;overflow:visible!important;padding:0!important;margin:0!important;background:#fff!important;backdrop-filter:none!important}
+ #folioUniversityPortal #udetail .detail-card{display:block!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;animation:none!important;transform:none!important}
+ #folioUniversityPortal #udetail .faculty-detail-toolbar,
+ #folioUniversityPortal #udetail .uni-detail-topline .action,
+ #folioUniversityPortal #udetail .uni-detail-actions,
+ #folioUniversityPortal #udetail .faculty-hit,
+ #folioUniversityPortal #udetail button{display:none!important}
+ #folioUniversityPortal #udetail .uni-detail-section,
+ #folioUniversityPortal #udetail .faculty-exam-v49,
+ #folioUniversityPortal #udetail .faculty-next-v41{break-inside:avoid;box-shadow:none!important}
+ #folioUniversityPortal #udetail a{color:#111!important;text-decoration:underline!important}
+ #folioUniversityPortal #udetail textarea{border:1px solid #bbb!important;color:#111!important;min-height:70px!important;white-space:pre-wrap!important}
+ #folioUniversityPortal #udetail .uni-detail-visual{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
