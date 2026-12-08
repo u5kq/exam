@@ -1090,3 +1090,21 @@
  #folioUniversityPortal .filter-tools{align-items:flex-start;flex-direction:column;gap:3px}
  #folioUniversityPortal .filter-clear{align-self:flex-end;min-height:36px}
 }
+
+
+/* VER.5.9 — comprehensive university information center */
+#folioUniversityPortal .uni-deep-dive{margin-top:24px}
+#folioUniversityPortal .uni-deep-lead{max-width:820px;color:#686773;font-size:13px;line-height:1.95;margin:10px 0 18px}
+#folioUniversityPortal .uni-deep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#folioUniversityPortal .uni-deep-card{min-width:0;padding:17px 18px;border:1px solid #e9e7ed;border-radius:16px;background:linear-gradient(145deg,#fff,#faf9fb);display:flex;flex-direction:column;align-items:flex-start}
+#folioUniversityPortal .uni-deep-no{font-size:10px;letter-spacing:.12em;color:#9993a2;font-weight:800}
+#folioUniversityPortal .uni-deep-card h4{font-size:15px;line-height:1.5;margin:7px 0 6px;color:#24232a}
+#folioUniversityPortal .uni-deep-card p{font-size:12px;line-height:1.9;color:#686773;margin:0 0 9px}
+#folioUniversityPortal .uni-deep-card ul{padding-left:18px;margin:0 0 13px;color:#55535e;font-size:11px;line-height:1.9}
+#folioUniversityPortal .uni-deep-card li{padding-left:2px}
+#folioUniversityPortal .uni-deep-link{display:inline-flex;align-items:center;min-height:36px;margin-top:auto;padding:8px 11px;border-radius:9px;background:#f0eef3;color:#383342;text-decoration:none;font-size:11px;font-weight:750}
+#folioUniversityPortal .uni-deep-link:hover{background:#e8e4ed}
+#folioUniversityPortal .uni-deep-source-note{margin-top:14px;padding:15px 17px;border:1px solid #e9e7ed;border-radius:14px;background:#f8f7f9}
+#folioUniversityPortal .uni-deep-source-note b{font-size:12px}
+#folioUniversityPortal .uni-deep-source-note p{font-size:11px;line-height:1.9;color:#77737e;margin:6px 0 0}
+@media(max-width:680px){#folioUniversityPortal .uni-deep-grid{grid-template-columns:1fr}#folioUniversityPortal .uni-deep-card{padding:15px}}
