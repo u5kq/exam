@@ -597,3 +597,12 @@
  #folioUniversityPortal .uni-detail-section{padding:17px}
 }
 @media(prefers-reduced-motion:reduce){#folioUniversityPortal .uni-redbook-card{transition:none}}
+
+/* University Mode 4.8 — verified identity labels, official source directory */
+#folioUniversityPortal .uni-crest-frame{position:relative}
+#folioUniversityPortal .uni-crest-frame[title*="アイコン"]::after{content:"WEB ICON";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font-size:7px;letter-spacing:.08em;color:#747b85;background:#fff;padding:2px 5px;border-radius:5px;white-space:nowrap}
+#folioUniversityPortal .uni-source-heading{font-size:11px;font-weight:800;letter-spacing:.06em;color:#747b85;margin:18px 0 8px}
+#folioUniversityPortal .uni-official-links{row-gap:8px}
+#folioUniversityPortal .uni-source-link{line-height:1.4;text-decoration:none}
+#folioUniversityPortal .uni-source-link:hover{background:#f4f6f8;border-color:#cbd1d9}
+#folioUniversityPortal .uni-photo-caption{line-height:1.6}
