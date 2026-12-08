@@ -3871,3 +3871,116 @@ body.exam-mode-highschool #page-school-detail .school-special-resource a:focus-v
 @media(hover:hover) and (pointer:fine){body.exam-mode-highschool #page-school-detail .school-special-resource:hover{transform:translateY(-2px);border-color:#c8d5df;box-shadow:0 10px 26px #26374612}}
 @media(max-width:700px){body.exam-mode-highschool #page-school-detail .school-special-heading{display:block}body.exam-mode-highschool #page-school-detail .school-special-year{display:inline-flex;margin-top:4px}body.exam-mode-highschool #page-school-detail .school-special-resource-grid{grid-template-columns:1fr}body.exam-mode-highschool #page-school-detail .school-special-resource{padding:16px}}
 @media(prefers-reduced-motion:reduce){body.exam-mode-highschool #page-school-detail .school-special-resource{transition:none}}
+
+
+/* folio.exam High School Detail Refresh — readable editorial hierarchy */
+body.exam-mode-highschool #page-school-detail .school-profile-page{
+  max-width:1160px;padding:4px 0 34px;animation:fhSchoolPageIn .28s ease both
+}
+body.exam-mode-highschool #page-school-detail .school-detail-hero.school-hero-redesign{
+  border-radius:25px;overflow:hidden;box-shadow:0 20px 55px #1011141c
+}
+body.exam-mode-highschool #page-school-detail .school-hero-photo-wrap{
+  height:clamp(190px,29vw,330px);margin:14px 0 0;position:relative
+}
+body.exam-mode-highschool #page-school-detail .school-hero-photo{
+  transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease
+}
+body.exam-mode-highschool #page-school-detail .school-hero-photo-wrap:hover .school-hero-photo{transform:scale(1.025);filter:saturate(1.04)}
+body.exam-mode-highschool #page-school-detail .school-hero-photo-placeholder{
+  background:radial-gradient(ellipse at 70% 25%,#39414d 0%,#242a33 45%,#171b21 100%);
+  color:#e2e7ed!important;letter-spacing:.04em
+}
+body.exam-mode-highschool #page-school-detail .school-crest-wrap{
+  width:68px;height:68px;flex-basis:68px;border-radius:18px;box-shadow:0 8px 22px #0003
+}
+body.exam-mode-highschool #page-school-detail .school-crest-fallback{
+  display:grid;place-items:center;width:100%;height:100%;font-size:23px;
+  background:linear-gradient(145deg,#536a86,#293b52);color:#fff!important
+}
+body.exam-mode-highschool #page-school-detail .school-title-with-crest h1{
+  max-width:850px;font-size:clamp(23px,3.5vw,37px)!important;line-height:1.28
+}
+body.exam-mode-highschool #page-school-detail .school-detail-index{
+  top:76px;gap:5px;padding:7px;border-radius:14px
+}
+body.exam-mode-highschool #page-school-detail .school-detail-index a{
+  min-height:43px;padding:8px 11px;border-radius:10px
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card{
+  margin:17px 0;padding:clamp(19px,3vw,30px);border-radius:20px;
+  box-shadow:0 7px 24px #12182008;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease
+}
+body.exam-mode-highschool #page-school-detail .school-detail-card:hover{
+  border-color:#d5dce5;box-shadow:0 12px 30px #1218200b
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tiles{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:12px
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tile{
+  min-width:0;min-height:104px;padding:16px;border-radius:14px
+}
+body.exam-mode-highschool #page-school-detail .school-fact-tile strong{
+  overflow-wrap:anywhere;font-size:13px;line-height:1.75
+}
+body.exam-mode-highschool #page-school-detail .school-topic-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
+body.exam-mode-highschool #page-school-detail .school-topic-card{
+  min-width:0;padding:17px;border-radius:14px;line-height:1.85
+}
+body.exam-mode-highschool #page-school-detail .school-topic-card p{font-size:13px;line-height:1.9}
+body.exam-mode-highschool #page-school-detail .school-past-exams{
+  border-color:#dce5ee;background:linear-gradient(145deg,#fff,#f6f9fc)
+}
+body.exam-mode-highschool #page-school-detail .school-past-book{
+  grid-template-columns:116px minmax(0,1fr);gap:18px;border-radius:16px
+}
+body.exam-mode-highschool #page-school-detail .school-past-official{
+  margin-top:20px;padding-top:18px;border-top:1px solid #e8edf1
+}
+body.exam-mode-highschool #page-school-detail .school-past-links a{
+  display:inline-flex;align-items:center;min-height:40px;padding:9px 13px;
+  border:1px solid #e1e7ed;border-radius:10px;background:#fff;color:#334b62;
+  font-size:11px;font-weight:700;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease
+}
+body.exam-mode-highschool #page-school-detail .school-past-links a:hover{
+  background:#f0f5fa;border-color:#c8d5e2;transform:translateY(-1px)
+}
+body.exam-mode-highschool #page-school-detail .school-section-title{
+  display:flex;align-items:end;justify-content:space-between;gap:14px;margin:28px 2px 12px
+}
+body.exam-mode-highschool #page-school-detail .school-section-title h2{font-size:22px;letter-spacing:-.04em}
+body.exam-mode-highschool #page-school-detail .school-bottom-actions{
+  display:flex;justify-content:flex-start;padding:12px 0 4px
+}
+@keyframes fhSchoolPageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ body.exam-mode-highschool #page-school-detail .school-profile-page{padding:0 0 24px}
+ body.exam-mode-highschool #page-school-detail .school-hero-top{padding:15px 16px 0}
+ body.exam-mode-highschool #page-school-detail .school-hero-photo-wrap{height:clamp(165px,48vw,245px)}
+ body.exam-mode-highschool #page-school-detail .school-title-with-crest{align-items:flex-start;gap:12px;padding:18px 16px 7px}
+ body.exam-mode-highschool #page-school-detail .school-crest-wrap{width:54px;height:54px;flex-basis:54px;border-radius:14px}
+ body.exam-mode-highschool #page-school-detail .school-title-with-crest h1{font-size:clamp(20px,5.6vw,28px)!important}
+ body.exam-mode-highschool #page-school-detail .school-detail-meta{padding:8px 16px 0}
+ body.exam-mode-highschool #page-school-detail .school-role-control{margin:13px 16px!important}
+ body.exam-mode-highschool #page-school-detail .school-hero-actions{display:grid;grid-template-columns:1fr 1fr;padding:8px 16px 17px}
+ body.exam-mode-highschool #page-school-detail .school-hero-actions .btn{width:100%;min-width:0;min-height:44px;padding:10px 9px;font-size:10px}
+ body.exam-mode-highschool #page-school-detail .school-detail-index{top:62px;margin:10px 0 14px}
+ body.exam-mode-highschool #page-school-detail .school-detail-index a{min-height:41px;padding:8px 10px;font-size:10px}
+ body.exam-mode-highschool #page-school-detail .school-detail-card{margin:12px 0;padding:17px 15px;border-radius:16px}
+ body.exam-mode-highschool #page-school-detail .school-fact-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.exam-mode-highschool #page-school-detail .school-fact-tile{min-height:88px;padding:12px}
+ body.exam-mode-highschool #page-school-detail .school-topic-grid{grid-template-columns:1fr;gap:9px}
+ body.exam-mode-highschool #page-school-detail .school-past-heading{align-items:flex-start;flex-direction:column}
+ body.exam-mode-highschool #page-school-detail .school-past-book{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px}
+ body.exam-mode-highschool #page-school-detail .school-past-book-info h3{font-size:15px}
+ body.exam-mode-highschool #page-school-detail .school-past-book-info p{font-size:11px}
+ body.exam-mode-highschool #page-school-detail .school-section-title{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ body.exam-mode-highschool #page-school-detail .school-profile-page{animation:none}
+ body.exam-mode-highschool #page-school-detail .school-hero-photo,
+ body.exam-mode-highschool #page-school-detail .school-detail-card,
+ body.exam-mode-highschool #page-school-detail .school-past-links a{transition:none}
+}
