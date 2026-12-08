@@ -545,8 +545,8 @@
             <button class="entry-mode-card" type="button" data-mode="university">
               <span class="entry-mode-top"><span class="entry-mode-symbol">大</span><span class="entry-mode-en">UNIVERSITY</span></span>
               <span class="entry-mode-name">大学受験</span>
-              <span class="entry-mode-desc">大学・学部選びから入試準備までを支える構想です。</span>
-              <span class="entry-mode-status is-planned">2026年12月12日 正式リリース</span><span class="entry-mode-arrow">→</span>
+              <span class="entry-mode-desc">大学検索、志望校・模試・得点・出願予定・過去問の記録に対応。</span>
+              <span class="entry-mode-status is-live">2026年12月12日 正式リリース</span><span class="entry-mode-arrow">→</span>
             </button>
           </div>
         </div>
