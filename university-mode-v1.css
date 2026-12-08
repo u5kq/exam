@@ -140,3 +140,21 @@
 @media(max-width:760px){#folioUniversityPortal .dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#folioUniversityPortal .tabs{top:56px}#folioUniversityPortal .hero{min-height:270px}}
 @media(max-width:520px){#folioUniversityPortal .wrap{width:calc(100% - 22px);padding-top:14px}#folioUniversityPortal .hero{min-height:245px;padding:22px 19px}#folioUniversityPortal .hero h1{font-size:34px;letter-spacing:-1.4px}#folioUniversityPortal .hero-meta span{font-size:7px;padding:6px 8px}#folioUniversityPortal .dash-grid{grid-template-columns:1fr}#folioUniversityPortal .dash-stats{gap:8px}#folioUniversityPortal .stat-card{padding:12px}#folioUniversityPortal .stat-card b{font-size:19px}#folioUniversityPortal .entry-form{grid-template-columns:1fr;padding:12px}#folioUniversityPortal .about-grid{grid-template-columns:1fr}#folioUniversityPortal .section-head{align-items:flex-start}#folioUniversityPortal .release-chip{font-size:8px}#folioUniversityPortal .record-card{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){#folioUniversityPortal *{scroll-behavior:auto!important;transition:none!important}}
+
+/* University > faculty > faculty profile navigation */
+#folioUniversityPortal .faculty-section{margin:24px 0 18px;padding-top:22px;border-top:1px solid #ece9f0}
+#folioUniversityPortal .faculty-section-head h3{font-size:19px;letter-spacing:-.5px;margin:7px 0}
+#folioUniversityPortal .faculty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+#folioUniversityPortal .faculty-card{position:relative;min-height:108px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:16px;border:1px solid #e9e5ee;border-radius:15px;background:linear-gradient(145deg,#fff,#fbfafd);transition:border-color .18s,transform .18s,box-shadow .18s}
+#folioUniversityPortal .faculty-card b{font-size:15px;letter-spacing:-.3px;color:#27242d}
+#folioUniversityPortal .faculty-field{display:inline-flex;padding:5px 8px;border-radius:99px;background:#f1edf5;color:#79678c;font-size:9px;font-weight:750}
+#folioUniversityPortal .faculty-open{font-size:10px;color:#81748f;font-weight:700}
+#folioUniversityPortal .faculty-hit{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;background:transparent;cursor:pointer}
+#folioUniversityPortal .faculty-card:has(.faculty-hit:hover){border-color:#b8a9c9;box-shadow:0 8px 22px #2926310d;transform:translateY(-2px)}
+#folioUniversityPortal .faculty-profile>.back{margin-bottom:18px}
+#folioUniversityPortal .faculty-profile h2{font-size:clamp(25px,4vw,34px);margin:12px 0}
+#folioUniversityPortal .faculty-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+#folioUniversityPortal .faculty-info{padding:14px;border:1px solid #ece8f0;border-radius:13px;background:#fbfafc}
+#folioUniversityPortal .faculty-info p{font-size:12px;line-height:1.7;margin:8px 0 0;color:#4f4a55}
+#folioUniversityPortal .faculty-profile>a{display:inline-flex;margin:14px 0;padding:12px 15px;border-radius:10px;background:#292631;color:#fff;text-decoration:none}
+@media(max-width:480px){#folioUniversityPortal .faculty-grid{grid-template-columns:1fr}#folioUniversityPortal .faculty-info-grid{grid-template-columns:1fr}#folioUniversityPortal .faculty-card{min-height:94px;padding:14px}}
