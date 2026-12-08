@@ -230,7 +230,7 @@ const box=root.querySelector('#udetail');box.replaceChildren();
 const c=el('article','detail-card faculty-profile faculty-profile-v41');
 const backBtn=btn('← '+university+' の学部一覧','facultyBack',university);
 const closeBtn=btn('閉じる ×','close','1');closeBtn.className='action faculty-close';
-c.append(el('div','faculty-detail-toolbar'),backBtn,closeBtn,el('div','kicker','FACULTY PROFILE / FOLIO.EXAM'),el('span','faculty-field',item[1]),el('h2','',item[0]),el('p','muted',university+' · 学部・組織ガイド'));
+const toolbar=el('div','faculty-detail-toolbar');toolbar.append(backBtn,closeBtn);c.append(toolbar,el('div','kicker','FACULTY PROFILE / FOLIO.EXAM'),el('span','faculty-field',item[1]),el('h2','',item[0]),el('p','muted',university+' · 学部・組織ガイド'));
 const learning=facultyLearning(university,name,item[1]);
 const campus=facultyCampus(university,name);
 const hero=el('div','faculty-summary-v41');hero.append(el('span','eyebrow','FIELD OVERVIEW'),el('p','',learning.study));c.append(hero);
