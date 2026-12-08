@@ -217,6 +217,29 @@ const sourceLinks=el('div','uni-official-links');
 [['大学公式サイト',x[4]],['学部・学科の公式情報',F[x[0]]?.url||x[4]],['入試・募集要項',profile.admission||x[4]],['大学ポートレート','https://jpcup.niad.ac.jp/']].forEach(([label,url])=>{const a=el('a','uni-source-link',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';sourceLinks.append(a)});
 summary.append(el('div','uni-source-heading','公式情報・掲載データの確認先'),sourceLinks);
 summary.append(el('p','uni-data-note','学部データ掲載状況：'+(F[x[0]]?F[x[0]].items.length+'組織を掲載':'学部一覧の個別登録は準備中')+'。未登録の大学については大学公式の学部案内から確認できます。学部・学群等の名称は大学公式の学士課程案内を参照。キャンパス・特色は概要で、学部・学科の再編や名称変更が反映されるまで時間差が生じる場合があります。募集要項・入試科目・配点・学費・日程は年度で変わるため、出願前に必ず各大学の最新公式情報をご確認ください。'));const quality=el('section','uni-detail-section uni-data-quality');quality.append(el('div','eyebrow','DATA COVERAGE / SOURCE GUIDE'),el('h3','','掲載データと確認先'));const qgrid=el('div','uni-data-quality-grid');[['大学基本情報','設置区分・所在地・公式サイト',x[4]],['学部・学群等',F[x[0]]?'掲載 '+F[x[0]].items.length+' 組織':'個別一覧は準備中',F[x[0]]?.url||x[4]],['入試・募集要項','募集区分・科目・配点・日程',profile.admission||x[4]],['難易度の目安','2027年度・予備校公表資料','https://www.keinet.ne.jp/exam/ranking/'],['教育・学費・進路','大学ポートレートの公開情報','https://jpcup.niad.ac.jp/']].forEach(([a,b,url])=>{const card=el('a','uni-data-quality-card');card.href=url;card.target='_blank';card.rel='noopener noreferrer';card.append(el('b','',a+' ↗'),el('span','',b));qgrid.append(card)});quality.append(qgrid,el('p','uni-data-note','掲載している学部等の一覧は、学科・専攻・コースを含む全組織の完全な一覧とは限りません。偏差値・共通テスト得点率は大学公式値ではなく、掲載元・年度・方式により異なります。最新の募集要項と大学公式ページを最優先で確認してください。'));c.append(summary,quality);
+
+// UNIVERSITY IDENTITY / HISTORY / LEADERSHIP
+const identity=el('section','uni-detail-section uni-identity-section');
+identity.append(el('div','eyebrow','UNIVERSITY IDENTITY / HISTORY'),el('h3','','大学をもっと深く知る'));
+identity.append(el('p','uni-identity-intro','学部・入試情報だけでなく、大学が生まれた背景や大切にしている価値観、現在の大学運営、学生文化まで調べられます。各カードは大学公式サイト内の情報を探すための入口です。検索結果の内容・掲載年度・役職名は、必ず大学公式ページで確認してください。'));
+const identityGrid=el('div','uni-identity-grid');
+const host=(()=>{try{return new URL(x[4]).hostname.replace(/^www\\./,'')}catch(e){return ''}})();
+const officialSearch=(terms)=>'https://www.google.com/search?q='+encodeURIComponent('site:'+host+' '+x[0]+' '+terms);
+const identityLinks=[
+['創設者・創立の経緯','創設者の人物像、創立の背景、大学の歴史',officialSearch('創設者 創立者 創立の経緯 歴史')],
+['建学の精神・教育理念','建学の精神、教育理念、大学の使命',officialSearch('建学の精神 教育理念 大学の使命')],
+['教育方針・3つのポリシー','ディプロマ・カリキュラム・アドミッションポリシー',officialSearch('教育方針 3つのポリシー ディプロマ カリキュラム アドミッション')],
+['学長・総長からのメッセージ','現職の学長・総長の紹介とメッセージ',officialSearch('学長 総長 メッセージ プロフィール')],
+['校歌・大学歌','校歌・大学歌の有無、歌詞・音源・制定の由来',officialSearch('校歌 大学歌 学歌 音源')],
+['創設者の写真・肖像','公式掲載の肖像写真・記念資料・撮影情報',officialSearch('創設者 肖像 写真 記念館')],
+['公式動画・大学紹介','大学公式の紹介映像、歴史・教育・キャンパス動画',officialSearch('大学紹介 公式動画 歴史 創設者')],
+['沿革・年表','創立から現在までの主な出来事・大学の変遷',officialSearch('沿革 年表 創立')]];
+identityLinks.forEach(([label,desc,url])=>{const a=el('a','uni-identity-card');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',label+' ↗'),el('span','',desc),el('small','','大学公式サイト内を検索'));identityGrid.append(a)});
+identity.append(identityGrid);
+const identityFooter=el('div','uni-identity-notice');
+identityFooter.append(el('b','','掲載・公開状況について'),el('p','','創設者の写真や公式動画、校歌の音源は、大学によって公開状況・利用条件が異なります。校歌の歌詞や音源は著作権等に配慮し、ページ内へ無断転載せず、大学が公開する公式ページへのリンクで案内します。学長・総長の氏名や任期は更新されるため、最新の公式情報を参照してください。'));
+identity.append(identityFooter);
+c.append(identity);
 const data=F[x[0]],section=el('section','uni-detail-section faculty-section');const head=el('div','faculty-section-head');head.append(el('div','eyebrow','FACULTY DIRECTORY'),el('h3','',data?'学部・学群・学院から、学びを探す':'学部情報を準備中'));section.append(head,el('p','muted',data?'掲載組織を選択すると、分野・公式情報・自分用メモを確認できます。':'この大学の学部一覧は現在準備中です。大学公式サイトで最新の学部・学科情報をご確認ください。'));
 if(data){const grid=el('div','faculty-grid');data.items.forEach(([n,field],i)=>{const card=el('article','faculty-card v3-faculty-card');card.append(el('span','faculty-index',String(i+1).padStart(2,'0')),el('span','faculty-field',field),el('b','',n),el('span','faculty-open','学部詳細へ　↗'));const b=el('button','faculty-hit','');b.type='button';b.setAttribute('aria-label',x[0]+' '+n+'の詳細を開く');b.dataset.faculty=n;b.dataset.university=x[0];card.append(b);grid.append(card)});section.append(grid)}c.append(section);
 const books=el('section','uni-detail-section uni-redbook-section');books.append(el('div','eyebrow','PAST EXAM / RED BOOK'),el('h3','','赤本・大学入試の過去問'),el('p','uni-redbook-intro','大学名で刊行状況・対象学部・収載年度を確認できます。掲載・販売状況は学部や方式によって異なるため、購入前に必ず書籍詳細を確認してください。'));
