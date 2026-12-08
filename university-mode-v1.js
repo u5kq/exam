@@ -177,7 +177,7 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.4 UNIVERSITY DATA AUDIT</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.5 UNIVERSITY DISPLAY FIX</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
@@ -446,7 +446,7 @@ const storyProfiles={
 PROFILE["明治大学"].tuition="https://www.meiji.ac.jp/exam/information/guidelines/2027-meiji_guidelines.pdf";
 PROFILE["日本大学"].academics2027="https://www.nihon-u.ac.jp/admission_info/guideline/digital_pamphlet/";
 const UNIVERSITY_DATA_INDEX=Object.create(null);
-D.forEach(row=>{
+try{D.forEach(row=>{
  const name=row[0],faculty=F[name],existing=PROFILE[name]||{};
  const items=faculty?.items||[];
  const fields=[...new Set(items.map(item=>item[1]).filter(Boolean))];
@@ -513,7 +513,7 @@ Object.keys(UNIVERSITY_DATA_INDEX).forEach(name=>{
    description:name+"の創立者・沿革・建学の精神について、現時点で確認できる個別記述は未登録です。誤った人物名や創立年を掲載しないため、大学公式サイトを一次資料として確認できるようにしています。"
   };
  }
-});
+});}catch(dataIndexError){console.error('[folio.exam] university data index error',dataIndexError)}
 const story=storyProfiles[x[0]];
 /* VER.6.1 — rich in-page university discovery */
 /* Source-backed 2027 reference links: verified official publication pages */
