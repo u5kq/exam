@@ -665,3 +665,17 @@
 #folioUniversityPortal .compare-table tbody th{white-space:nowrap;background:#fafbfc}
 #folioUniversityPortal .compare-table a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){#folioUniversityPortal .research-facts{grid-template-columns:1fr}#folioUniversityPortal .research-topline{align-items:flex-start;flex-direction:column}#folioUniversityPortal .research-card{padding:14px}}
+
+
+/* VER.5.1 DATA EDITION — transparent coverage and faculty research links */
+#folioUniversityPortal .uni-data-quality{margin-top:18px;padding:18px;border:1px solid #e4e7eb;border-radius:17px;background:#fbfcfd}
+#folioUniversityPortal .uni-data-quality h3,#folioUniversityPortal .faculty-data-expansion h3{font-size:18px;margin:6px 0 13px}
+#folioUniversityPortal .uni-data-quality-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#folioUniversityPortal .uni-data-quality-card,#folioUniversityPortal .faculty-expanded-card{display:grid;gap:5px;padding:13px;border:1px solid #e7e9ed;border-radius:12px;background:#fff;color:inherit;text-decoration:none;min-width:0}
+#folioUniversityPortal .uni-data-quality-card b,#folioUniversityPortal .faculty-expanded-card b{font-size:13px}
+#folioUniversityPortal .uni-data-quality-card span,#folioUniversityPortal .faculty-expanded-card span{font-size:11px;line-height:1.65;color:#70757d}
+#folioUniversityPortal .faculty-data-expansion{margin-top:18px;padding:18px;border:1px solid #e4e7eb;border-radius:17px;background:#fbfcfd}
+#folioUniversityPortal .faculty-expanded-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#folioUniversityPortal .uni-data-quality-card:hover,#folioUniversityPortal .faculty-expanded-card:hover{border-color:#aeb5bf;background:#fafbfc}
+@media(max-width:700px){#folioUniversityPortal .uni-data-quality-grid{grid-template-columns:1fr}#folioUniversityPortal .faculty-expanded-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#folioUniversityPortal .faculty-expanded-grid{grid-template-columns:1fr}}
