@@ -1439,7 +1439,7 @@
  #folioUniversityPortal .uni-reading-progress span{transition:none}
 }
 
-/* VER.7.7 — department field classification */
+/* VER.7.9 — university detail deep guide */
 .faculty-department-type-list{list-style:none!important;padding:0!important;margin:16px 0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .faculty-department-type-item{list-style:none!important;margin:0!important;padding:15px 16px!important;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:var(--surface,#fff);min-width:0}
 .faculty-department-type-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
