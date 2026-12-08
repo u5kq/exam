@@ -177,7 +177,7 @@ const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==u
 const btn=(label,attr,value)=>{const b=el('button','action',label);if(typeof attr==='string'){if(value!==undefined)b.dataset[attr]=String(value)}else if(attr&&typeof attr==='object'){Object.entries(attr).forEach(([k,v])=>b.dataset[k]=String(v))}return b};
 const safeDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}):'日付未設定';
 function mount(){if(root)return;root=el('div');root.id='folioUniversityPortal';root.setAttribute('aria-label','folio.exam 大学モード');
-root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.1 UNIVERSITY DISCOVERY</i></div><button class="back" data-back>← モード選択</button></header>
+root.innerHTML=`<header class="top"><div class="brand">folio<span>.</span>exam <small>/ UNIVERSITY</small><i>VER.6.2 COMPLETE 38 UNIVERSITY DATA</i></div><button class="back" data-back>← モード選択</button></header>
 <main class="wrap">
 <section class="hero"><div class="hero-status"><span class="status-dot"></span> 先行公開中 <small>正式リリース 2026.12.12</small></div><div class="kicker">UNIVERSITY ADMISSIONS / 2027</div><h1>進路を探す。<br>未来を組み立てる。</h1><p>大学選びから受験準備、記録、出願スケジュールまで。自分の進路を一つの場所で整理。</p><div class="hero-meta"><span>UNIVERSITY DATABASE</span><span>MY CANDIDATES</span><span>EXAM PLANNER</span><span>STUDY LOG</span></div></section>
 <nav class="tabs"><button class="tab active" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button><button class="tab" data-tab="search"><span class="tab-icon" aria-hidden="true">⌕</span><span>大学を探す</span></button><button class="tab" data-tab="compare"><span class="tab-icon" aria-hidden="true">☆</span><span>志望校</span></button><button class="tab" data-tab="research"><span class="tab-icon" aria-hidden="true">▤</span><span>研究ノート</span></button><button class="tab" data-tab="scores"><span class="tab-icon" aria-hidden="true">▤</span><span>共通テスト</span></button><button class="tab" data-tab="mocks"><span class="tab-icon" aria-hidden="true">▥</span><span>模試記録</span></button><button class="tab" data-tab="schedule"><span class="tab-icon" aria-hidden="true">▦</span><span>出願カレンダー</span></button><button class="tab" data-tab="papers"><span class="tab-icon" aria-hidden="true">▧</span><span>過去問管理</span></button><button class="tab" data-tab="about"><span class="tab-icon" aria-hidden="true">ⓘ</span><span>このモードについて</span></button></nav>
@@ -243,7 +243,7 @@ const detailNav=el('nav','uni-detail-nav');detailNav.setAttribute('aria-label','
 const profile=PROFILE[x[0]]||{};
 const summary=el('section','uni-detail-section');summary.id='udetail-overview';summary.append(el('div','eyebrow','AT A GLANCE'),el('h3','','大学プロフィール'));
 const facts=el('div','uni-fact-grid');
-[['設置区分',x[2]],['所在地',x[1]],['学部・学群等',F[x[0]]?F[x[0]].items.length+'組織':'公式情報を確認'],['情報確認','2026年12月']].forEach(([k,v])=>{const f=el('div','uni-fact');f.append(el('span','',k),el('b','',v));facts.append(f)});summary.append(facts);
+[['設置区分',x[2]],['所在地',x[1]],['学部・学群等',F[x[0]]?F[x[0]].items.length+'組織':'公式情報を確認'],['データ登録','38校共通フォーマット']].forEach(([k,v])=>{const f=el('div','uni-fact');f.append(el('span','',k),el('b','',v));facts.append(f)});summary.append(facts);
 summary.append(el('p','uni-profile-description',profile.feature||'大学の教育・研究内容は公式情報をご確認ください。'));
 const campus=el('div','uni-campus-fact');campus.append(el('span','eyebrow','CAMPUS GUIDE'),el('p','',profile.campus||'キャンパス情報は大学公式サイトでご確認ください。'));summary.append(campus);
 const quick=el('div','uni-official-links');[['学部・学科','academics'],['入試・募集要項','admission'],[profile.tuition?'学費・奨学金':'大学公式サイト',profile.tuition?'tuition':'home']].forEach(([label,key])=>{const a=el('a','uni-source-link',label+' ↗');a.href=key==='academics'?(F[x[0]]?.url||x[4]):key==='admission'?(profile.admission||x[4]):(profile.tuition||x[4]);a.target='_blank';a.rel='noopener noreferrer';quick.append(a)});summary.append(quick);
@@ -431,6 +431,46 @@ const storyProfiles={
  description:"4人の創立者と1880年の専修学校開学、日本語による経済学・法律学教育の先駆けとなった歴史、現職学長、校歌の誕生秘話を紹介します。"
 }
 };
+/* VER.6.2 — complete 38-university data linkage */
+const UNIVERSITY_DATA_INDEX=Object.create(null);
+D.forEach(row=>{
+ const name=row[0],faculty=F[name],existing=PROFILE[name]||{};
+ const items=faculty?.items||[];
+ const fields=[...new Set(items.map(item=>item[1]).filter(Boolean))];
+ const facultyNames=items.map(item=>item[0]);
+ const generatedFeature=items.length
+  ? name+"は、"+facultyNames.slice(0,5).join("・")+(facultyNames.length>5?"など":"")+"を含む学部・学群等を設置。登録された組織情報を入口に、各分野の教育・研究内容を確認できます。学科・専攻・コースの最新構成は公式案内を参照してください。"
+  : name+"の学部・学群等の個別データは確認中です。";
+ PROFILE[name]={
+  ...existing,
+  feature:existing.feature||generatedFeature,
+  campus:existing.campus||"学部別のキャンパス所在地・通学年次は、大学公式のキャンパス案内で確認してください。",
+  admission:existing.admission||row[4]
+ };
+ UNIVERSITY_DATA_INDEX[name]={
+  name, prefecture:row[1], establishment:row[2], category:row[3],
+  officialHome:row[4], academics:faculty?.url||row[4],
+  admission:PROFILE[name].admission,
+  facultyCount:items.length,
+  facultyNames,
+  fieldCategories:fields,
+  profileSourceStatus:existing.feature?"profile-description-registered":"generated-from-registered-faculty-data",
+  campusSourceStatus:existing.campus?"campus-description-registered":"official-campus-page-required",
+  tuitionSourceStatus:existing.tuition?"tuition-source-registered":"official-tuition-data-required",
+  careerSourceStatus:existing.career?"career-source-registered":"official-career-data-required"
+ };
+});
+Object.keys(UNIVERSITY_DATA_INDEX).forEach(name=>{
+ if(!storyProfiles[name]){
+  storyProfiles[name]={
+   founder:"大学の沿革・建学の精神",
+   founderNote:"創立者名・創立年・建学の精神は、大学公式の沿革資料で確認してください。",
+   founderSource:UNIVERSITY_DATA_INDEX[name].officialHome,
+   about:UNIVERSITY_DATA_INDEX[name].officialHome,
+   description:name+"の創立者・沿革・建学の精神について、現時点で確認できる個別記述は未登録です。誤った人物名や創立年を掲載しないため、大学公式サイトを一次資料として確認できるようにしています。"
+  };
+ }
+});
 const story=storyProfiles[x[0]];
 /* VER.6.1 — rich in-page university discovery */
 const discovery=el('div','uni-discovery-story');
