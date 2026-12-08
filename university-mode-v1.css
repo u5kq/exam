@@ -37,3 +37,52 @@
 #folioUniversityPortal .hero-status small{font-size:8px;letter-spacing:1.1px;color:#d1c5e0;font-weight:700;border-left:1px solid #ffffff45;padding-left:8px}
 #folioUniversityPortal .status-dot{width:7px;height:7px;border-radius:50%;background:#c8b7e2;box-shadow:0 0 0 3px #c8b7e225}
 @media(max-width:480px){#folioUniversityPortal .hero-status{margin-bottom:13px;padding:6px 9px}}
+
+/* University mode visual direction: editorial, calm, premium */
+#folioUniversityPortal{background:radial-gradient(ellipse at 12% 0%,rgba(225,218,237,.42),transparent 34%),linear-gradient(180deg,#f8f8fa 0%,#f3f4f6 100%);color:#202127}
+#folioUniversityPortal .top{box-shadow:0 5px 22px #20212708}
+#folioUniversityPortal .brand{letter-spacing:-.8px}
+#folioUniversityPortal .brand span{color:#8b76a8}
+#folioUniversityPortal .wrap{max-width:1160px}
+#folioUniversityPortal .hero{min-height:310px;border:1px solid #ffffff12;background:radial-gradient(circle at 88% 25%,#75648b55 0,transparent 27%),radial-gradient(circle at 72% 110%,#a89bbd22 0,transparent 35%),linear-gradient(118deg,#1d2028 0%,#292832 58%,#383344 100%);box-shadow:0 22px 58px #28233020}
+#folioUniversityPortal .hero:before{content:"U";position:absolute;right:clamp(28px,8vw,110px);top:50%;transform:translateY(-54%);font-family:Georgia,serif;font-size:clamp(150px,25vw,285px);font-weight:400;line-height:1;color:#ffffff08;pointer-events:none;user-select:none}
+#folioUniversityPortal .hero:after{width:390px;height:390px;right:-125px;top:-190px;border-color:#ffffff18;box-shadow:0 0 0 48px #ffffff07,0 0 0 96px #ffffff04}
+#folioUniversityPortal .hero .kicker{letter-spacing:2.2px}
+#folioUniversityPortal .hero h1{font-size:clamp(34px,5.3vw,57px);letter-spacing:-2px;max-width:720px}
+#folioUniversityPortal .hero p{font-size:13px;color:#e1dfe6;max-width:560px}
+#folioUniversityPortal .hero-meta{gap:8px;margin-top:22px}
+#folioUniversityPortal .hero-meta span{background:#ffffff0b;border-color:#ffffff27;letter-spacing:1.2px}
+#folioUniversityPortal .tabs{gap:8px;padding:12px 2px 17px}
+#folioUniversityPortal .tab{background:#ffffffb8;border-color:#e6e3ea;color:#62606a;padding:11px 17px;font-size:11px}
+#folioUniversityPortal .tab.active{background:#292631;border-color:#292631;box-shadow:0 5px 14px #29263120}
+#folioUniversityPortal .panel{border-color:#e9e7ec;border-radius:20px;box-shadow:0 12px 34px #25212d08}
+#folioUniversityPortal .panel h2{font-size:19px;letter-spacing:-.55px}
+#folioUniversityPortal .panel>.muted{margin-top:5px}
+#folioUniversityPortal .filters{padding:15px;background:#f7f6f9;border:1px solid #eeecf1;border-radius:15px;gap:11px}
+#folioUniversityPortal label{color:#696570;letter-spacing:.02em}
+#folioUniversityPortal input,#folioUniversityPortal select{border-color:#e4e1e8;border-radius:11px;background:#fff;transition:border-color .16s,box-shadow .16s}
+#folioUniversityPortal input:focus,#folioUniversityPortal select:focus{border-color:#9b8caf;box-shadow:0 0 0 3px #a996c21c;outline:none}
+#folioUniversityPortal .count{font-weight:700;color:#77717e;letter-spacing:.02em}
+#folioUniversityPortal .results{gap:13px}
+#folioUniversityPortal .school{position:relative;overflow:hidden;gap:11px;padding:18px;border:1px solid #e9e6ed;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fdfcfe 100%);box-shadow:0 4px 15px #24202b06}
+#folioUniversityPortal .school:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#aa9abd,#e5dfeb);opacity:.8}
+#folioUniversityPortal .school h3{font-size:16px;letter-spacing:-.5px;line-height:1.45}
+#folioUniversityPortal .school p{font-size:11px;color:#85808c}
+#folioUniversityPortal .chip{background:#f1edf5;color:#766486;border:1px solid #ebe4f0;font-size:9px;letter-spacing:.02em}
+#folioUniversityPortal .actions{gap:7px;margin-top:6px}
+#folioUniversityPortal .actions button{border-radius:9px}
+#folioUniversityPortal .school .action:first-child{background:#292631;color:#fff;border-color:#292631}
+#folioUniversityPortal .school .action:not(:first-child){background:#fff;color:#62596c;border-color:#e8e3ec}
+#folioUniversityPortal .action:hover,#folioUniversityPortal .back:hover{border-color:#b9aec6;background:#f7f4fa}
+#folioUniversityPortal .school .action:first-child:hover{background:#40394a}
+#folioUniversityPortal .primary{background:#292631;border-radius:10px}
+#folioUniversityPortal .scores .score{background:linear-gradient(145deg,#fff,#faf9fb);border-color:#ebe7ef;border-radius:13px;padding:13px}
+#folioUniversityPortal th{background:#f7f6f9;color:#716b78}
+#folioUniversityPortal td{color:#44404a}
+#folioUniversityPortal .detail-card{border:1px solid #eeeaf2;border-radius:20px;padding:clamp(22px,4vw,32px)}
+#folioUniversityPortal .detail-card h2{font-size:25px;letter-spacing:-.7px;margin:10px 0}
+#folioUniversityPortal .detail-card>a{display:inline-flex;margin:12px 0;padding:12px 15px;border-radius:10px;background:#292631;color:#fff;text-decoration:none}
+#folioUniversityPortal .foot{color:#89848e}
+#folioUniversityPortal .empty{border:1px dashed #e2dce8;border-radius:14px;background:#fbfafc}
+@media(max-width:760px){#folioUniversityPortal .hero{min-height:270px}#folioUniversityPortal .panel{border-radius:17px}#folioUniversityPortal .school{padding:15px}}
+@media(max-width:480px){#folioUniversityPortal .hero{min-height:250px;padding:22px 19px}#folioUniversityPortal .hero h1{font-size:34px;letter-spacing:-1.5px}#folioUniversityPortal .hero:before{right:15px;top:38%;font-size:155px}#folioUniversityPortal .hero-meta span{font-size:7px;padding:6px 8px}#folioUniversityPortal .panel{padding:15px}#folioUniversityPortal .filters{padding:11px}#folioUniversityPortal .school h3{font-size:16px}#folioUniversityPortal .actions button{font-size:9px;padding-inline:4px}}
