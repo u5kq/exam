@@ -1044,3 +1044,49 @@
 @media(prefers-reduced-motion:reduce){
  #folioUniversityPortal .tabs{scroll-behavior:auto}
 }
+
+
+/* VER.5.8 — advanced university search */
+#folioUniversityPortal .advanced-filters{
+ margin:16px 0 10px;padding:17px 18px;
+ border:1px solid #e8e6ec;border-radius:17px;
+ background:linear-gradient(145deg,#fbfafc,#f6f5f8);
+}
+#folioUniversityPortal .advanced-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:8px;margin-bottom:13px;
+}
+#folioUniversityPortal .advanced-heading>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#folioUniversityPortal .advanced-heading b{font-size:13px;color:#30313a}
+#folioUniversityPortal .advanced-hint{font-size:10px;color:#8a8790}
+#folioUniversityPortal .advanced-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;
+}
+#folioUniversityPortal .advanced-grid>div{min-width:0}
+#folioUniversityPortal .advanced-grid select{
+ height:44px;font-size:12px;border-color:#e0dce5;background:#fff;
+}
+#folioUniversityPortal .filter-tools{
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:9px;margin-top:13px;padding-top:11px;
+ border-top:1px solid #e9e6ed;
+}
+#folioUniversityPortal .active-filter-summary{font-size:10px;color:#77727e;line-height:1.7;overflow-wrap:anywhere}
+#folioUniversityPortal .filter-clear{
+ border:0;background:transparent;color:#685a79;font-size:10px;
+ font-weight:750;padding:8px 3px;cursor:pointer;
+}
+#folioUniversityPortal .filter-clear:hover{text-decoration:underline}
+@media(max-width:760px){
+ #folioUniversityPortal .advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #folioUniversityPortal .advanced-grid>div:last-child{grid-column:1/-1}
+}
+@media(max-width:520px){
+ #folioUniversityPortal .advanced-filters{padding:14px 12px;border-radius:15px}
+ #folioUniversityPortal .advanced-grid{grid-template-columns:1fr;gap:10px}
+ #folioUniversityPortal .advanced-grid>div:last-child{grid-column:auto}
+ #folioUniversityPortal .advanced-heading{align-items:flex-start}
+ #folioUniversityPortal .advanced-hint{font-size:9px}
+ #folioUniversityPortal .filter-tools{align-items:flex-start;flex-direction:column;gap:3px}
+ #folioUniversityPortal .filter-clear{align-self:flex-end;min-height:36px}
+}
