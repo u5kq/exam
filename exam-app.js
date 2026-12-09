@@ -2410,21 +2410,25 @@ function renderSchoolDetail(){const el=document.getElementById('schoolDetailCont
   "国士舘高等学校": "https://www.kokushikan.ac.jp/houjin/assets/img/about/school_img02.webp",
   "東京都立園芸高等学校": "https://www.metro.ed.jp/engei-h/assets/snow06-01.jpg",
   "日本体育大学荏原高等学校": "https://nittai-ebara.jp/newp/wp-content/uploads/2019/12/img_ground03.jpg",
+  "横浜市立東高等学校": "https://www.edu.city.yokohama.jp/sch/hs/higashi/image/00/kousya3-2.jpg",
   "大阪桐蔭高等学校": "https://www.osakatoin.ed.jp/wp-content/themes/toin/img/facilities/20230321/img_facilities_01.webp"
 };;;;;;;;const photoUrl=officialSchoolPhotos[school.name]||d.image||'';
 const officialSchoolEmblems={
   "川崎市立高津高等学校":"https://kawasaki-edu.jp/5/takatsu-zen/images/content/40/school_badge.jpg",
   "高津高等学校":"https://kawasaki-edu.jp/5/takatsu-zen/images/content/40/school_badge.jpg",
   "駒場学園高等学校":"https://www.komabagakuen.ac.jp/about/img/history/logo.svg",
+  "横浜市立東高等学校":"https://www.edu.city.yokohama.jp/school/hs/higashi/web-page/01/kousyou.png",
   "自由ヶ丘学園高等学校":"https://img.gothru.org/5725/15733472768892929856/overlay/assets/20240530211326.LEhcrk.png?save=optimize",
   "自由が丘学園高等学校":"https://img.gothru.org/5725/15733472768892929856/overlay/assets/20240530211326.LEhcrk.png?save=optimize",
   "橘学苑高等学校":"https://member.jagda.or.jp/photo/portfolio/original/m_2001_1340020881.png"
 };
 const photoSourceMap={
   "日本体育大学荏原高等学校":["日本体育大学荏原高等学校・公式施設紹介","https://nittai-ebara.jp/schoollife/facility"],
+  "横浜市立東高等学校":["横浜市立東高等学校・公式サイト（校舎写真）","https://www.edu.city.yokohama.jp/sch/hs/higashi/"],
   "川崎市立高津高等学校":["ホームメイト（掲載写真）","https://www.homemate-research-high-school.com/dtl/00000000000000206483/"],
   "高津高等学校":["ホームメイト（掲載写真）","https://www.homemate-research-high-school.com/dtl/00000000000000206483/"],
   "駒場学園高等学校":["駒場学園高等学校 公式サイト","https://www.komabagakuen.ac.jp/about/history.html"],
+  "横浜市立東高等学校":["横浜市立東高等学校・公式サイト（校章）","https://www.edu.city.yokohama.jp/school/hs/higashi/web-page/01/1-4.php"],
   "自由ヶ丘学園高等学校":["自由ヶ丘学園 公式サイト","https://www.jiyugaoka.ed.jp/guide/facility/"],
   "自由が丘学園高等学校":["自由ヶ丘学園 公式サイト","https://www.jiyugaoka.ed.jp/guide/facility/"],
   "橘学苑高等学校":["橘学苑 公式サイト","https://www.tachibana.ac.jp/introduction/facility/"]
