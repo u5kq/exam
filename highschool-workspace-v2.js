@@ -41,7 +41,8 @@
   }
 
   function syncActive(key) {
-    const active = key || document.querySelector('.page.active')?.id.replace('page-','') || 'home';
+    const current = key || document.querySelector('.page.active')?.id.replace('page-','') || 'home';
+    const active = current === 'school-detail' ? 'schools' : current;
     document.querySelectorAll('[data-fh-page]').forEach(el => {
       const on = el.dataset.fhPage === active;
       el.classList.toggle('active', on);
