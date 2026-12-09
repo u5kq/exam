@@ -1575,6 +1575,18 @@ schools.filter(s=>s&&s.schoolCode&&s.type==="公立"&&/^神奈川県立/.test(St
 });
 
 /* 日本体育大学荏原の校舎写真は学校公式の施設ページを出典として明示 */
+/* 川崎市立高校の再編方針：現行校情報と将来構想を分けて表示 */
+["川崎","幸","橘","高津","川崎総合科学"].forEach(name=>{
+ const rec=schoolResearch[name];
+ if(!rec)return;
+ rec.items=rec.items||[];rec.links=rec.links||[];
+ const label="市立高校改革・再編方針";
+ if(!rec.items.some(x=>x[0]===label)){
+  rec.items.push([label,"川崎市は2026年8月21日に市議会へ報告した改革案で、市立高校5校を特色ある4校に再編するとともに、高等専門学校の設立を目指す方針を公表しています。これは将来構想を含む計画情報です。現在の学校名・課程・募集情報と、再編後の構想を混同しないでください。"]);
+ }
+ const url="https://www.city.kawasaki.jp/880/cmsfiles/contents/0000115/115278/itiritsukoukou_panfu2.pdf";
+ if(!rec.links.some(x=>x[1]===url))rec.links.push(["川崎市立高校改革・再編方針（市公式資料）",url]);
+});
 /* 同名校（県立川崎・市立川崎）の部活動情報を学校コードで分離 */
 const schoolClubOverridesByCode={
  "D114213020019":{
