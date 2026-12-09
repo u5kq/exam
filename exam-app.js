@@ -1757,7 +1757,7 @@ upsertSchoolResearch("川崎特区明蓬館",[
  ["課程・学科・コース","学校公式の2025年度情報は広域通信制課程・単位制・普通科。スクール、ネット、セルフ、SNECスクール、SNECネット等のコースを案内。"],
  ["学習・卒業要件の確認","通信制のレポート、スクーリング、単位認定試験等の仕組みや、学習センターの所在地・通学頻度はコースにより異なる。川崎市内の通学先と誤認しないよう、実際の学習センターを別途確認。"]
 ],[["明蓬館高校・学校概要","https://at-mhk.com/about/outline/"],["明蓬館高校・情報公開（2025年度資料）","https://at-mhk.com/about/information/"],["明蓬館高校・学習センター一覧","https://at-mhk.com/center/"]],"校名に『川崎』を含むが、川崎市ではなく福岡県川崎町に設置された学校。所在地データは福岡県のまま。");
-const schoolResearchByCode=kawasakiMunicipalProfiles;
+Object.assign(schoolResearchByCode,kawasakiMunicipalProfiles);
 
 /* Kawasaki-area prefectural school profiles — official pages checked 2026-11-28.
    Only published facts are included; unverified admissions/deviation/fees are deliberately omitted. */
