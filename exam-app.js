@@ -199,8 +199,9 @@ function showPage(name){
  const target=document.getElementById('page-'+name);
  if(!target){console.warn('folio.exam: unknown page',name);return false}
  document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page===target));
+ const navPageName=name==='school-detail'?'schools':name;
  document.querySelectorAll('[data-page]').forEach(button=>{
-  const selected=button.dataset.page===name;
+  const selected=button.dataset.page===navPageName;
   button.classList.toggle('active',selected);
   if(selected)button.setAttribute('aria-current','page');
   else button.removeAttribute('aria-current');
@@ -224,8 +225,13 @@ function showPage(name){
     if(compareStatus)compareStatus.textContent='全国の高校データベースを読み込んでいます…';
     if(compareBox)compareBox.innerHTML='<div class="notice" role="status" aria-live="polite">高校データを準備しています。読み込み中も画面を閉じずにお待ちください。</div>';
     await ensureSchoolCatalog();
+    if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
    }
-   if(name==='schedule'){const selected=schools.filter(s=>s.firstChoice||s.role);await ensureSchoolCatalogForSchools(selected)}
+   if(name==='schedule'){
+    const selected=schools.filter(s=>s.firstChoice||s.role);
+    await ensureSchoolCatalogForSchools(selected);
+    if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
+   }
    if(name==='schools'){
     const rows=document.getElementById('schoolRows');
     const count=document.getElementById('schoolCount');
@@ -250,6 +256,7 @@ function showPage(name){
    else if(name==='documents')renderDocuments();
    else if(name==='sources')renderSources();
   }catch(error){
+   if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
    console.error('folio.exam: page render failed',name,error);
    const message=target.querySelector('.page-error');
    if(message){message.hidden=false;message.textContent='この画面の表示中にエラーが発生しました。ほかの機能は引き続き利用できます。'}
