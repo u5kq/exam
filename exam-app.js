@@ -1473,6 +1473,108 @@ Object.keys(kawasakiClubResearch).forEach(name=>{
  rec.clubsCheckedAt="2026/11/28";
 });
 
+/* 2026/12/09 公式資料照合：日本体育大学荏原・横浜市立高校 */
+Object.assign(schoolResearch,{
+ "日本体育大学荏原":{
+  checkedAt:"2026/12/09",
+  items:[
+   ["正式名称・所在地","日本体育大学荏原高等学校。東京都大田区池上8-26-1。学校コード D113311100060。旧称・通称として「日体大荏原」「日大荏原」と検索される場合がありますが、掲載名は現行の正式名称を使用します。"],
+   ["学科・コース","普通科にアカデミックコース、アドバンストコース、スポーツコースの3コースを設置。"],
+   ["アカデミックコース","国公立大学を含む難関大学への現役合格を目指す。2年次から文系・理系に分かれ、進路に応じて科目を選択。"],
+   ["アドバンストコース","大学・専門学校への進学を目指す。2年次から人文・社会学系、理数系、スポーツ健康・幼児教育系の3分野、3年次から7専攻の探究学習を展開。"],
+   ["スポーツコース","体育大学・体育学部への進学を視野に、競技活動に加えてトレーニング・コンディショニング等の学びを行う。"],
+   ["2027年度入試","学校公式の令和9年度募集要項を公開。推薦入試はコースにより適性検査または作文と面接、一般入試は国語・英語・数学の学力検査と面接。推薦・併願優遇・専願優遇・一般の条件はコース別要項を確認。"],
+   ["施設・学校生活","公式施設紹介で校舎、複数の体育館、グラウンド、温水プール、食堂、図書室、実験室等を紹介。写真は公式施設ページを出典として参照。"],
+   ["情報更新の注意","募集人数・評定基準・欠席条件・費用は年度とコースで異なります。2027年度の最新募集要項を確認してください。偏差値は学校公式の合格基準ではありません。"]
+  ],
+  links:[
+   ["学校公式サイト","https://nittai-ebara.jp/"],
+   ["学習コース・3コース紹介","https://nittai-ebara.jp/course"],
+   ["2027年度募集要項・入試情報","https://nittai-ebara.jp/examinee/examination/application_requirements"],
+   ["施設紹介・校舎写真","https://nittai-ebara.jp/schoollife/facility"],
+   ["本校の歩み","https://nittai-ebara.jp/about/history/"]
+  ],
+  note:"学校名・所在地・コース構成・入試方式は学校公式サイトおよび令和9年度募集要項に基づきます。出願条件・日程・費用は必ず最新要項で確認してください。",
+  profile:{
+   postal:"〒146-8588",
+   address:"東京都大田区池上8-26-1",
+   phone:"03-3759-3291",
+   kind:"私立・全日制・普通科（3コース）",
+   gender:"共学",
+   official:"https://nittai-ebara.jp/"
+  }
+ },
+ "横浜市立金沢":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制・普通科。横浜市公式の市立高校一覧に掲載。"],["学校の特色・教育活動","学校公式サイトで学校紹介、学校経営、特色、学校生活、進路指導、部活動を公開。最新の教育内容・募集情報は公式ページで確認。"]],
+  links:[["学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/kanazawa/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"課程・学科は横浜市公式一覧に基づく。校舎写真・校章は学校公式ページの掲載素材を確認し、使用条件が確認できる場合のみ表示します。"
+ },
+ "横浜市立桜丘":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制・普通科。横浜市公式一覧に掲載。"],["教育目標","知育・徳育・体育の調和的伸長を学校教育目標とし、進学指導重点校として学力育成、自主自立、個性と能力の伸長を掲げています。"]],
+  links:[["学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/sakura/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"課程・学科は横浜市公式一覧、教育目標は学校公式トップページに基づく。最新の進路実績・説明会・部活動情報は学校公式サイトで確認してください。"
+ },
+ "横浜市立戸塚":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制・普通科（一般コース、音楽コース）。定時制課程は別ページで案内されているため、課程を混同しないでください。"],["学校生活・専門コース","学校公式サイトで学校紹介、音楽コース、部活動、進路指導、行事予定を公開。"]],
+  links:[["全日制・学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/totsuka/"],["定時制・学校公式サイト","https://www.edu.city.yokohama.jp/sch/hs/totsuka-t/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"全日制と定時制を分けて扱います。音楽コースの募集・カリキュラムは最新の学校公式案内を確認してください。"
+ },
+ "横浜市立東":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制・普通科。横浜市公式一覧に掲載。"],["教育・学校生活","学校公式サイトで学校概要、教育、校章・校歌、施設、部活動、進路、入試概要を公開。ユネスコスクールとしての取組も紹介。"]],
+  links:[["学校公式サイト","https://www.edu.city.yokohama.jp/school/hs/higashi/"],["校章・校歌","https://www.edu.city.yokohama.jp/school/hs/higashi/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"課程・学科は横浜市公式一覧に基づく。校章画像は公式ページ内の掲載物を確認し、画像の直接利用条件が確認できた場合のみ登録します。"
+ },
+ "横浜市立南":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制・普通科。横浜市公式一覧に掲載。併設型中高一貫教育校のため、附属中学校からの進学枠と高校募集枠を区別して確認してください。"],["学校情報","学校公式サイトで教育活動・学校生活・入試関連情報を公開。"]],
+  links:[["学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/minami/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"募集人員は附属中学校からの進学枠を含む総数と高校募集人数を混同しないよう、年度別募集要項で確認してください。"
+ },
+ "横浜市立横浜サイエンスフロンティア":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制・理数科。横浜市公式一覧に掲載。"],["中高一貫教育","附属中学校を併設。附属中学校からの進学枠と高校募集枠を分けて確認してください。"],["教育内容","学校公式サイトで理数教育、研究活動、学校生活、進路、入学希望者向け情報を公開。"]],
+  links:[["学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/sfh/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"課程・学科は横浜市公式一覧に基づく。高校入試の募集人員・選考方法は附属中学校からの進学者数と区別して年度別資料を確認してください。"
+ },
+ "横浜市立横浜商業":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制。商業科・国際学科・スポーツマネジメント科を設置。"],["別科","理容科・美容科の別科を設置。高校の全日制課程とは別の募集・制度として扱います。"],["学校情報","学校公式サイトで学科紹介、学校生活、進路、入試情報を公開。"]],
+  links:[["全日制・学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/y-shogyo/"],["別科・理容科・美容科","https://www.edu.city.yokohama.lg.jp/school/hs/y-sho-bekka/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"全日制の3学科と別科（理容科・美容科）は別の区分として登録。募集資格・修業年限・選抜方法はそれぞれの公式案内を確認してください。"
+ },
+ "横浜市立みなと総合":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","全日制・総合学科。横浜市公式一覧に掲載。"],["教育内容","学校公式サイトで学校紹介、教育課程、進路、学校生活、入試情報を公開。総合学科の系列・選択科目は最新の教育課程資料で確認してください。"]],
+  links:[["学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/m-sogo/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"課程・学科は横浜市公式一覧に基づく。系列・科目選択・卒業要件は年度ごとの学校案内で確認してください。"
+ },
+ "横浜市立横浜総合":{
+  checkedAt:"2026/12/09",
+  items:[["課程・学科","定時制・総合学科。横浜市公式一覧に掲載。"],["三部制","定時制課程として、募集区分・授業時間帯・選抜日程を全日制高校と区別して確認してください。"],["学校情報","学校公式サイトで教育内容、学校生活、入試情報を公開。"]],
+  links:[["学校公式サイト","https://www.edu.city.yokohama.lg.jp/school/hs/y-sogo/"],["横浜市立高校一覧・課程学科","https://www.city.yokohama.lg.jp/kosodate-kyoiku/kyoiku/sesaku/hischool/itiritukoko.html"]],
+  note:"定時制・総合学科として掲載。募集区分や入試制度は年度ごとの公式募集案内で確認してください。"
+ }
+});
+
+/* 神奈川県立（横浜市・川崎市）の未登録校にも県公式の一覧・選考資料への導線を付与。
+   既存の個別調査データは上書きせず、学校コード単位で不足分のみ補完する。 */
+const schoolResearchByCode=Object.create(null);
+schools.filter(s=>s&&s.schoolCode&&s.type==="公立"&&/^神奈川県立/.test(String(s.name||""))&&/神奈川県横浜市|神奈川県川崎市/.test(String(s.place||s.address||""))).forEach(s=>{
+ const key=schoolKey(s.name);
+ if(schoolResearch[key])return;
+ schoolResearchByCode[s.schoolCode]={
+  checkedAt:"2026/12/09",
+  items:[["学校区分・掲載範囲","神奈川県立高等学校。学校名・所在地は既存の学校コード付きデータを使用しています。課程・学科・募集状況は県公式の最新一覧で確認してください。"],["入試・選考基準","募集人員、課程、学科、選考基準、特色検査は年度ごとに変更されます。最新年度の神奈川県教育委員会資料を優先してください。"]],
+  links:[["神奈川県立高校一覧（課程・学科・市別）","https://www.pref.kanagawa.jp/kyouiku/ken-koukou.html"],["令和9年度選考基準・特色検査","https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/senko_kijun.html"],["神奈川県公立学校名簿","https://www.pref.kanagawa.jp/docs/u5t/gakkoumeibo/"]],
+  note:"学校コード・所在地は既存データを使用。課程・学科・募集状況は県公式資料で個別確認が必要です。未確認の偏差値・内申基準・募集枠は推測で掲載しません。"
+ };
+});
+
+/* 日本体育大学荏原の校舎写真は学校公式の施設ページを出典として明示 */
 /* 同名校（県立川崎・市立川崎）の部活動情報を学校コードで分離 */
 const schoolClubOverridesByCode={
  "D114213020019":{
@@ -2319,6 +2421,7 @@ const officialSchoolEmblems={
   "橘学苑高等学校":"https://member.jagda.or.jp/photo/portfolio/original/m_2001_1340020881.png"
 };
 const photoSourceMap={
+  "日本体育大学荏原高等学校":["日本体育大学荏原高等学校・公式施設紹介","https://nittai-ebara.jp/schoollife/facility"],
   "川崎市立高津高等学校":["ホームメイト（掲載写真）","https://www.homemate-research-high-school.com/dtl/00000000000000206483/"],
   "高津高等学校":["ホームメイト（掲載写真）","https://www.homemate-research-high-school.com/dtl/00000000000000206483/"],
   "駒場学園高等学校":["駒場学園高等学校 公式サイト","https://www.komabagakuen.ac.jp/about/history.html"],
