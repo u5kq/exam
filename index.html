@@ -683,6 +683,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <div class="heading"><div><h1>志望校を比較</h1><div class="sub">気になる高校を最大4校まで登録。比較順の入れ替え・条件検索・学校情報の横並び比較・冊子作成まで対応。</div></div></div>
 <div class="compare-intro"><div class="compare-intro-copy"><span class="db-section-label">COMPARE YOUR OPTIONS</span><h2>候補校を、同じ基準で。</h2><p>基本情報から学び・入試・費用・部活動まで、登録された情報を横並びで確認できます。</p></div><div class="compare-intro-count"><strong>4</strong><span>校まで比較</span></div></div>
 <div class="compare-summary" id="compareSummary"></div>
+ <div class="panel compare-home-panel">
+  <div class="compare-panel-head"><div><h2 class="section-title">自宅からの通学ルート</h2><p class="small">自宅住所そのものではなく、最寄り駅・バス停を登録して通学経路を比較できます。登録情報はこのブラウザ内に保存されます。</p></div></div>
+  <div class="fieldrow"><div class="field"><label for="compareHomeStation">自宅の最寄り駅・バス停</label><input id="compareHomeStation" type="text" maxlength="100" placeholder="例：溝の口駅"></div><div class="field" style="align-self:end"><button class="btn" type="button" id="compareSaveHome">最寄り駅を保存</button><button class="btn light" type="button" id="compareClearHome">登録を解除</button></div></div>
+  <p class="small" id="compareHomeStatus" aria-live="polite">最寄り駅を登録すると、比較表に各高校への公共交通ルート検索が表示されます。</p>
+ </div>
 <div class="panel compare-select-panel">
  <div class="compare-panel-head"><div><h2 class="section-title">① 比較する学校を選ぶ</h2><p class="small">学校名・市区町村・部活動・コース名・登録済みの学校情報から検索できます。複数キーワードはスペースで区切ってください。</p></div><span class="tag" id="compareCount">0 / 4校</span></div>
  <div class="compare-search-row"><input id="compareSearch" type="search" placeholder="例：高津高校 ／ 川崎市 吹奏楽 ／ 私立 特進" oninput="renderCompare()"><select id="compareType" onchange="renderCompare()"><option value="">すべての区分</option><option value="公立">公立</option><option value="私立">私立</option></select></div>
