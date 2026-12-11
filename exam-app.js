@@ -2711,7 +2711,7 @@ Object.assign(schoolPastExamCatalog.private,{
   officialLinks:[['大阪桐蔭・高校入試情報','https://www.osakatoin.ed.jp/examination/senior/']]
  },
  '灘高等学校':{
-  items:[{title:'灘高等学校 入学試験問題集 2027年春受験用',publisher:'教英出版',years:'過去6年分',detail:'2027年春受験用。実際の問題用紙・解答用紙に近いプリント形式。収録年度ごとの試験種別・科目の詳細は出版社の商品ページで確認してください。',links:[['教英出版・商品詳細','https://kyoei-syuppan.net/books-h/?isbn=978-4-290-19371-0']] }],
+  items:[{title:'灘高等学校 入学試験問題集 2027年春受験用',image:'https://kyoei-syuppan.net/_books_img/9784290193710.jpg',publisher:'教英出版',years:'過去6年分',detail:'2027年春受験用。実際の問題用紙・解答用紙に近いプリント形式。収録年度ごとの試験種別・科目の詳細は出版社の商品ページで確認してください。',links:[['教英出版・商品詳細','https://kyoei-syuppan.net/books-h/?isbn=978-4-290-19371-0']] }],
   officialLinks:[['灘高等学校・入学案内','https://www.nada.ac.jp/nyuugaku.html?id=chousasho']]
  },
  '橘学苑高等学校':{
@@ -2735,15 +2735,15 @@ Object.assign(schoolPastExamCatalog.private,{
   officialLinks:[['学校公式・受験生向け情報','https://www.eiri.ed.jp/jyukensei_navi/'],['日本の学校・過去問アーカイブ（過年度分／第三者サイト）','https://school.js88.com/scl_h/22042290/kakoq']]
  },
  '日本大学藤沢高等学校':{
-  items:[{title:'日本大学藤沢高等学校 2027年度版',publisher:'東京学参',years:'最近5年間＋DL版1年間',detail:'2022〜2026年度の一般入試・数学・英語・国語を中心に収録。年度により国語の一部大問は著作権上非掲載。傾向分析、解答解説、解答用紙ダウンロード等に対応。',links:[['東京学参・商品詳細','https://www.gakusan.co.jp/日本大学藤沢高等学校-2027/'],['学参ドットコム・商品情報','https://www.gakusan.com/home/info.php?code=0000010441800'],['声の教育社・高校過去問検索','https://www.koenokyoikusha.co.jp/books/book_search?search_area=14&search_category=高校受験&search_word_c=日本大学藤沢']] }],
+  items:[{title:'日本大学藤沢高等学校 2027年度版',image:'https://www.koenokyoikusha.co.jp/img/images/9784799688755.MAIN.jpg',publisher:'東京学参・声の教育社',years:'最近5年間＋DL版1年間',detail:'2022〜2026年度の一般入試・数学・英語・国語を中心に収録。年度により国語の一部大問は著作権上非掲載。傾向分析、解答解説、解答用紙ダウンロード等に対応。',links:[['東京学参・商品詳細','https://www.gakusan.co.jp/日本大学藤沢高等学校-2027/'],['学参ドットコム・商品情報','https://www.gakusan.com/home/info.php?code=0000010441800'],['声の教育社・書影／商品詳細','https://www.koenokyoikusha.co.jp/books/book-item/52703005']] }],
   officialLinks:[['日本大学藤沢・高校入試情報','https://www.fujisawa.hs.nihon-u.ac.jp/exam/outline_senior/']]
  },
  '桐蔭学園高等学校':{
-  items:[{title:'桐蔭学園高等学校 2027年度版',publisher:'東京学参',years:'過去5年分＋DL版2年分',detail:'2027年度版の学校別過去問題集。収録科目・入試方式・年度別の詳細は出版社の商品情報で確認してください。',links:[['東京学参・高校別ダウンロード一覧','https://www.gakusan.co.jp/home/products/about_download/公立高校ダウンロード-2027/'],['声の教育社・商品検索','https://www.koenokyoikusha.co.jp/books/book_search?search_area=14&search_category=高校受験&search_word_c=桐蔭学園']] }],
+  items:[{title:'桐蔭学園高等学校 2027年度版',image:'https://www.koenokyoikusha.co.jp/img/images/9784799688717.MAIN.jpg',publisher:'東京学参・声の教育社',years:'過去5年分＋DL版2年分',detail:'2027年度版の学校別過去問題集。収録科目・入試方式・年度別の詳細は出版社の商品情報で確認してください。',links:[['東京学参・高校別ダウンロード一覧','https://www.gakusan.co.jp/home/products/about_download/公立高校ダウンロード-2027/'],['声の教育社・書影／商品詳細','https://www.koenokyoikusha.co.jp/books/book-item/52703001']] }],
   officialLinks:[['桐蔭学園・過去の学力検査問題（2024〜2026年度・A方式）','https://toin.ac.jp/high/exam/dl/']]
  },
  '日本大学高等学校':{
-  items:[{title:'日本大学高等学校 2027年度版',publisher:'東京学参',years:'過去7年分＋DL版2年分',detail:'2020〜2026年度の一般A日程・数学・英語・国語を収録。詳しい解説、出題傾向分析、解答用紙ダウンロードに対応。英語リスニング音声は非対応。',links:[['東京学参・商品詳細','https://www.gakusan.co.jp/日本大学高等学校-2027年度版/'],['声の教育社・商品検索','https://www.koenokyoikusha.co.jp/books/book_search?search_area=14&search_category=高校受験&search_word_c=日本大学高等学校']] }],
+  items:[{title:'日本大学高等学校 2027年度版',image:'https://www.koenokyoikusha.co.jp/img/images/9784799688748.MAIN.jpg',publisher:'東京学参・声の教育社',years:'過去7年分＋DL版2年分',detail:'2020〜2026年度の一般A日程・数学・英語・国語を収録。詳しい解説、出題傾向分析、解答用紙ダウンロードに対応。英語リスニング音声は非対応。',links:[['東京学参・商品詳細','https://www.gakusan.co.jp/日本大学高等学校-2027年度版/'],['声の教育社・書影／商品詳細','https://www.koenokyoikusha.co.jp/books/book-item/52703004']] }],
   officialLinks:[['日本大学高等学校・高校入試情報','https://www.yokohama.hs.nihon-u.ac.jp/senior/admission/']]
  },
  '森村学園高等部':{
