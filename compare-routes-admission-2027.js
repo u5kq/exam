@@ -34,14 +34,14 @@ document.addEventListener("DOMContentLoaded",function(){
   const api=window.FolioExamCompareRoute;
   if(!input||!api)return;
   const current=api.get();
-  if(current){input.value=current;if(status)status.textContent="登録済み："+current+" ／ 比較表に各高校への公共交通ルート検索を表示しています。";}
+  if(current){input.value=current;if(status)status.textContent="登録済み："+current+" ／ 比較表から交通手段を選んで各高校への経路を確認できます。";}
   if(save)save.addEventListener("click",function(){
     const value=input.value.trim();
     if(!value){if(status)status.textContent="自宅住所・最寄り駅・バス停などを入力してください。";input.focus();return;}
-    if(api.save(value)){if(status)status.textContent="保存しました："+value+" ／ 比較表から各高校への経路を確認できます。";if(typeof window.renderCompare==="function")window.renderCompare();}
+    if(api.save(value)){if(status)status.textContent="出発地を保存しました："+value+" ／ 比較表から各高校への経路を確認できます。";if(typeof window.renderCompare==="function")window.renderCompare();}
     else if(status)status.textContent="保存できませんでした。このブラウザの保存設定を確認してください。";
   });
   if(clear)clear.addEventListener("click",function(){
-    api.save("");input.value="";if(status)status.textContent="最寄り駅の登録を解除しました。";if(typeof window.renderCompare==="function")window.renderCompare();
+    api.save("");input.value="";if(status)status.textContent="出発地の登録を解除しました。";if(typeof window.renderCompare==="function")window.renderCompare();
   });
 });
