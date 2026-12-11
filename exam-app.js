@@ -400,7 +400,13 @@ function openCorrespondenceProfile(id){
 }
 function isCorrespondenceSchoolRecord(s,profile){
  const text=[s?.name,s?.branchType,s?.type,profile?.kind,profile?.course].filter(Boolean).join(' ');
- return /通信制|通信教育|広域通信|単位制.*通信/.test(text);
+ const name=String(s?.name||'').normalize('NFKC');
+ return /通信制|通信教育|広域通信|単位制.*通信/.test(text)||/^[ＮNＳSＲR]高等学校$/.test(name)||/飛鳥未来きぼう高等学校|ヒューマンキャンパスのぞみ高等学校/.test(name);
+}
+function getCorrespondenceProfileIdForText(value){
+ const text=String(value||'').normalize('NFKC').replace(/[　\\s]/g,'');
+ const rules=[['n',/N高等学校|Ｎ高等学校/],['s',/S高等学校|Ｓ高等学校/],['r',/R高等学校|Ｒ高等学校/],['asuka-kawasaki',/飛鳥未来きぼう高等学校.*川崎キャンパス/],['human-kawasaki',/ヒューマンキャンパスのぞみ高等学校.*川崎学習センター/],['kashima-kawasaki',/鹿島学園高等学校.*川崎キャンパス/],['kashima-mizonokuchi',/鹿島学園高等学校.*溝の口キャンパス/]];
+ return rules.find(([,pattern])=>pattern.test(text))?.[0]||'';
 }
 
 async function renderSchoolsAsync(catalogAlreadyReady=false){
@@ -519,7 +525,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  // schoolSource is already sorted and cached; avoid sorting filtered results on every search.
  const campusPanel=document.getElementById('correspondenceCampusDirectory');
  const campusCards=campusPanel?[...campusPanel.querySelectorAll('.correspondence-campus-card')]:[];
- const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>normalizeSchoolSearchText(card.textContent).includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
+ const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>normalizeSchoolSearchText(card.textContent).includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!schoolMode||schoolMode==='correspondence')&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',profileId:getCorrespondenceProfileIdForText(card.querySelector('h3')?.textContent||''),kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
  const total=schoolResults.length+campusResults.length;
  if(queryTokens.length){const score=item=>{const name=normalizeSchoolSearchText(item.school?.name||item.title||'');return queryTokens.reduce((n,t)=>n+(name===t?100:name.startsWith(t)?30:name.includes(t)?15:0),0)};schoolResults.sort((a,b)=>score(b)-score(a));}
  const count=document.getElementById('schoolCount');
@@ -538,7 +544,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
   const extraDetails='<details class="school-db-expanded" ontoggle="loadSchoolDatabaseDetails(this,\''+esc(s.schoolCode||'')+'\',\''+esc(s.name||'').replace(/'/g,'&#39;')+'\')"><summary>比較データを使って学校情報を表示 <span>開いて確認</span></summary><div class="school-db-expanded-body"><p class="school-db-no-detail">必要な情報だけ読み込みます。</p></div></details>';
   return '<article class="unified-result-card"><div class="unified-result-top"><label class="school-print-select"><input type="checkbox" data-school-select data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'"> 印刷</label><button type="button" class="unified-result-title unified-result-title-button" style="appearance:none;border:0;background:transparent;padding:0;color:inherit;font:inherit;font-weight:inherit;text-align:left;cursor:pointer" data-school-detail data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" aria-label="'+esc(s.name)+'の詳細を開く">'+esc(s.name)+'　↗</button><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+extraDetails+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" data-print-school-code="'+esc(s.schoolCode||'')+'" data-print-school-name="'+esc(s.name||'')+'" onclick="printSchoolSheet(this.dataset.printSchoolCode,this.dataset.printSchoolName)">1校PDF・印刷</button><button class="btn light" type="button" data-school-detail data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'">学校詳細を見る ↗</button><button class="btn compare-school-add" type="button" onclick="toggleCompareBySchoolCode(this)" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'">'+(compareIds.some(id=>String(id)===String(s.id))?'比較から外す':'＋ 比較に追加')+'</button></div></article>';
  }).join('');
- const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a><span class="small">高校本体とは別の施設表示</span></div></article>').join('');
+ const campusHtml=campusResults.map(x=>'<article class="unified-result-card"><div class="unified-result-top"><div class="unified-result-title">'+esc(x.title)+'</div><span class="unified-result-kind">通信制キャンパス・学習施設</span></div><div class="unified-result-meta">'+esc(x.kind)+' ・ '+esc(x.text)+'</div><div class="unified-result-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link)+' ↗</a>'+(x.profileId?'<button type="button" class="btn light" onclick="openCorrespondenceProfile(\''+x.profileId+'\')">独自紹介ページ ↗</button>':'')+'<span class="small">高校本体とは別の施設表示</span></div></article>').join('');
  el.innerHTML=total?'<div class="school-print-toolbar"><span>チェックした高校をまとめて印刷</span><button type="button" class="btn light" onclick="printSelectedSchools()">選択した高校を冊子用に印刷</button></div>'+schoolHtml+campusHtml+(schoolResults.length>schoolResultLimit?'<div class="school-load-more-wrap"><button type="button" class="btn light school-load-more" onclick="showMoreSchools()">さらに '+Math.min(40,schoolResults.length-schoolResultLimit)+' 校を表示（残り '+(schoolResults.length-schoolResultLimit)+' 校）</button></div>':''):'<div class="empty unified-result-empty">一致するデータがありません。学校名・地域・通信制・部活動名を変えて検索してください。未調査の部活動は詳細ページ・公式サイトも確認してください。</div>';
  if(catalogPromise){
   catalogPromise.then(result=>{
@@ -3221,7 +3227,7 @@ function bindSchoolSearchControls(){
  },true);
  document.addEventListener('change',event=>{
   const target=event.target;
-  if(target&&['prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].includes(target.id)&&isSchoolPage()){
+  if(target&&['prefectureFilter','schoolFilter','schoolCategoryFilter','schoolModeFilter','clubFinderType','schoolSort'].includes(target.id)&&isSchoolPage()){
    scheduleSchoolSearch();
   }
  },true);
