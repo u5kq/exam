@@ -580,7 +580,7 @@ function renderSchools(){
   const rows=document.getElementById('schoolRows');
   const count=document.getElementById('schoolCount');
   if(count)count.textContent='高校一覧を表示できませんでした';
-  if(rows)rows.innerHTML='<div class="notice" role="alert"><strong>高校一覧を読み込めませんでした。</strong><p>通信が一時的に不安定な可能性があります。保存済みの記録は変更していません。</p><button type="button" class="btn light" onclick="renderSchools()">もう一度読み込む</button></div>';
+  if(rows)rows.innerHTML='<div class="notice" role="alert"><strong>高校一覧を読み込めませんでした。</strong><p>原因：'+esc(error?.message||'不明なエラー')+'</p><details><summary>技術情報</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(error?.stack||'スタック情報なし')+'</pre></details><p>保存済みの記録は変更していません。</p><button type="button" class="btn light" onclick="renderSchools()">もう一度読み込む</button></div>';
  });
 }
 
