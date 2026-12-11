@@ -265,13 +265,26 @@ function showPage(name){
    if(message){message.hidden=false;message.textContent='この画面の表示中にエラーが発生しました。ほかの機能は引き続き利用できます。'}
    if(name==='schools'){
     const rows=document.getElementById('schoolRows');
-    if(rows)rows.innerHTML='<div class="notice" role="alert"><strong>高校データベースを表示できませんでした。</strong><p>読み込み処理でエラーが発生しました。通信状態を確認して再試行してください。</p><button type="button" class="btn light" onclick="renderSchools()">もう一度読み込む</button></div>';
+    const count=document.getElementById('schoolCount');
+    let fallbackError=null;
+    // Even if the selected prefecture shard fails, render any already-saved
+    // school records instead of replacing the whole directory with an error.
+    try{
+     await renderSchoolsAsync(true);
+     if(rows&&Array.isArray(schools)&&schools.length){
+      rows.insertAdjacentHTML('afterbegin','<div class="notice" role="status"><strong>一部の最新データを取得できませんでした。</strong><p>保存済みの学校情報を表示しています。通信が回復したら再読み込みしてください。詳細：'+esc(error?.message||'読み込みエラー')+'</p></div>');
+     }else if(rows){
+      rows.innerHTML='<div class="notice" role="alert"><strong>高校データを読み込めませんでした。</strong><p>'+esc(error?.message||'読み込みエラー')+'。保存済みデータも見つかりませんでした。再読み込みしてください。</p><button type="button" class="btn light" onclick="showPage(\'schools\')">もう一度読み込む</button></div>';
+     }
+    }catch(renderError){fallbackError=renderError;}
+    if(fallbackError&&rows)rows.innerHTML='<div class="notice" role="alert"><strong>高校データの表示に失敗しました。</strong><p>読み込みエラー：'+esc(error?.message||'不明')+'<br>表示エラー：'+esc(fallbackError?.message||'不明')+'</p><button type="button" class="btn light" onclick="showPage(\'schools\')">もう一度読み込む</button></div>';
+    if(count&&fallbackError)count.textContent='高校一覧の表示に失敗しました';
    }
    if(name==='compare'){
     const status=document.getElementById('compareResultMeta');
     const box=document.getElementById('compareChecks');
-    if(status)status.textContent='高校データを読み込めませんでした';
-    if(box)box.innerHTML='<div class="notice" role="alert"><strong>高校データを取得できませんでした。</strong><p>通信状態を確認して、もう一度読み込んでください。</p><button type="button" class="btn light" onclick="showPage(\'compare\')">再読み込み</button></div>';
+    if(status)status.textContent='高校データを読み込めませんでした：'+(error?.message||'不明なエラー');
+    if(box)box.innerHTML='<div class="notice" role="alert"><strong>高校データを取得できませんでした。</strong><p>'+esc(error?.message||'読み込みエラー')+'。保存済みの学校情報を確認して再試行してください。</p><button type="button" class="btn light" onclick="showPage(\'compare\')">再読み込み</button></div>';
    }
   }
  },20);
