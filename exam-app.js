@@ -2695,6 +2695,62 @@ const kanagawaGuideHtml=isKanagawaPublic?'<section id="school-kanagawa-guide" cl
     '洗足学園高等学校':{items:[],officialLinks:[['洗足学園中学高等学校 公式サイト','https://www.senzoku-gakuen.ed.jp/']]}
   }
 };
+
+/* 2027年度・学校別高校入試過去問カタログ。問題本文は転載せず、公式公開先・出版社案内へ誘導。 */
+Object.assign(schoolPastExamCatalog.private,{
+ '駒場学園高等学校':{
+  items:[{title:'駒場学園高等学校 2027年度用 スーパー過去問',publisher:'声の教育社',years:'過去3年分',detail:'2027年度用の学校別過去問題集として出版社の刊行情報を確認。収録年度・科目・解答解説の詳細は出版社の商品ページで確認してください。',links:[['声の教育社・学校別商品検索','https://www.koenokyoikusha.co.jp/books/book_search?search_word_c=駒場学園高等学校']] }],
+  officialLinks:[['駒場学園高等学校・入試情報','https://www.komabagakuen.ac.jp/guide/']]
+ },
+ '自由ヶ丘学園高等学校':{
+  items:[{title:'自由ケ丘高等学校 入学試験問題集 2027年春受験用',publisher:'教英出版',years:'過去5年分',detail:'2027年春受験用。実際の問題用紙・解答用紙に近いプリント形式。購入者向け付録あり。学校公式では過去1年分を説明会等で配布し、過去3年分の問題集を学校で販売する案内もあります。',links:[['教英出版・商品詳細','https://kyoei-syuppan.net/books-h/?isbn=978-4-290-19459-5'],['学校公式・入試問題と解答例','https://www.jiyugaoka-hs.ed.jp/exam']] }],
+  officialLinks:[['自由ヶ丘学園・入試要項','https://www.jiyugaoka.ed.jp/exam/examination/'],['過去問の配布・販売案内（FAQ）','https://www.jiyugaoka.ed.jp/exam/faq/']]
+ },
+ '大阪桐蔭高等学校':{
+  items:[{title:'大阪桐蔭高等学校 2027年度受験用',publisher:'英俊社',years:'過去5年分（2022〜2026年実施）',detail:'2027年度受験用。問題・解答用紙を実物に近い形式で収録。詳しい解説、英語長文の全訳、解答用紙（配点付き）、来年度の傾向と対策を掲載。国語は著作権上、一部年度・設問が非掲載。',links:[['英俊社・商品情報','https://www01.hanmoto.com/bd/isbn/9784815448677'],['出版社・正誤表','https://book.eisyun.jp/products/teisei/detail/616']] }],
+  officialLinks:[['大阪桐蔭・高校入試情報','https://www.osakatoin.ed.jp/examination/senior/']]
+ },
+ '灘高等学校':{
+  items:[{title:'灘高等学校 入学試験問題集 2027年春受験用',publisher:'教英出版',years:'過去6年分',detail:'2027年春受験用。実際の問題用紙・解答用紙に近いプリント形式。収録年度ごとの試験種別・科目の詳細は出版社の商品ページで確認してください。',links:[['教英出版・商品詳細','https://kyoei-syuppan.net/books-h/?isbn=978-4-290-19371-0']] }],
+  officialLinks:[['灘高等学校・入学案内','https://www.nada.ac.jp/nyuugaku.html?id=chousasho']]
+ },
+ '橘学苑高等学校':{
+  items:[],
+  officialLinks:[['橘学苑・高校入試情報','https://www.tachibana.ac.jp/exam/'],['東京学参・高校別過去問検索','https://www.gakusan.co.jp/home/products/publications/'],['声の教育社・高校過去問検索','https://www.koenokyoikusha.co.jp/books/book_search?search_area=14&search_category=高校受験&search_word_c=橘学苑']]
+ },
+ '相模女子大学高等部':{
+  items:[{title:'相模女子大学高等部 2027年度用 5年間スーパー過去問',publisher:'声の教育社',years:'過去5年分',detail:'2027年度用の高校受験向け学校別問題集。B5判。収録科目・年度別の詳細は出版社の商品情報で確認してください。',links:[['学参ドットコム・商品情報','https://www.gakusan.com/home/info.php?code=0000010401880'],['声の教育社・高校過去問検索','https://www.koenokyoikusha.co.jp/books/book_search?search_word_c=相模女子大学高等部']] }],
+  officialLinks:[['相模女子大学高等部・入試情報','https://www.sagami-wu.ac.jp/chukou/examination/h_exam/']]
+ },
+ '聖セシリア女子高等学校':{
+  items:[],
+  officialLinks:[['学校公式・高校入試過去問題（2022〜2026年度・3科）','https://www.cecilia.ac.jp/senior_exam/summary_senior/']]
+ },
+ '横浜学園高等学校':{
+  items:[],
+  officialLinks:[['学校公式・過去入試問題（2024年度・国数英）','https://yokogaku.ed.jp/entry/exam.php'],['学校公式・入試案内','https://www.yokogaku.ed.jp/entry/apply.php']]
+ },
+ '英理女子学院高等学校':{
+  items:[],
+  officialLinks:[['学校公式・受験生向け情報','https://www.eiri.ed.jp/jyukensei_navi/'],['日本の学校・過去問アーカイブ（過年度分／第三者サイト）','https://school.js88.com/scl_h/22042290/kakoq']]
+ },
+ '日本大学藤沢高等学校':{
+  items:[{title:'日本大学藤沢高等学校 2027年度版',publisher:'東京学参',years:'最近5年間＋DL版1年間',detail:'2022〜2026年度の一般入試・数学・英語・国語を中心に収録。年度により国語の一部大問は著作権上非掲載。傾向分析、解答解説、解答用紙ダウンロード等に対応。',links:[['東京学参・商品詳細','https://www.gakusan.co.jp/日本大学藤沢高等学校-2027/'],['学参ドットコム・商品情報','https://www.gakusan.com/home/info.php?code=0000010441800'],['声の教育社・高校過去問検索','https://www.koenokyoikusha.co.jp/books/book_search?search_area=14&search_category=高校受験&search_word_c=日本大学藤沢']] }],
+  officialLinks:[['日本大学藤沢・高校入試情報','https://www.fujisawa.hs.nihon-u.ac.jp/exam/outline_senior/']]
+ },
+ '桐蔭学園高等学校':{
+  items:[{title:'桐蔭学園高等学校 2027年度版',publisher:'東京学参',years:'過去5年分＋DL版2年分',detail:'2027年度版の学校別過去問題集。収録科目・入試方式・年度別の詳細は出版社の商品情報で確認してください。',links:[['東京学参・高校別ダウンロード一覧','https://www.gakusan.co.jp/home/products/about_download/公立高校ダウンロード-2027/'],['声の教育社・商品検索','https://www.koenokyoikusha.co.jp/books/book_search?search_area=14&search_category=高校受験&search_word_c=桐蔭学園']] }],
+  officialLinks:[['桐蔭学園・過去の学力検査問題（2024〜2026年度・A方式）','https://toin.ac.jp/high/exam/dl/']]
+ },
+ '日本大学高等学校':{
+  items:[{title:'日本大学高等学校 2027年度版',publisher:'東京学参',years:'過去7年分＋DL版2年分',detail:'2020〜2026年度の一般A日程・数学・英語・国語を収録。詳しい解説、出題傾向分析、解答用紙ダウンロードに対応。英語リスニング音声は非対応。',links:[['東京学参・商品詳細','https://www.gakusan.co.jp/日本大学高等学校-2027年度版/'],['声の教育社・商品検索','https://www.koenokyoikusha.co.jp/books/book_search?search_area=14&search_category=高校受験&search_word_c=日本大学高等学校']] }],
+  officialLinks:[['日本大学高等学校・高校入試情報','https://www.yokohama.hs.nihon-u.ac.jp/senior/admission/']]
+ },
+ '森村学園高等部':{
+  items:[],
+  officialLinks:[['森村学園・高等部入試案内','https://www.morimura.ac.jp/jsh/admission/'],['森村学園・過去の入試問題（中等部のみ。高等部過去問とは別）','https://www.morimura.ac.jp/jsh/admission/past/']]
+ }
+});
 const schoolNameForPastExam=String(school.name||'').replace(/[\s　]/g,'');
 const schoolLocationForPastExam=[school.address,school.place,school.location,school.prefecture].filter(Boolean).join(' ');
 const schoolTypeForPastExam=[school.type,school.establishment,school.schoolType,school.schoolKind,school.kind].filter(Boolean).join(' ');
