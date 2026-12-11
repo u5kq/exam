@@ -596,11 +596,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 #page-compare .compare-home-panel .compare-panel-head .small{max-width:760px;margin:0}
 #page-compare .compare-home-panel .fieldrow{display:contents}
 #page-compare .compare-home-panel .field{min-width:0}
-#page-compare .compare-home-panel .fieldrow:first-of-type .field:first-child{grid-column:1}
-#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field{grid-column:2}
+#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field:first-child{grid-column:1}
+#page-compare .compare-home-panel .fieldrow:nth-of-type(3) .field{grid-column:2}
 #page-compare .compare-home-panel input,#page-compare .compare-home-panel select{width:100%;min-height:44px}
-#page-compare .compare-home-panel .fieldrow:first-of-type .field:last-child{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#page-compare .compare-home-panel .fieldrow:first-of-type .field:last-child .btn{min-height:40px}
+#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field:last-child{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field:last-child .btn{min-height:40px}
 #page-compare .compare-home-panel #compareHomeStatus{grid-column:1/-1;margin:0}
 #page-compare .compare-route-map-panel{margin-top:14px}
 #page-compare .compare-route-map-panel .compare-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -609,9 +609,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 #page-compare .compare-route-open{width:100%;max-width:190px;white-space:normal;line-height:1.4}
 @media(max-width:680px){
 #page-compare .compare-home-panel{grid-template-columns:1fr;padding:15px;gap:12px}
-#page-compare .compare-home-panel .compare-panel-head,#page-compare .compare-home-panel .fieldrow:first-of-type .field:last-child,#page-compare .compare-home-panel #compareHomeStatus{grid-column:1}
-#page-compare .compare-home-panel .fieldrow:first-of-type .field:first-child,#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field{grid-column:1}
-#page-compare .compare-home-panel .fieldrow:first-of-type .field:last-child .btn{flex:1}
+#page-compare .compare-home-panel .compare-panel-head,#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field:last-child,#page-compare .compare-home-panel #compareHomeStatus{grid-column:1}
+#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field:first-child,#page-compare .compare-home-panel .fieldrow:nth-of-type(3) .field{grid-column:1}
+#page-compare .compare-home-panel .fieldrow:nth-of-type(2) .field:last-child .btn{flex:1}
 #page-compare .compare-route-map-panel .compare-panel-head{align-items:flex-start}
 #page-compare .compare-route-map-panel .compare-panel-head>a{width:100%;text-align:center}
 #page-compare .compare-route-open{max-width:none;min-width:120px}
