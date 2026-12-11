@@ -483,9 +483,9 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
   if(!s||typeof s!=='object'||typeof s.name!=='string'||!s.name.trim())continue;
   if(type&&!String(s.type||'').includes(type))continue;
   if(schoolCategory&&s.schoolKind!==schoolCategory)continue;
+  const cached=getCachedSchool(s),profile=cached.profile;
   if(schoolMode==='correspondence'&&!isCorrespondenceSchoolRecord(s,profile))continue;
   if(schoolMode==='other'&&isCorrespondenceSchoolRecord(s,profile))continue;
-  const cached=getCachedSchool(s),profile=cached.profile;
   const addressText=[s.place,s.address,profile.address].filter(Boolean).join(' ');
   const schoolCodePrefecture=String(s.schoolCode||'').startsWith('D1')?(schoolCatalogPrefectureCodes[String(s.schoolCode).slice(2,4)]||''):'';
   if(prefecture&&schoolCodePrefecture!==prefecture&&!addressText.includes(prefecture))continue;
