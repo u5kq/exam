@@ -224,16 +224,25 @@ function showPage(name){
   try{
    if(name==='compare'){
     const compareStatus=document.getElementById('compareResultMeta');
-    const compareBox=document.getElementById('compareChecks');
-    if(compareStatus)compareStatus.textContent='全国の高校データベースを読み込んでいます…';
-    if(compareBox)compareBox.innerHTML='<div class="notice" role="status" aria-live="polite">高校データを準備しています。読み込み中も画面を閉じずにお待ちください。</div>';
+    if(compareStatus)compareStatus.textContent='保存済みの学校情報を表示しています。全国データを追加読み込み中…';
+    // Render the comparison controls immediately from the records already available.
+    // Never block the page's first usable paint on dozens of nationwide data shards.
+    renderCompare();
     await ensureSchoolCatalog();
     if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
+    compareDirectoryCache=null;
+    renderCompare();
+    if(compareStatus)compareStatus.textContent='全国の学校データを読み込みました。学校名・地域・区分で検索できます。';
    }
    if(name==='schedule'){
     const selected=schools.filter(s=>s.firstChoice||s.role);
     await ensureSchoolCatalogForSchools(selected);
     if(window.__folioExamRenderToken!==token||!target.classList.contains('active'))return;
+   }
+   if(name==='compare'){
+    const compareStatus=document.getElementById('compareResultMeta');
+    if(compareStatus)compareStatus.textContent='全国データの一部を取得できませんでした。現在利用できる学校情報で比較できます。';
+    try{compareDirectoryCache=null;renderCompare()}catch(renderError){console.error('folio.exam: comparison fallback render failed',renderError)}
    }
    if(name==='schools'){
     const rows=document.getElementById('schoolRows');
