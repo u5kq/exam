@@ -7,9 +7,8 @@
   function routeUrl(origin,destination,mode){
     return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+"&destination="+encodeURIComponent(destination)+"&travelmode="+encodeURIComponent(mode||"transit");
   }
-  function embedUrl(origin,destination,mode){
-    const flag={transit:"r",driving:"d",bicycling:"b",walking:"w"}[mode]||"r";
-    return "https://www.google.com/maps?output=embed&saddr="+encodeURIComponent(origin)+"&daddr="+encodeURIComponent(destination)+"&dirflg="+flag;
+  function embedUrl(origin,destination,mode,key){
+    return "https://www.google.com/maps/embed/v1/directions?key="+encodeURIComponent(key)+"&origin="+encodeURIComponent(origin)+"&destination="+encodeURIComponent(destination)+"&mode="+encodeURIComponent(mode||"transit");
   }
   function showRoute(destination,school){
     const origin=api.get();
@@ -19,7 +18,17 @@
     if(!panel||!frame)return;
     if(title)title.textContent=(school||destination)+" への通学ルート";
     if(meta)meta.textContent=origin+" → "+destination+" ／ "+modes[mode];
-    frame.src=embedUrl(origin,destination,mode);
+    const key=String(window.FOLIO_GOOGLE_MAPS_EMBED_KEY||"").trim();
+    const notice=document.getElementById("compareRouteMapNotice");
+    if(key){
+      frame.src=embedUrl(origin,destination,mode,key);
+      frame.hidden=false;
+      if(notice)notice.hidden=true;
+    }else{
+      frame.removeAttribute("src");
+      frame.hidden=true;
+      if(notice){notice.hidden=false;notice.textContent="Googleマップの埋め込み表示にはMaps Embed APIキーの設定が必要です。下のボタンから同じ条件の経路をGoogleマップで開けます。";}
+    }
     if(external)external.href=url;
     panel.hidden=false;
     panel.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
