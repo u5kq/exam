@@ -1739,7 +1739,7 @@ schools.filter(s=>{
  if(!rec.links.some(x=>x[1]===url))rec.links.push(["川崎市立高校改革・再編方針（市公式資料）",url]);
 });
 /* 同名校（県立川崎・市立川崎）の部活動情報を学校コードで分離 */
-const schoolClubOverridesByCode={
+var schoolClubOverridesByCode={
  "D114213020019":{
   items:[
    ["部活動（運動部）","剣道部、ダンス部、ソフトテニス部、バスケットボール部、バドミントン部、陸上競技部、卓球部、バレーボール部、サッカー部"],
