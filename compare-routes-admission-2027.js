@@ -21,8 +21,8 @@
     key:"folioExam.homeStation.v1",
     get(){try{return localStorage.getItem(this.key)||""}catch(e){return ""}},
     save(value){try{localStorage.setItem(this.key,String(value||"").trim());return true}catch(e){return false}},
-    url(origin,destination){
-      return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+"&destination="+encodeURIComponent(destination)+"&travelmode=transit";
+    url(origin,destination,mode){
+      return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+"&destination="+encodeURIComponent(destination)+"&travelmode="+encodeURIComponent(mode||"transit");
     }
   };
 })();
