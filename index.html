@@ -691,8 +691,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
  </div>
  <div class="panel compare-route-map-panel" id="compareRouteMapPanel" hidden>
   <div class="compare-panel-head"><div><h2 class="section-title" id="compareRouteMapTitle">通学ルート</h2><p class="small" id="compareRouteMapMeta">Googleマップの経路を表示しています。</p></div><a class="btn light" id="compareRouteExternal" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Googleマップで開く ↗</a></div>
-  <div class="compare-route-map-frame"><iframe id="compareRouteMapFrame" title="Googleマップ 通学ルート" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-  <p class="small">経路・運行状況・所要時間・運賃はGoogleマップ上の最新情報を確認してください。表示できない場合は「Googleマップで開く」を利用できます。</p>
+  <p class="small" id="compareRouteMapNotice" role="status">Googleマップの埋め込み表示には、ドメイン制限を設定したMaps Embed APIキーが必要です。キーが未設定の場合は「Googleマップで開く」から経路を確認できます。</p>
+  <div class="compare-route-map-frame"><iframe id="compareRouteMapFrame" title="Googleマップ 通学ルート" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe></div>
+  <p class="small">経路・運行状況・所要時間・運賃はGoogleマップ上の最新情報を確認してください。</p>
  </div>
 <div class="panel compare-select-panel">
  <div class="compare-panel-head"><div><h2 class="section-title">① 比較する学校を選ぶ</h2><p class="small">学校名・市区町村・部活動・コース名・登録済みの学校情報から検索できます。複数キーワードはスペースで区切ってください。</p></div><span class="tag" id="compareCount">0 / 4校</span></div>
