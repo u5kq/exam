@@ -37,22 +37,15 @@
     if(!panel||panel.hidden||!frame?.dataset.destination)return;
     showRoute(frame.dataset.destination,frame.dataset.school||"");
   });
-  const originalShow=showRoute;
   document.addEventListener("click",function(event){
     const button=event.target.closest?.(".compare-route-open");
     if(!button)return;
     const frame=document.getElementById("compareRouteMapFrame");
     if(frame){frame.dataset.destination=button.dataset.routeDestination||"";frame.dataset.school=button.dataset.routeSchool||"";}
   },true);
-  const save=document.getElementById("compareSaveHome"),clear=document.getElementById("compareClearHome"),input=document.getElementById("compareHomeStation"),status=document.getElementById("compareHomeStatus");
+  const save=document.getElementById("compareSaveHome"),clear=document.getElementById("compareClearHome");
   if(save)save.textContent="出発地を保存";
-  if(save)save.addEventListener("click",function(){
-    const value=input?.value.trim()||"";
-    if(!value){if(status)status.textContent="自宅住所・最寄り駅・バス停などを入力してください。";input?.focus();return;}
-    if(api.save(value)){if(status)status.textContent="出発地を保存しました。比較表から各高校への経路を表示できます。";if(typeof window.renderCompare==="function")window.renderCompare();}
-  });
-  if(clear)clear.addEventListener("click",function(){api.save("");if(input)input.value="";const panel=document.getElementById("compareRouteMapPanel");if(panel)panel.hidden=true;if(status)status.textContent="出発地の登録を解除しました。";if(typeof window.renderCompare==="function")window.renderCompare();});
-  if(input&&api.get())input.value=api.get();
+  if(clear)clear.addEventListener("click",function(){const panel=document.getElementById("compareRouteMapPanel");if(panel)panel.hidden=true;});
   const style=document.createElement("style");
   style.textContent=".compare-route-map-panel[hidden]{display:none!important}.compare-route-map-frame{position:relative;width:100%;height:clamp(300px,48vw,540px);overflow:hidden;border:1px solid #e5e5e7;border-radius:13px;background:#f1f2f3}.compare-route-map-frame iframe{width:100%;height:100%;border:0}.compare-route-open{white-space:nowrap;min-height:38px;padding:8px 10px;font-size:11px}@media(max-width:620px){.compare-route-map-frame{height:360px}.compare-route-map-panel .compare-panel-head{align-items:flex-start;flex-direction:column}.compare-route-map-panel .compare-panel-head .btn{width:100%;text-align:center}}";
   document.head.appendChild(style);
