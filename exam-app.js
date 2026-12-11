@@ -199,7 +199,7 @@ function showPage(name){
  const target=document.getElementById('page-'+name);
  if(!target){console.warn('folio.exam: unknown page',name);return false}
  document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page===target));
- const navPageName=name==='school-detail'?'schools':name;
+ const navPageName=(name==='school-detail'||name==='correspondence-detail')?'schools':name;
  document.querySelectorAll('[data-page]').forEach(button=>{
   const selected=button.dataset.page===navPageName;
   button.classList.toggle('active',selected);
@@ -210,6 +210,9 @@ function showPage(name){
  try{window.scrollTo({top:0,left:0,behavior:'auto'})}catch(error){}
  const token=(window.__folioExamRenderToken||0)+1;
  window.__folioExamRenderToken=token;
+ if(name==='correspondence-detail'){
+  /* dedicated profile content is rendered before navigation */
+ }
  if(name==='schools'){
   const rows=document.getElementById('schoolRows');
   if(rows)rows.innerHTML='<div class="notice" role="status" aria-live="polite">高校データベースを準備しています…</div>';
@@ -320,7 +323,7 @@ function resetSchoolFilters(){
  schoolResultLimit=24;
  // Keep the current prefecture so resetting filters never unexpectedly starts a 47-prefecture download.
  const currentPrefecture=document.getElementById('prefectureFilter')?.value||'神奈川県';
- ['schoolSearch','prefectureFilter','schoolFilter','schoolCategoryFilter','clubFinderType','schoolSort'].forEach(id=>{
+ ['schoolSearch','prefectureFilter','schoolFilter','schoolCategoryFilter','schoolModeFilter','clubFinderType','schoolSort'].forEach(id=>{
   const el=document.getElementById(id);
   if(el)el.value=id==='clubFinderType'?'all':id==='schoolSort'?'name':id==='prefectureFilter'?currentPrefecture:'';
  });
@@ -387,6 +390,19 @@ function getSchoolDirectoryOrder(sort){
  }
  return sort==='deviation'?schoolDirectoryOrderCache.deviation:schoolDirectoryOrderCache.name;
 }
+const correspondenceSchoolProfiles=[{"id":"n","name":"N高等学校","subtitle":"学校法人角川ドワンゴ学園｜沖縄県うるま市","overview":"ネット学習を中心に、オンラインでの学習・交流と、通学型の学びを組み合わせられる広域通信制高校です。","features":["ネット学習を軸にした学習設計","映像教材・オンラインレポートなどのICT活用","メンター等への相談・学習サポート","オンライン・リアル双方の交流機会"],"styles":"ネットコース、通学系コースなど。募集年度・在籍校・キャンパスによって選択できるコースを確認してください。","support":"学習計画、レポート提出、進路相談のサポート内容や面談頻度を個別相談で確認しましょう。","check":"自宅学習の自己管理方法、スクーリング会場・日程、通学コースのキャンパス、コース別費用。","links":[["学校法人・学校概要","https://www.nnn.ed.jp/corporate/"],["ネットコース","https://www.nnn.ed.jp/course/net/"],["キャンパス一覧","https://www.nnn.ed.jp/campus/"]]},{"id":"s","name":"S高等学校","subtitle":"学校法人角川ドワンゴ学園｜茨城県つくば市","overview":"N高グループの学習システム・教育プログラムを活用する広域通信制高校です。ネット中心の学びに加え、通学・交流の機会を組み合わせる選択肢があります。","features":["N高グループの共通学習システム","オンライン学習と探究活動","通学・交流の機会を組み合わせられる","本校所在地は茨城県つくば市"],"styles":"ネット中心の学習や通学型など。コース名称・開講状況は年度ごとの募集要項で確認してください。","support":"N高グループ共通のサポート内容と、S高に在籍した場合の担当窓口・スクーリング実施方法を確認しましょう。","check":"S高の在籍校としての手続、通学先キャンパス、スクーリング会場・日程、コース別費用。","links":[["学校法人・学校概要","https://www.nnn.ed.jp/corporate/"],["コース紹介","https://www.nnn.ed.jp/course/"],["キャンパス一覧","https://www.nnn.ed.jp/campus/"]]},{"id":"r","name":"R高等学校","subtitle":"学校法人角川ドワンゴ学園｜群馬県桐生市","overview":"2025年4月に開校したN高グループの通信制高校です。グループの学習プログラムを活用しながら、R高の本校は群馬県桐生市に置かれています。","features":["2025年4月開校","N高グループの学習プログラムを活用","ネット学習・通学等の選択肢","本校所在地は群馬県桐生市"],"styles":"グループ共通のコース体系を案内しています。R高で選択可能なコース・実施拠点は最新募集要項で確認してください。","support":"在籍校がR高となる場合の学習相談・進路支援の担当体制を確認しましょう。","check":"R高のスクーリング日程・会場、在籍校ごとのコース条件、キャンパスの利用条件。","links":[["学校法人・学校概要","https://www.nnn.ed.jp/corporate/"],["コース紹介","https://www.nnn.ed.jp/course/"],["キャンパス一覧","https://www.nnn.ed.jp/campus/"]]},{"id":"asuka-kawasaki","name":"飛鳥未来きぼう高等学校 川崎キャンパス","subtitle":"神奈川県川崎市幸区｜単位制・広域通信制","overview":"週1〜5日までの通学スタイルを案内し、自分のペースに合わせた高校生活を考えられる川崎キャンパスです。服装は自由と案内されています。","features":["週1〜5日の通学スタイル","ベーシック・スタンダード・ネット等のスタイル案内","進学・補習・メイク・ネイル等のプラス学習","図書室・PCルーム等の施設案内"],"styles":"ベーシック・スタンダード・ネットなど。進学・補習・美容系コースの開講状況はキャンパスごとに異なります。","support":"学習面・生活面の相談方法、担任との面談、レポートのフォロー体制を説明会で確認しましょう。","check":"希望コースが川崎キャンパスで開講しているか、登校曜日・時間、年間総費用、スクーリング会場。","links":[["川崎キャンパス紹介","https://www.sanko.ac.jp/asuka/kibou/kawasaki/"],["キャンパス情報・アクセス","https://www.sanko.ac.jp/asuka/kibou/kawasaki/information/"],["学校全体の紹介","https://www.sanko.ac.jp/asuka/kibou/"]]},{"id":"human-kawasaki","name":"ヒューマンキャンパスのぞみ高等学校 川崎学習センター","subtitle":"神奈川県川崎市川崎区｜専門分野の学びに特色","overview":"高校卒業に必要な学習と並行して、専門分野を学ぶ選択肢を案内する通信制高校です。川崎学習センターではIT・AI・プログラミングなど幅広い専攻が紹介されています。","features":["専門分野を組み合わせた学び","AI大学進学・プログラミング・パソコンIT等の専攻案内","週1〜5日など複数の学習スタイル","川崎駅から徒歩約5分と公式案内"],"styles":"専門コース・専門チャレンジコース・オンライン通学等。コースごとに通学日数や学習時間が異なります。","support":"専門授業と高校科目の時間配分、レポート支援、進路相談の担当体制を確認しましょう。","check":"川崎センターで実際に開講する専攻、授業曜日、追加費用、専門授業と卒業単位の関係。","links":[["川崎学習センター","https://www.hchs.ed.jp/campus/kawasaki/"],["学習スタイル","https://www.hchs.ed.jp/style/"],["学校の特長","https://www.hchs.ed.jp/feature/"]]},{"id":"kashima-kawasaki","name":"鹿島学園高等学校 通信制 川崎キャンパス","subtitle":"神奈川県川崎市川崎区｜学習センター","overview":"鹿島学園高等学校の通信制課程に学び、川崎キャンパスを学習拠点として利用する形です。複数の通学スタイルやオプション学習が案内されています。","features":["週1日・週2〜5日などの学習スタイル案内","大学進学・美容・音楽等のオプション紹介","文化祭・音楽祭などの学校行事案内","川崎市川崎区の学習拠点"],"styles":"週1日制・週2〜5日制など。キャンパスで選べる授業・オプションは拠点ごとに異なります。","support":"キャンパスで受けられる学習相談、レポート提出支援、進路指導の具体的な頻度を確認しましょう。","check":"川崎キャンパスでの開講講座、年間登校日数、宿泊スクーリングの有無、授業料以外の費用。","links":[["川崎キャンパス","https://kg-school.net/gakuen/campus/kawasaki/"],["学習スタイル","https://kg-school.net/gakuen/schoollife/styles"]]},{"id":"kashima-mizonokuchi","name":"鹿島学園高等学校 通信制 溝の口キャンパス","subtitle":"神奈川県川崎市高津区｜学習センター","overview":"鹿島学園高等学校の通信制課程の学習拠点です。自宅学習制や週1日・週2〜5日など、通学頻度を含む学習スタイルが案内されています。","features":["自宅学習制の案内","週1日・週2〜5日などのスタイル","大学進学・アニメ・マンガ・ゲーム・美容・音楽等のオプション紹介","溝の口・武蔵溝ノ口エリアの学習拠点"],"styles":"自宅学習制・週1日制・週2〜5日制など。利用できる講座や時間割はキャンパスへ確認してください。","support":"自宅学習を続けるための進捗確認・質問対応・面談の頻度を具体的に確認しましょう。","check":"登校曜日・時間、スクーリング会場、オプション授業の追加費用、川崎キャンパスとの違い。","links":[["溝の口キャンパス","https://kg-school.net/gakuen/campus/mizonokuchi/"],["学習スタイル","https://kg-school.net/gakuen/schoollife/styles"]]}];
+function openCorrespondenceProfile(id){
+ const profile=correspondenceSchoolProfiles.find(item=>item.id===id);
+ const root=document.getElementById('correspondenceDetailContent');
+ if(!profile||!root)return;
+ root.innerHTML='<div class="correspondence-detail-shell"><header class="correspondence-detail-hero"><div class="correspondence-detail-kicker">FOLIO.EXAM / CORRESPONDENCE SCHOOL PROFILE</div><h1>'+esc(profile.name)+'</h1><div class="correspondence-detail-sub">'+esc(profile.subtitle)+'</div><p class="correspondence-detail-overview">'+esc(profile.overview)+'</p><div class="correspondence-detail-tags">'+profile.features.slice(0,4).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></header><div class="correspondence-detail-grid"><section class="correspondence-detail-panel"><h3>学習スタイル・コース</h3><p>'+esc(profile.styles)+'</p></section><section class="correspondence-detail-panel"><h3>サポート・学習環境</h3><p>'+esc(profile.support)+'</p></section><section class="correspondence-detail-panel"><h3>学校の主な特徴</h3><ul>'+profile.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section><section class="correspondence-detail-panel"><h3>学校選びの確認ポイント</h3><p>'+esc(profile.check)+'</p></section></div><section class="correspondence-detail-check"><h3>説明会・個別相談で聞いておきたいこと</h3><p>①年間の登校日数とスクーリング会場　②年間総費用（授業料・教材費・施設費・専門授業料等）　③レポートの提出・質問対応　④卒業までの進捗管理　⑤転入・編入時の単位認定　⑥進学・就職サポート</p></section><div class="correspondence-detail-links">'+profile.links.map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+' ↗</a>').join('')+'</div><p class="correspondence-detail-disclaimer">掲載内容は学校・キャンパスの公式案内をもとにした概要です。開講コース、募集状況、登校日数、費用、支援内容は年度・キャンパス・個人の履修状況で異なる場合があります。出願前に最新の募集要項と学校への個別確認を行ってください。キャンパス・学習センターは在籍する高等学校本体と異なる場合があります。</p></div>';
+ showPage('correspondence-detail');
+}
+function isCorrespondenceSchoolRecord(s,profile){
+ const text=[s?.name,s?.branchType,s?.type,profile?.kind,profile?.course].filter(Boolean).join(' ');
+ return /通信制|通信教育|広域通信|単位制.*通信/.test(text);
+}
+
 async function renderSchoolsAsync(catalogAlreadyReady=false){
  const el=document.getElementById('schoolRows');if(!el)return;
  const renderToken=(window.__folioSchoolSearchToken||0)+1;
@@ -395,6 +411,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  const queryTokens=rawQuery.split(/[\s　]+/).map(normalizeSchoolQueryToken).filter(Boolean);
  const q=rawQuery,type=document.getElementById('schoolFilter')?.value||'';
  const schoolCategory=document.getElementById('schoolCategoryFilter')?.value||'';
+ const schoolMode=document.getElementById('schoolModeFilter')?.value||'';
  const prefecture=document.getElementById('prefectureFilter')?.value||'';
  const clubType=document.getElementById('clubFinderType')?.value||'all';
  const sort=document.getElementById('schoolSort')?.value||'name';
@@ -460,6 +477,8 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
   if(!s||typeof s!=='object'||typeof s.name!=='string'||!s.name.trim())continue;
   if(type&&!String(s.type||'').includes(type))continue;
   if(schoolCategory&&s.schoolKind!==schoolCategory)continue;
+  if(schoolMode==='correspondence'&&!isCorrespondenceSchoolRecord(s,profile))continue;
+  if(schoolMode==='other'&&isCorrespondenceSchoolRecord(s,profile))continue;
   const cached=getCachedSchool(s),profile=cached.profile;
   const addressText=[s.place,s.address,profile.address].filter(Boolean).join(' ');
   const schoolCodePrefecture=String(s.schoolCode||'').startsWith('D1')?(schoolCatalogPrefectureCodes[String(s.schoolCode).slice(2,4)]||''):'';
@@ -502,6 +521,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
  const campusCards=campusPanel?[...campusPanel.querySelectorAll('.correspondence-campus-card')]:[];
  const campusResults=campusCards.filter(card=>(!q||queryTokens.every(token=>normalizeSchoolSearchText(card.textContent).includes(token)))&&!type&&!schoolCategory&&clubType==='all'&&(!prefecture||card.textContent.includes(prefecture))).map(card=>({title:card.querySelector('h3')?.textContent||'通信制キャンパス',kind:card.querySelector('.campus-card-tag')?.textContent||'通信制施設',text:[...card.querySelectorAll('p')].map(p=>p.textContent).join(' '),url:card.querySelector('a')?.href||'',link:card.querySelector('a')?.textContent||'公式情報を見る'}));
  const total=schoolResults.length+campusResults.length;
+ if(queryTokens.length){const score=item=>{const name=normalizeSchoolSearchText(item.school?.name||item.title||'');return queryTokens.reduce((n,t)=>n+(name===t?100:name.startsWith(t)?30:name.includes(t)?15:0),0)};schoolResults.sort((a,b)=>score(b)-score(a));}
  const count=document.getElementById('schoolCount');
  if(count)count.textContent='検索結果 '+total.toLocaleString('ja-JP')+'件　｜　高校 '+schoolResults.length.toLocaleString('ja-JP')+'校・通信制キャンパス等 '+campusResults.length+'施設　｜　登録データ '+schools.length.toLocaleString('ja-JP')+'件';
  const schoolHtml=schoolResults.slice(0,schoolResultLimit).map(x=>{
@@ -513,6 +533,7 @@ async function renderSchoolsAsync(catalogAlreadyReady=false){
   const clubHtml=visibleClubs.length?'<div class="unified-result-clubs">'+visibleClubs.slice(0,12).map(club=>'<span class="unified-result-club">'+esc(club.category)+'：'+esc(club.name)+'</span>').join('')+(visibleClubs.length>12?'<span class="unified-result-club">ほか '+(visibleClubs.length-12)+' 件</span>':'')+'</div>':'';
   const researchMeta=(research.items||[]).length?'個別調査 '+research.items.length+'項目 ・ 出典 '+(research.links||[]).length+'件'+(research.checkedAt?' ・ 確認 '+research.checkedAt:''):'個別調査情報は未登録';
   const official=p.official||(s.url&&/^https:/.test(s.url)?s.url:'');
+  const correspondence=isCorrespondenceSchoolRecord(s,p);
   // Defer comparison-data extraction until a user expands this school's details.
   const extraDetails='<details class="school-db-expanded" ontoggle="loadSchoolDatabaseDetails(this,\''+esc(s.schoolCode||'')+'\',\''+esc(s.name||'').replace(/'/g,'&#39;')+'\')"><summary>比較データを使って学校情報を表示 <span>開いて確認</span></summary><div class="school-db-expanded-body"><p class="school-db-no-detail">必要な情報だけ読み込みます。</p></div></details>';
   return '<article class="unified-result-card"><div class="unified-result-top"><label class="school-print-select"><input type="checkbox" data-school-select data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'"> 印刷</label><button type="button" class="unified-result-title unified-result-title-button" style="appearance:none;border:0;background:transparent;padding:0;color:inherit;font:inherit;font-weight:inherit;text-align:left;cursor:pointer" data-school-detail data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'" aria-label="'+esc(s.name)+'の詳細を開く">'+esc(s.name)+'　↗</button><span class="unified-result-kind">'+esc(kindLabel)+'・'+esc(s.type||'区分未確認')+(s.branchType==='分校'?'・分校':'')+'</span></div><div class="unified-result-meta">'+esc(p.address||s.address||s.place||'所在地未確認')+(p.deviationLabel?' ・ 偏差値目安 '+esc(p.deviationLabel):'')+(audit?' ・ '+esc(audit.label):'')+'</div><div class="unified-result-research">'+esc(researchMeta)+'</div>'+clubHtml+extraDetails+'<div class="unified-result-actions">'+(official?'<a href="'+esc(official)+'" target="_blank" rel="noopener">公式サイト ↗</a>':'<span class="small">公式URL未確認</span>')+'<button class="btn light" type="button" data-print-school-code="'+esc(s.schoolCode||'')+'" data-print-school-name="'+esc(s.name||'')+'" onclick="printSchoolSheet(this.dataset.printSchoolCode,this.dataset.printSchoolName)">1校PDF・印刷</button><button class="btn light" type="button" data-school-detail data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'">学校詳細を見る ↗</button><button class="btn compare-school-add" type="button" onclick="toggleCompareBySchoolCode(this)" data-school-code="'+esc(s.schoolCode||'')+'" data-school-name="'+esc(s.name||'')+'">'+(compareIds.some(id=>String(id)===String(s.id))?'比較から外す':'＋ 比較に追加')+'</button></div></article>';
