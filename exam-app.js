@@ -1,5 +1,7 @@
 
 const subjects=['国語','数学','英語','理科','社会'],allSubjects=[...subjects,'音楽','美術','保健体育','技術・家庭'];
+// Initialize comparison state before any page renderer can run.
+let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('folioExam_'+k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem('folioExam_'+k,JSON.stringify(v));return true}catch(error){console.error('folio.exam: 保存に失敗しました',error);try{if(typeof showExamToast==='function')showExamToast('このブラウザでは記録を保存できませんでした。空き容量とプライベートブラウズ設定を確認してください。')}catch(toastError){}return false}};
 const localDateISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -3051,7 +3053,7 @@ function loadSchoolDatabaseDetails(details,code,name){
  body.innerHTML=renderSchoolDatabaseDetails(code,name);
  details.dataset.loaded='true';
 }
-let compareDirectoryCache=null,compareResultLimit=60,compareLastFilter='';
+
 function getCompareDirectoryIndex(){
  if(compareDirectoryCache&&compareDirectoryCache.schools===schools&&compareDirectoryCache.details===schoolDetails&&compareDirectoryCache.length===schools.length)return compareDirectoryCache.rows;
  const collator=new Intl.Collator('ja');
