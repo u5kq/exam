@@ -2485,7 +2485,7 @@ Object.assign(schoolResearch,{
   ["加点上限","9教科の評定合計に最大＋3点。5教科の評定合計には加点しない。"],
   ["注意事項","加点を使える入試方式・証明書提出期限・評定の対象学期は、必ず2027年度募集要項で確認。加点後の数値は合格保証ではない。"]
  ],
- links:[["2027年度高等部入試・募集要項","https://www.sagami-wu.ac.jp/chukou/examination/h_exam/"],["2027年度募集要項公開のお知らせ","https://www.sagami-wu.ac.jp/chukou/news/【高等部】2027年度-生徒募集要項を更新しました/"]],
+ links:[["2027年度高等部入試・募集要項","https://www.sagami-wu.ac.jp/chukou/examination/h_exam/"]],
  note:"検定加点の点数は2027年度募集要項をもとに整理。出願前に公式PDFの最新版と中学校の進路担当者に確認。"
 },
 "聖セシリア女子":{
