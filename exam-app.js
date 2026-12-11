@@ -1570,14 +1570,37 @@ Object.assign(schoolResearch,{
 /* 神奈川県立（横浜市・川崎市）の未登録校にも県公式の一覧・選考資料への導線を付与。
    既存の個別調査データは上書きせず、学校コード単位で不足分のみ補完する。 */
 const schoolResearchByCode=Object.create(null);
-schools.filter(s=>s&&s.schoolCode&&s.type==="公立"&&/^神奈川県立/.test(String(s.name||""))&&/神奈川県横浜市|神奈川県川崎市/.test(String(s.place||s.address||""))).forEach(s=>{
+/* 対象地域の学校詳細を、設置者別の最新公式資料へ接続する。未確認の学校別情報は推測で補完しない。 */
+schools.filter(s=>{
+ if(!s||!s.schoolCode)return false;
+ const place=String(s.place||s.address||"");
+ const kanagawaPrivate=s.type==="私立"&&/神奈川県(?:川崎市|横浜市)/.test(place);
+ const tokyoWard=/東京都(?:新宿区|渋谷区|世田谷区)/.test(place)&&["公立","私立"].includes(s.type);
+ const kanagawaPublic=s.type==="公立"&&/^神奈川県立/.test(String(s.name||""))&&/神奈川県(?:横浜市|川崎市)/.test(place);
+ return kanagawaPrivate||tokyoWard||kanagawaPublic;
+}).forEach(s=>{
  const key=schoolKey(s.name);
  if(schoolResearch[key])return;
+ const place=String(s.place||s.address||"");
+ const isKanagawaPrivate=s.type==="私立"&&/神奈川県(?:川崎市|横浜市)/.test(place);
+ const isTokyo=/東京都(?:新宿区|渋谷区|世田谷区)/.test(place);
+ const links=isKanagawaPrivate
+  ?[["神奈川県私立学校名簿（認可校・所在地）","https://www.pref.kanagawa.jp/docs/v3e/kihonteikyo/meibo30.html"],["令和9年度 神奈川県私立高校募集要項・納付金概要","https://www.pref.kanagawa.jp/docs/v3e/prs/r3416067.html"],["神奈川の高校ガイドブック（学校別紹介）","https://www.pref.kanagawa.jp/docs/dc4/koukouten/hsguidebook.html"]]
+  :isTokyo&&s.type==="公立"
+   ?[["令和8年度 都立高等学校等一覧（所在地・課程）","https://www.kyoiku.metro.tokyo.lg.jp/school/high_school/list"],["令和9年度 都立高校入学者選抜実施要綱","https://www.kyoiku.metro.tokyo.lg.jp/ja/admission/high_school/exam/release20260917_r9yoko"],["都立高校検索・学校情報","https://www.kyoiku.metro.tokyo.lg.jp/school/high_school"]]
+   :isTokyo
+    ?[["東京都認可 私立高等学校一覧（全日制・定時制・通信制）","https://www.seikatubunka.metro.tokyo.lg.jp/shigaku/kankeisya/ninka/0000000140"],["令和9年度 都内私立高校入学者選抜実施要項","https://www.my.metro.tokyo.lg.jp/w/116-20261007-270259347"],["東京私学ドットコム 高校検索（学校公式サイトへの導線）","https://h.tokyoshigaku.com/school/result/lists"]]
+    :[["神奈川県立高校一覧（課程・学科・市別）","https://www.pref.kanagawa.jp/kyouiku/ken-koukou.html"],["令和9年度選考基準・特色検査","https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/senko_kijun.html"],["神奈川県公立学校名簿","https://www.pref.kanagawa.jp/docs/u5t/gakkoumeibo/"]];
  schoolResearchByCode[s.schoolCode]={
-  checkedAt:"2026/12/09",
-  items:[["学校区分・掲載範囲","神奈川県立高等学校。学校名・所在地は既存の学校コード付きデータを使用しています。課程・学科・募集状況は県公式の最新一覧で確認してください。"],["入試・選考基準","募集人員、課程、学科、選考基準、特色検査は年度ごとに変更されます。最新年度の神奈川県教育委員会資料を優先してください。"]],
-  links:[["神奈川県立高校一覧（課程・学科・市別）","https://www.pref.kanagawa.jp/kyouiku/ken-koukou.html"],["令和9年度選考基準・特色検査","https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/senko_kijun.html"],["神奈川県公立学校名簿","https://www.pref.kanagawa.jp/docs/u5t/gakkoumeibo/"]],
-  note:"学校コード・所在地は既存データを使用。課程・学科・募集状況は県公式資料で個別確認が必要です。未確認の偏差値・内申基準・募集枠は推測で掲載しません。"
+  checkedAt:"2026/12/11",
+  items:[
+   ["学校データの基本情報","学校名・所在地・設置者・学校コードは、文部科学省の学校コードに基づく既存マスターを使用しています。"],
+   ["学科・課程・コース","学科・課程・コースの名称や募集有無は年度・入試区分で変わるため、上記の自治体・学校団体の最新公式資料と各学校の公式サイトを確認してください。未確認のコース名は掲載していません。"],
+   ["入試・過去問の確認","募集人員、推薦・一般の区分、試験科目、日程、内申条件、併願優遇・加点制度は学校ごとに異なります。学校別募集要項を確認できた内容のみ採用し、未確認の基準や過去問内容は推測で記載しません。"],
+   ["進学実績・学校生活","進学実績は卒業年度・現役/既卒・延べ人数/実人数を区別して確認します。教育方針、行事、部活動、施設も学校公式の最新掲載を優先してください。"]
+  ],
+  links,
+  note:"この学校は今回の重点調査地域に含まれます。現在表示している学校名・所在地は学校コードマスター由来です。学校別のコース・入試基準・過去問・進学実績の詳細は、年度と出典を個別確認した情報のみ追加します。偏差値や内申基準、併願優遇条件を未確認のまま断定しません。"
  };
 });
 
