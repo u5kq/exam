@@ -726,8 +726,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
   <p class="small" id="compareHomeStatus" aria-live="polite">出発地を保存し、比較表の「地図でルートを見る」から高校までの経路を表示できます。</p>
  </div>
  <div class="panel compare-route-map-panel" id="compareRouteMapPanel" hidden>
-  <div class="compare-panel-head"><div><h2 class="section-title" id="compareRouteMapTitle">通学ルート</h2><p class="small" id="compareRouteMapMeta">Googleマップの経路を表示しています。</p></div><a class="btn light" id="compareRouteExternal" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Googleマップで開く ↗</a></div>
-  <p class="small" id="compareRouteMapNotice" role="status">Googleマップの埋め込み表示には、ドメイン制限を設定したMaps Embed APIキーが必要です。キーが未設定の場合は「Googleマップで開く」から経路を確認できます。</p>
+  <div class="compare-panel-head"><div><h2 class="section-title" id="compareRouteMapTitle">通学ルート</h2><p class="small" id="compareRouteMapMeta">選択した高校までの経路を地図で確認できます。</p></div><a class="btn light" id="compareRouteExternal" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Googleマップで詳しく見る ↗</a></div>
+  <p class="small" id="compareRouteMapNotice" role="status">地図が表示されない場合や、乗換・時刻・運賃を詳しく確認する場合は「Googleマップで詳しく見る」を押してください。</p>
   <div class="compare-route-map-frame"><iframe id="compareRouteMapFrame" title="Googleマップ 通学ルート" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe></div>
   <p class="small">経路・運行状況・所要時間・運賃はGoogleマップ上の最新情報を確認してください。</p>
  </div>
@@ -769,5 +769,5 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <!-- Navigation is handled once by exam-app.js. --><script src="./exam-interactions.js?v=20261202-sidebaractive2" defer></script>
 <script src="./highschool-workspace-v2.js?v=20261209-page-navigation-fix1" defer></script>
 <script src="./highschool-home-v3.js?v=20261206-v4" defer></script>
-<script src="./compare-route-map-v2.js?v=20261211-multimode2" defer></script>
+<script src="./compare-route-map-v2.js?v=20261211-simple-embed1" defer></script>
 </body></html>
