@@ -1673,6 +1673,7 @@ schools.filter(s=>{
     :[["神奈川県立高校一覧（課程・学科・市別）","https://www.pref.kanagawa.jp/kyouiku/ken-koukou.html"],["令和9年度選考基準・特色検査","https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/senko_kijun.html"],["神奈川県公立学校名簿","https://www.pref.kanagawa.jp/docs/u5t/gakkoumeibo/"]];
  schoolResearchByCode[s.schoolCode]={
   checkedAt:"2026/12/11",
+  profile:kanagawaPublic?{address:s.address||"",postal:s.postal||"",kind:"神奈川県立・公立",course:"課程・学科は神奈川県教育委員会の県立高校一覧で学校別確認",official:"https://www.pref.kanagawa.jp/kyouiku/ken-koukou.html"}:undefined,
   items:[
    ["学校データの基本情報","学校名・所在地・設置者・学校コードは、文部科学省の学校コードに基づく既存マスターを使用しています。"],
    ["学科・課程・コース","学科・課程・コースの名称や募集有無は年度・入試区分で変わるため、上記の自治体・学校団体の最新公式資料と各学校の公式サイトを確認してください。未確認のコース名は掲載していません。"],
