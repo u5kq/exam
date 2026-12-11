@@ -640,6 +640,45 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 #page-compare .compare-route-map-panel .compare-panel-head>a{width:100%;text-align:center}
 #page-compare .compare-route-open{max-width:none;min-width:120px}
 }
+
+/* Correspondence school profile: editorial gallery + document library */
+.correspondence-detail-shell{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,34px);color:var(--text,#202124)}
+.correspondence-detail-hero{border:1px solid var(--line,#e5e7eb);border-radius:22px;padding:clamp(20px,4vw,38px);background:linear-gradient(135deg,#fbfbfa,#f2f4f5)}
+.correspondence-detail-brand{display:flex;align-items:center;gap:18px}
+.correspondence-school-mark{width:76px;height:76px;flex:0 0 76px;border-radius:22px;background:#171717;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:800;letter-spacing:-.06em;box-shadow:0 8px 22px #00000014}
+.correspondence-mark-note{font-size:11px;color:#777;margin:10px 0 0}
+.correspondence-detail-hero h1{font-size:clamp(23px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.correspondence-detail-sub{color:#666;font-size:13px}
+.correspondence-detail-overview{font-size:15px;line-height:1.9;max-width:850px;margin:22px 0}
+.correspondence-detail-tags{display:flex;flex-wrap:wrap;gap:8px}
+.correspondence-detail-tags span{font-size:12px;background:#fff;border:1px solid #e3e5e7;border-radius:999px;padding:7px 11px}
+.correspondence-detail-section,.correspondence-media-section{margin:30px 0}
+.correspondence-section-heading{margin:0 0 16px}
+.correspondence-section-heading>span{font-size:10px;letter-spacing:.16em;color:#888;font-weight:700}
+.correspondence-section-heading h2{font-size:23px;margin:5px 0 6px}
+.correspondence-section-heading p{font-size:12px;color:#777;margin:0}
+.correspondence-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.correspondence-media-item{margin:0;min-width:0;border:1px solid var(--line,#e5e7eb);border-radius:16px;overflow:hidden;background:#fff}
+.correspondence-media-item img{width:100%;height:190px;object-fit:cover;display:block;background:#f1f2f3}
+.correspondence-media-item figcaption{padding:10px 12px;font-size:11px;line-height:1.6;color:#666}
+.correspondence-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.correspondence-detail-panel{border:1px solid var(--line,#e5e7eb);border-radius:15px;padding:18px;background:var(--surface,#fff)}
+.correspondence-detail-panel h3{font-size:14px;margin:0 0 9px}
+.correspondence-detail-panel p{font-size:13px;line-height:1.85;margin:0;color:var(--text,#333);white-space:pre-line}
+.correspondence-detail-check{border:1px solid var(--line,#e5e7eb);border-radius:17px;padding:20px;margin:28px 0}
+.correspondence-detail-check h2{margin:4px 0 12px;font-size:22px}
+.correspondence-detail-check ul{padding-left:1.3em;margin:10px 0}
+.correspondence-detail-check li{font-size:13px;line-height:1.8;margin:6px 0}
+.correspondence-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.correspondence-resource-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--line,#e5e7eb);border-radius:13px;background:var(--surface,#fff);color:inherit;text-decoration:none;font-size:13px;transition:background .18s,border-color .18s}
+.correspondence-resource-link:hover{background:#f5f6f7;border-color:#b9bec4}
+.correspondence-resource-link b{font-size:16px;color:#777}
+.correspondence-detail-links{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.correspondence-detail-links a{font-size:12px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.correspondence-detail-disclaimer{font-size:11px;line-height:1.8;color:#777;border-top:1px solid var(--line,#e5e7eb);padding-top:16px;margin-top:22px}
+@media(max-width:720px){.correspondence-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.correspondence-media-item img{height:150px}.correspondence-detail-brand{align-items:flex-start}.correspondence-school-mark{width:58px;height:58px;flex-basis:58px;border-radius:17px;font-size:27px}.correspondence-detail-grid,.correspondence-resource-grid{grid-template-columns:1fr}.correspondence-detail-shell{padding:14px}.correspondence-detail-hero{border-radius:17px}}
+@media(max-width:390px){.correspondence-media-grid{grid-template-columns:1fr}.correspondence-media-item img{height:190px}}
+
 </style>
 </head>
 <body class="exam-locked"><div class="app">
@@ -819,7 +858,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <div class="command-backdrop" id="commandBackdrop" onclick="closeCommand()"></div><section class="command-modal" id="commandModal" role="dialog" aria-modal="true" aria-label="機能を検索"><div class="command-search"><span>⌕</span><input id="commandInput" type="search" placeholder="高校・模試・出願・学習などを検索…" oninput="filterCommands(this.value)"><kbd>ESC</kbd></div><div class="command-label">QUICK ACCESS</div><div class="command-results" id="commandResults"></div><div class="command-foot">↑ ↓ で選択 ・ Enter で開く ・ ESC で閉じる</div></section><div class="mobile-more-backdrop" id="mobileMoreBackdrop" onclick="closeMobileMore()"></div><section class="mobile-more-panel" id="mobileMorePanel" aria-label="すべての機能" aria-modal="true" role="dialog"><div class="mobile-more-grabber"></div><div class="mobile-more-head"><div><strong>すべての機能</strong><small>目的からすばやくアクセス</small></div><button type="button" onclick="closeMobileMore()" aria-label="閉じる">×</button></div><div class="mobile-more-grid"><button data-page="compare" onclick="showPage('compare')"><b>⇄</b><span>志望校比較</span></button><button data-page="analysis" onclick="showPage('analysis')"><b>⌁</b><span>学力分析</span></button><button data-page="mocks" onclick="showPage('mocks')"><b>◫</b><span>模試記録</span></button><button data-page="grades" onclick="showPage('grades')"><b>▧</b><span>内申・成績</span></button><button data-page="admission" onclick="showPage('admission')"><b>∑</b><span>入試シミュレーター</span></button><button data-page="tasks" onclick="showPage('tasks')"><b>✓</b><span>学習タスク</span></button><button data-page="schedule" onclick="showPage('schedule')"><b>▦</b><span>説明会・イベント</span></button><button data-page="applications" onclick="showPage('applications')"><b>▣</b><span>出願管理</span></button><button data-page="simulator" onclick="showPage('simulator')"><b>↗</b><span>出願練習</span></button><button data-page="documents" onclick="showPage('documents')"><b>✓</b><span>書類チェック</span></button><button data-page="interview" onclick="showPage('interview')"><b>✎</b><span>面接・作文</span></button><button data-page="papers" onclick="showPage('papers')"><b>▤</b><span>過去問分析</span></button><button data-page="sources" onclick="showPage('sources')"><b>◎</b><span>公式情報</span></button><button data-page="data" onclick="showPage('data')"><b>≡</b><span>データ管理</span></button></div><div class="mobile-more-legal"><a href="https://u5kq.github.io/folio.jp/" target="_blank" rel="noopener noreferrer">folio公式サイト</a><button onclick="openPolicy('privacy')">プライバシー</button><button onclick="openPolicy('terms')">利用ポリシー</button></div></section><nav class="bottomnav" id="bottomNav" aria-label="メインナビゲーション"><button class="active" data-page="home" aria-label="ホーム" onclick="showPage('home')"><b>⌂</b><span>ホーム</span></button><button data-page="schools" aria-label="高校を探す" onclick="showPage('schools')"><b>▤</b><span>高校</span></button><button data-page="compare" aria-label="志望校を比較" onclick="showPage('compare')"><b>⇄</b><span>比較</span></button><button data-page="admission" aria-label="入試分析" onclick="showPage('admission')"><b>∑</b><span>入試</span></button><button type="button" id="mobileMoreButton" class="bottomnav-more" aria-label="その他の機能を開く" aria-controls="mobileMorePanel" aria-expanded="false" onclick="toggleMobileMore()"><svg class="nav-more-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg><span>その他</span></button></nav>
 </div>
 
-<script src="./exam-app.js?v=20261211-compare-firstpaint1" defer></script><script src="./compare-routes-admission-2027.js?v=20261211-multimode3" defer></script><script src="./exam-ux.js?v=20261206-modern2" defer></script>
+<script src="./exam-app.js?v=20261211-correspondence-gallery1" defer></script><script src="./compare-routes-admission-2027.js?v=20261211-multimode3" defer></script><script src="./exam-ux.js?v=20261206-modern2" defer></script>
 <script src="./exam-auth.js?v=20261208-university-live" defer></script>
 <script src="./university-mode-v1.js?v=20261208-v79" defer></script>
 <script src="./elementary-mode.js?v=20261207-national-expansion1" defer></script>
