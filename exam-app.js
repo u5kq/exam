@@ -2918,10 +2918,11 @@ function downloadSchoolDossier(){
  }
  }catch(buildError){
   console.error('folio.exam dossier build error',buildError);
+  const safeErrorText=String((buildError&&buildError.name?buildError.name+': ':'')+(buildError&&buildError.message?buildError.message:buildError)).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   try{
    const safeName=String(school.name||'学校資料').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
    printWindow.document.open();
-   printWindow.document.write('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safeName+'｜folio.exam</title><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:28px;line-height:1.8;color:#17181b"><h1>'+safeName+'</h1><p>資料の詳細生成中にエラーが発生しました。</p><p>この画面が空白のままにならないよう、基本情報の表示を確保しました。元のページに戻って再度お試しください。</p><button onclick="window.print()">印刷・PDF保存</button></body></html>');
+   printWindow.document.write('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safeName+'｜folio.exam</title><body style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:28px;line-height:1.8;color:#17181b"><h1>'+safeName+'</h1><p>資料の詳細生成中にエラーが発生しました。</p><p style="padding:12px;background:#f1f1f2;border-radius:8px;overflow-wrap:anywhere"><strong>エラー情報：</strong>'+safeErrorText+'</p><p>この情報を開発側で確認して修正します。画面を閉じずにエラー情報をお知らせください。</p><button onclick="window.print()">印刷・PDF保存</button></body></html>');
    printWindow.document.close();
   }catch(fallbackError){console.error('folio.exam dossier fallback error',fallbackError)}
  }
