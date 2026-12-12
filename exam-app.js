@@ -378,25 +378,35 @@ function printSchoolSheets(mode,code,name){
  const selected=mode==='selected'
   ?[...document.querySelectorAll('[data-school-select]:checked')].map(el=>({code:el.dataset.schoolCode||'',name:el.dataset.schoolName||''}))
   :[{code:String(code||''),name:String(name||'')}];
- const targets=selected.map(x=>schools.find(s=>x.code&&String(s.schoolCode||'')===x.code)||schools.find(s=>String(s.name||'')===x.name)).filter(Boolean);
+ const schoolList=Array.isArray(schools)?schools:[];
+ const targets=selected.map(x=>schoolList.find(s=>x.code&&String(s.schoolCode||'')===x.code)||schoolList.find(s=>String(s.name||'')===x.name)).filter(Boolean);
  if(!targets.length){alert(mode==='selected'?'印刷する高校を選択してください。':'高校データが見つかりません。');return}
  const popup=window.open('','_blank');
  if(!popup){alert('印刷画面を開けませんでした。ブラウザのポップアップ設定を確認してください。');return}
+ const researchMap=(typeof schoolResearch!=='undefined'&&schoolResearch&&typeof schoolResearch==='object')?schoolResearch:{};
+ const researchCodeMap=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode&&typeof schoolResearchByCode==='object')?schoolResearchByCode:{};
+ const sourceLinks=(typeof researchLinks!=='undefined'&&Array.isArray(researchLinks))?researchLinks:[];
  const sheets=targets.map((school,index)=>{
-  const research=(typeof schoolResearchByCode!=='undefined'&&schoolResearchByCode?schoolResearchByCode[school.schoolCode]:null)||(schoolResearch&&schoolResearch[schoolKey(school.name)])||{};
+  const research=researchCodeMap[school.schoolCode]||researchMap[schoolKey(school.name)]||{};
   const profile=research.profile||{};
-  const club=getSchoolClubLists(school);
+  const club=getSchoolClubLists(school)||{};
   const clubs=[['運動部',club.sports],['文化部',club.culture]].filter(x=>x[1]);
-  const items=(research.items||[]).filter(x=>Array.isArray(x)&&x.length>1);
-  const links=researchLinks.filter(x=>Array.isArray(x)&&x.length>1);
+  const items=(Array.isArray(research.items)?research.items:[]).filter(x=>Array.isArray(x)&&x.length>1);
+  const links=(Array.isArray(research.links)?research.links:sourceLinks).filter(x=>Array.isArray(x)&&x.length>1);
   const facts=[['所在地',profile.address||school.address||school.place],['郵便番号',profile.postal],['学校種別',profile.kind||school.type],['課程・学科',profile.course||''],['アクセス',profile.access],['電話番号',profile.phone],['学校コード',school.schoolCode],['公式サイト',profile.official||school.url]];
-  return '<article class="sheet"><header><div class="brand">FIRIO. / folio.exam</div><div class="number">'+(index+1)+' / '+targets.length+'</div></header><h1>'+esc(school.name)+'</h1><p class="sub">'+esc(school.place||'')+'　'+esc(school.type||'')+'</p><section><h2>基本情報</h2><div class="facts">'+facts.filter(x=>x[1]).map(x=>'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+'</div></section>'+(items.length?'<section><h2>学校情報</h2><div class="items">'+items.map(x=>'<div><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join('')+'</div></section>':'')+(clubs.length?'<section><h2>部活動</h2>'+clubs.map(x=>'<p><b>'+esc(x[0])+'：</b>'+esc(x[1])+'</p>').join('')+'</section>':'')+(links.length?'<section><h2>参考リンク</h2><ul>'+links.map(x=>'<li>'+esc(x[0])+'：'+esc(x[1])+'</li>').join('')+'</ul></section>':'')+'<footer>掲載情報は調査時点のものです。最新の募集・入試情報は学校・自治体の公式資料で確認してください。'+(research.checkedAt?'　確認日：'+esc(research.checkedAt):'')+'</footer></article>';
+  return '<article class="sheet"><header><div class="brand">folio.exam</div><div class="number">'+(index+1)+' / '+targets.length+'</div></header><h1>'+esc(school.name)+'</h1><p class="sub">'+esc(school.place||'')+'　'+esc(school.type||'')+'</p><section><h2>基本情報</h2><div class="facts">'+facts.filter(x=>x[1]).map(x=>'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+'</div></section>'+(items.length?'<section><h2>学校情報</h2><div class="items">'+items.map(x=>'<div><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join('')+'</div></section>':'')+(clubs.length?'<section><h2>部活動</h2>'+clubs.map(x=>'<p><b>'+esc(x[0])+'：</b>'+esc(x[1])+'</p>').join('')+'</section>':'')+(links.length?'<section><h2>参考リンク</h2><ul>'+links.map(x=>'<li>'+esc(x[0])+'：'+esc(x[1])+'</li>').join('')+'</ul></section>':'')+'<footer>掲載情報は調査時点のものです。最新の募集・入試情報は学校・自治体の公式資料で確認してください。'+(research.checkedAt?'　確認日：'+esc(research.checkedAt):'')+'</footer></article>';
  }).join('');
- popup.document.open();
- popup.document.write('<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高校資料</title><style>*{box-sizing:border-box}body{margin:0;color:#17191f;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}.sheet{padding:14mm 15mm;min-height:277mm;page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}header{display:flex;justify-content:space-between;border-bottom:1px solid #bbb;padding-bottom:5mm}.brand,.number,.sub,footer{color:#68707b;font-size:9pt}h1{font-size:23pt;margin:8mm 0 2mm}h2{font-size:12pt;border-left:3px solid #333;padding-left:8px;margin:6mm 0 3mm}.facts{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.facts div{border:1px solid #ddd;border-radius:5px;padding:2.5mm;display:flex;flex-direction:column;gap:1mm}.facts b,.items b{font-size:9pt}.facts span,.items p,section p,li{font-size:9pt;line-height:1.5;margin:0;overflow-wrap:anywhere}.items{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.items>div{break-inside:avoid}.items p{margin-top:1mm}ul{padding-left:5mm}footer{border-top:1px solid #ddd;margin-top:7mm;padding-top:3mm;line-height:1.5}@page{size:A4;margin:0}@media print{.sheet{height:297mm;overflow:hidden}}@media screen{body{background:#eee}.sheet{background:white;width:210mm;min-height:297mm;margin:12px auto;box-shadow:0 2px 14px #0002}}</style></head><body>'+sheets+'</body></html>');
- popup.document.close();
- popup.focus();
- setTimeout(()=>{try{popup.print()}catch(error){console.error('folio.exam: print failed',error)}},450);
+ const printHtml='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高校資料｜folio.exam</title><style>*{box-sizing:border-box}body{margin:0;color:#17191f;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}.print-toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:12px 16px;display:flex;gap:10px;align-items:center}.print-toolbar button{border:1px solid #bbb;border-radius:7px;background:#17191f;color:#fff;padding:10px 16px;font:inherit;cursor:pointer}.print-note{font-size:12px;color:#68707b}.sheet{padding:14mm 15mm;min-height:277mm;page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}header{display:flex;justify-content:space-between;border-bottom:1px solid #bbb;padding-bottom:5mm}.brand,.number,.sub,footer{color:#68707b;font-size:9pt}h1{font-size:23pt;margin:8mm 0 2mm}h2{font-size:12pt;border-left:3px solid #333;padding-left:8px;margin:6mm 0 3mm}.facts{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.facts div{border:1px solid #ddd;border-radius:5px;padding:2.5mm;display:flex;flex-direction:column;gap:1mm}.facts b,.items b{font-size:9pt}.facts span,.items p,section p,li{font-size:9pt;line-height:1.5;margin:0;overflow-wrap:anywhere}.items{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.items>div{break-inside:avoid}.items p{margin-top:1mm}ul{padding-left:5mm}footer{border-top:1px solid #ddd;margin-top:7mm;padding-top:3mm;line-height:1.5}@page{size:A4;margin:0}@media print{.print-toolbar{display:none}.sheet{height:297mm;overflow:hidden}}@media screen{body{background:#eee}.sheet{background:white;width:210mm;min-height:297mm;margin:12px auto;box-shadow:0 2px 14px #0002}}</style></head><body><div class="print-toolbar"><button type="button" onclick="window.print()">印刷・PDFとして保存</button><span class="print-note">印刷画面で保存先を「PDFに保存」に設定できます。</span></div>'+sheets+'</body></html>';
+ try{
+  popup.document.open();
+  popup.document.write(printHtml);
+  popup.document.close();
+  popup.focus();
+  setTimeout(()=>{try{popup.print()}catch(error){console.error('folio.exam: print failed',error)}},700);
+ }catch(error){
+  console.error('folio.exam print generation error',error);
+  try{popup.document.body.innerHTML='<p>印刷資料を作成できませんでした。元の画面に戻って再度お試しください。</p><button onclick="window.print()">印刷</button>'}catch(_){}
+ }
 }
 function printSchoolSheet(code,name){printSchoolSheets('single',code,name)}
 function printSelectedSchools(){printSchoolSheets('selected')}
