@@ -2890,7 +2890,7 @@ function downloadSchoolDossier(){
  const facts=factRows.filter(x=>x[1]).map(x=>'<tr><th>'+escHtml(x[0])+'</th><td>'+escHtml(x[1])+'</td></tr>').join('');
  const researchItems=(Array.isArray(research?.items)?research.items:[]).map(x=>'<article class="info"><h3>'+escHtml(x[0])+'</h3><p>'+escHtml(x[1])+'</p></article>').join('');
  const admissionItems=(Array.isArray(ar?.items)?ar.items:[]).map(x=>'<article class="info"><h3>'+escHtml(x[0])+'</h3><p>'+escHtml(x[1])+'</p></article>').join('');
- const admissionTablesPdf=(ar?.tables||[]).map(t=>'<h3>'+escHtml(t.title)+'</h3><table><thead><tr>'+t.columns.map(c=>'<th>'+escHtml(c)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(row=>'<tr>'+row.map(cell=>'<td>'+escHtml(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('');
+ const admissionTablesPdf=(Array.isArray(ar?.tables)?ar.tables:[]).filter(t=>t&&typeof t==='object').map(t=>'<h3>'+escHtml(t.title)+'</h3><table><thead><tr>'+(Array.isArray(t.columns)?t.columns:[]).map(c=>'<th>'+escHtml(c)+'</th>').join('')+'</tr></thead><tbody>'+(Array.isArray(t.rows)?t.rows:[]).filter(Array.isArray).map(row=>'<tr>'+row.map(cell=>'<td>'+escHtml(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('');
  const localRows=[['選抜方式・入試科目',d.selection],['内申・選抜基準',d.criteria],['自分用メモ・質問',d.notes],['確認した公式情報',d.sources]].filter(x=>x[1]).map(x=>'<article class="info"><h3>'+escHtml(x[0])+'</h3><p>'+escHtml(x[1])+'</p></article>').join('');
  const sourceList=[];
  const addSource=(label,url)=>{const href=safeUrl(url);if(href&&!sourceList.some(x=>x.url===href))sourceList.push({label,url:href})};
