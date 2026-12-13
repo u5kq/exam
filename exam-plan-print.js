@@ -215,6 +215,9 @@
 
   function init() {
     if (!document.getElementById('page-exam-plan')) return;
+    if (typeof commandPages !== 'undefined' && Array.isArray(commandPages) && !commandPages.some(item => item[0] === 'exam-plan')) {
+      commandPages.push(['exam-plan','▤','受験スケジュール','入試日程・出願期限・印刷']);
+    }
     injectStyles();
     render();
     const observer = new MutationObserver(() => {
