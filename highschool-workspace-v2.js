@@ -11,7 +11,7 @@
     {label:'基本',items:[['home','⌂','ホーム']]},
     {label:'学校選び',items:[['schools','⌕','高校を探す'],['compare','⇄','志望校を比較'],['admission','∑','入試シミュレーター']]},
     {label:'学力・学習',items:[['grades','▧','内申・成績'],['mocks','◫','模試記録'],['analysis','⌁','学力分析'],['papers','▤','過去問分析'],['tasks','✓','学習タスク']]},
-    {label:'出願・受験準備',items:[['applications','▣','出願管理'],['simulator','▤','出願練習'],['documents','☑','書類チェック'],['schedule','▦','受験カレンダー'],['interview','✎','面接・作文']]},
+    {label:'出願・受験準備',items:[['exam-plan','▤','受験スケジュール'],['applications','▣','出願管理'],['simulator','▤','出願練習'],['documents','☑','書類チェック'],['schedule','▦','学校イベントカレンダー'],['interview','✎','面接・作文']]},
     {label:'情報・設定',items:[['sources','◎','公式情報・出典'],['data','≡','データ管理']]}
   ];
   const allItems = groups.flatMap(g => g.items);
