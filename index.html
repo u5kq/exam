@@ -822,6 +822,28 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <div class="panel"><h2 class="section-title">模試の履歴</h2><div class="tablewrap"><table><thead><tr><th>日付</th><th>模試名</th><th>国語</th><th>数学</th><th>英語</th><th>理科</th><th>社会</th><th>合計</th><th>偏差値</th><th></th></tr></thead><tbody id="mockRows"><tr><td colspan="10" class="empty">まだ記録がありません。</td></tr></tbody></table></div></div>
 </section>
 <section class="page" id="page-analysis"><div class="eyebrow">PERFORMANCE INSIGHTS</div><div class="heading"><div><h1>学力分析</h1><div class="sub">保存済みの模試データから、現状を整理します。</div></div></div><div class="panel"><h2 class="section-title">模試の得点推移・教科別分析</h2><div id="subjectBars"><div class="empty">模試を2件以上記録すると推移を比較できます。</div></div></div><div class="panel"><h2 class="section-title">分析について</h2><p class="small">表示するのは入力された点数に基づく集計です。模試会社・受験者層・志望校の選抜方式が異なるため、点数だけで合格可能性を断定しません。判定資料や学校公式の選抜基準が揃った段階で、根拠を明示した分析機能を拡張します。</p></div></section>
+<section class="page" id="page-exam-plan">
+<div class="eyebrow">ADMISSION ROADMAP / PRINT</div>
+<div class="heading"><div><h1>受験スケジュール</h1><div class="sub">入試日程・出願期限・学習計画をまとめて管理し、A4で印刷できます。</div></div><button class="btn" type="button" onclick="printExamPlan()">スケジュールを印刷 ↗</button></div>
+<div class="exam-plan-summary" id="examPlanSummary"></div>
+<div class="panel">
+ <div class="exam-plan-panel-head"><div><h2 class="section-title">受験までの予定</h2><p class="small">公式日程は神奈川県教育委員会の公表情報を初期登録しています。私立高校など個別の日程は、募集要項を確認して追加してください。</p></div><span class="tag">2027年度入試</span></div>
+ <div class="exam-plan-list" id="examPlanRows" aria-live="polite"></div>
+ <div class="small exam-plan-source">公立高校の日程出典：<a href="https://www.pref.kanagawa.jp/docs/dc4/nyusen/nyusen/r9/r9nyusen-nittei.html" target="_blank" rel="noopener noreferrer">神奈川県教育委員会・令和9年度入学者選抜日程</a></div>
+</div>
+<div class="panel">
+ <h2 class="section-title">予定・学習計画を追加</h2>
+ <div class="fieldrow"><div class="field"><label for="examPlanDate">日付</label><input id="examPlanDate" type="date"></div><div class="field"><label for="examPlanType">分類</label><select id="examPlanType"><option>出願・手続き</option><option>入試・試験</option><option>合格発表・入学手続き</option><option>学習計画</option><option>模試・その他</option></select></div></div>
+ <div class="fieldrow"><div class="field"><label for="examPlanTitle">予定名</label><input id="examPlanTitle" placeholder="例：併願校の入試"></div><div class="field"><label for="examPlanSchool">対象校（任意）</label><input id="examPlanSchool" placeholder="例：学校名・公立共通選抜"></div></div>
+ <div class="field"><label for="examPlanNote">内容・持ち物・学習範囲など（任意）</label><input id="examPlanNote" placeholder="例：募集要項を確認／数学の過去問を解く"></div>
+ <div class="fieldrow"><button class="btn" type="button" onclick="addExamPlanItem()">予定を追加</button></div>
+</div>
+<div class="panel">
+ <div class="exam-plan-panel-head"><div><h2 class="section-title">印刷プレビュー</h2><p class="small">A4縦・白黒でも読みやすいレイアウトです。印刷画面からPDF保存もできます。</p></div><button class="btn light" type="button" onclick="printExamPlan()">印刷 / PDF保存</button></div>
+ <div id="examPlanPrintPreview" class="exam-plan-preview"></div>
+</div>
+</section>
+
 <section class="page" id="page-schedule">
 <div class="eyebrow">SCHOOL EVENTS / DATE FINDER</div>
 <div class="heading"><div><h1>学校イベントカレンダー</h1><div class="sub">第一志望・候補校・併願校に登録した学校の説明会や見学会を自動で集約。</div></div></div>
@@ -909,5 +931,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #a8a0f3!important;outline
 <!-- Navigation is handled once by exam-app.js. --><script src="./exam-interactions.js?v=20261202-sidebaractive2" defer></script>
 <script src="./highschool-workspace-v2.js?v=20261209-page-navigation-fix1" defer></script>
 <script src="./highschool-home-v3.js?v=20261206-v4" defer></script>
+<script src="./exam-plan-print.js?v=20261213-v1" defer></script>
 <script src="./compare-route-map-v2.js?v=20261211-simple-embed1" defer></script>
 </body></html>
